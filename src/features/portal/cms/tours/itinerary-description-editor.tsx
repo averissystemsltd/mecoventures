@@ -4,7 +4,7 @@ import * as React from 'react';
 
 import { EditorContent, useEditor } from '@tiptap/react';
 import { StarterKit } from '@tiptap/starter-kit';
-import Highlight from '@tiptap/extension-highlight';
+import { Highlight } from '@tiptap/extension-highlight';
 
 import { Icons } from '@/components/icons';
 import { cn } from '@/lib/utils';

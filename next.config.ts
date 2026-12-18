@@ -86,6 +86,11 @@ const baseConfig: NextConfig = {
     };
   },
   webpack: (config, { dev }) => {
+    // Omit tracing and its server integrations from builds with reporting disabled.
+    if (process.env.NEXT_PUBLIC_SENTRY_DISABLED === 'true') {
+      config.resolve.alias['@sentry/nextjs$'] = false;
+    }
+
     // Windows webpack persistent cache + dual compilers can concatenate
     // prerender-manifest.json, which Next then JSON.parse()s on every request.
     if (dev && process.platform === 'win32') {

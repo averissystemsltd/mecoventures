@@ -75,7 +75,7 @@ export function LocationMapField({
           className='h-48 w-full border-0'
           loading='lazy'
           referrerPolicy='no-referrer-when-downgrade'
-          sandbox='allow-scripts allow-same-origin allow-popups'
+          sandbox='allow-scripts allow-popups'
           src={mapSrc}
           title='Accommodation location map preview'
         />

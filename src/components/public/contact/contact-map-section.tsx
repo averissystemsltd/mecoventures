@@ -17,7 +17,7 @@ export function ContactMapSection({ mapQuery = BRAND_MAP_QUERY }: ContactMapSect
             className='aspect-[16/9] w-full border-0'
             loading='lazy'
             referrerPolicy='no-referrer-when-downgrade'
-            sandbox='allow-scripts allow-same-origin allow-popups'
+            sandbox='allow-scripts allow-popups'
             src={mapSrc}
             title='Mariners Ecoventures office location map'
           />

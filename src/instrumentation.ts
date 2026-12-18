@@ -41,4 +41,5 @@ export async function register() {
   }
 }
 
-export const onRequestError = Sentry.captureRequestError;
+export const onRequestError =
+  process.env.NEXT_PUBLIC_SENTRY_DISABLED === 'true' ? undefined : Sentry.captureRequestError;

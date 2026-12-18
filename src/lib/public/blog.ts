@@ -195,7 +195,7 @@ export async function getRelatedArticles(
   }
 
   const sortedIds = [...candidates.entries()]
-    .sort(([, left], [, right]) => right.localeCompare(left))
+    .toSorted(([, left], [, right]) => right.localeCompare(left))
     .slice(0, limit)
     .map(([id]) => id);
 

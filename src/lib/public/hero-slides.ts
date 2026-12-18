@@ -29,7 +29,7 @@ export function normalizeHeroSlides(value: unknown): HeroSlide[] {
       };
     })
     .filter((slide): slide is HeroSlide => slide !== null)
-    .sort((a, b) => a.sortOrder - b.sortOrder);
+    .toSorted((a, b) => a.sortOrder - b.sortOrder);
 }
 
 /** Slides that should appear on the public hero (active only). */

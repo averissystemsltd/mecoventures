@@ -25,12 +25,12 @@ type DestinationInquiryPanelProps = {
 
 const inquirySchema = z.object({
   email: z.email('Enter a valid email'),
-  message: z.string().optional(),
+  message: z.string(),
   name: z.string().min(2, 'Name is required'),
-  phone: z.string().optional(),
+  phone: z.string(),
   travelers: z.number().int().min(1, 'At least one traveller is required'),
-  travelEndDate: z.string().optional(),
-  travelStartDate: z.string().optional()
+  travelEndDate: z.string(),
+  travelStartDate: z.string()
 });
 
 const fieldClassName = 'brand-contact-field mt-1.5';
@@ -92,7 +92,7 @@ function DestinationInquiryForm({
       travelStartDate: ''
     },
     validators: {
-      onSubmit: inquirySchema as any
+      onSubmit: inquirySchema
     },
     onSubmit: ({ value }) => {
       setSubmitStatus('idle');

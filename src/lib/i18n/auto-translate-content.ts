@@ -257,8 +257,7 @@ async function translateExperienceRow(
 async function translatePackageRow(
   supabase: GenericClient,
   row: Record<string, unknown>,
-  locale: string,
-  now: string
+  locale: string
 ): Promise<void> {
   const packageId = String(row.package_id);
   const slug = String(row.slug);

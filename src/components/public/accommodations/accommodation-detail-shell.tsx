@@ -218,7 +218,7 @@ function LocationMapPanel({ mapQuery }: { mapQuery: string }) {
           className='h-44 w-full border-0'
           loading='lazy'
           referrerPolicy='no-referrer-when-downgrade'
-          sandbox='allow-scripts allow-same-origin allow-popups'
+          sandbox='allow-scripts allow-popups'
           src={mapSrc}
           title='Property location map'
         />

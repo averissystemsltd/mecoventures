@@ -1,5 +1,5 @@
 import type { PricingTier } from './schema';
-import { GROUP_JOINING_BAND, LEGACY_PAX_BANDS } from './legacy-pricing';
+import { LEGACY_PAX_BANDS } from './legacy-pricing';
 
 export const TOUR_CATALOG_GROUPS = [
   { id: 'kenya-lodges', label: 'Kenya lodges' },

@@ -40,24 +40,25 @@ export async function saveHeroSlides(slides: HeroSlide[]): Promise<{ ok: true }>
   return { ok: true };
 }
 
+const trimHeroText = (value: string | null) => {
+  const trimmed = (value ?? '').trim();
+  return trimmed.length > 0 ? trimmed : null;
+};
+
 function cleanHero(input: PageHero): PageHero {
   const slides = normalizeHeroSlides(input.slides).map((slide, index) => ({
     ...slide,
     sortOrder: index
   }));
-  const text = (value: string | null) => {
-    const trimmed = (value ?? '').trim();
-    return trimmed.length > 0 ? trimmed : null;
-  };
   return {
     type: input.type === 'slider' || input.type === 'youtube' ? input.type : 'image',
     slides,
-    youtubeUrl: text(input.youtubeUrl),
-    eyebrow: text(input.eyebrow),
-    heading: text(input.heading),
-    subheading: text(input.subheading),
-    ctaLabel: text(input.ctaLabel),
-    ctaHref: text(input.ctaHref),
+    youtubeUrl: trimHeroText(input.youtubeUrl),
+    eyebrow: trimHeroText(input.eyebrow),
+    heading: trimHeroText(input.heading),
+    subheading: trimHeroText(input.subheading),
+    ctaLabel: trimHeroText(input.ctaLabel),
+    ctaHref: trimHeroText(input.ctaHref),
     overlayOpacity:
       typeof input.overlayOpacity === 'number'
         ? Math.min(1, Math.max(0, input.overlayOpacity))

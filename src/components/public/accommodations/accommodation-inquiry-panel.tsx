@@ -26,9 +26,9 @@ type AccommodationInquiryPanelProps = {
 const inquirySchema = z.object({
   email: z.email('Enter a valid email'),
   guests: z.number().int().min(1, 'At least one guest is required'),
-  message: z.string().optional(),
+  message: z.string(),
   name: z.string().min(2, 'Name is required'),
-  phone: z.string().optional(),
+  phone: z.string(),
   rooms: z.number().int().min(1, 'At least one room is required'),
   travelEndDate: z.string().min(1, 'Select a check-out date'),
   travelStartDate: z.string().min(1, 'Select a check-in date')
@@ -158,7 +158,7 @@ function AccommodationInquiryForm({
       travelStartDate: ''
     },
     validators: {
-      onSubmit: inquirySchema as any
+      onSubmit: inquirySchema
     },
     onSubmit: ({ value }) => {
       setSubmitStatus('idle');

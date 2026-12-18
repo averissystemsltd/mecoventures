@@ -58,8 +58,10 @@ function loadTurnstileScript() {
     script.src = TURNSTILE_SCRIPT_SRC;
     script.async = true;
     script.defer = true;
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error('Turnstile failed to load'));
+    script.addEventListener('load', () => resolve(), { once: true });
+    script.addEventListener('error', () => reject(new Error('Turnstile failed to load')), {
+      once: true
+    });
     document.head.appendChild(script);
   });
 }

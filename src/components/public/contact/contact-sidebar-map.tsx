@@ -19,7 +19,7 @@ export function ContactSidebarMap({ locale, mapQuery = BRAND_MAP_QUERY }: Contac
         className='brand-contact-sidebar-map-frame'
         loading='lazy'
         referrerPolicy='no-referrer-when-downgrade'
-        sandbox='allow-scripts allow-same-origin allow-popups'
+        sandbox='allow-scripts allow-popups'
         src={mapSrc}
         title={publicLabel(locale, 'Mariners Ecoventures office location map')}
       />

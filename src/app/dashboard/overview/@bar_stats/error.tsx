@@ -17,7 +17,7 @@ export default function StatsError({ error, reset }: StatsErrorProps) {
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
-    Sentry.captureException(error);
+    if (process.env.NEXT_PUBLIC_SENTRY_DISABLED !== 'true') Sentry.captureException(error);
   }, [error]);
 
   // the reload fn ensures the refresh is deffered  until the next render phase allowing react to handle any pending states before processing

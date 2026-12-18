@@ -212,7 +212,7 @@ export function sortExperiencesBySearchPopularity<T extends { slug: string }>(
     HOME_EXPERIENCE_SEARCH_POPULARITY_SLUGS.map((slug, index) => [slug, index])
   );
 
-  return [...experiences].sort((a, b) => {
+  return experiences.toSorted((a, b) => {
     const aRank = rank.get(a.slug) ?? HOME_EXPERIENCE_SEARCH_POPULARITY_SLUGS.length;
     const bRank = rank.get(b.slug) ?? HOME_EXPERIENCE_SEARCH_POPULARITY_SLUGS.length;
 
@@ -228,7 +228,7 @@ export function sortExperienceCategoriesBySearchPopularity(
     HOME_EXPERIENCE_FALLBACK_POPULARITY_IDS.map((id, index) => [id, index])
   );
 
-  return [...categories].sort((a, b) => {
+  return categories.toSorted((a, b) => {
     const aRank = rank.get(a.id) ?? HOME_EXPERIENCE_FALLBACK_POPULARITY_IDS.length;
     const bRank = rank.get(b.id) ?? HOME_EXPERIENCE_FALLBACK_POPULARITY_IDS.length;
 

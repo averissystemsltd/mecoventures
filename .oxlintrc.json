@@ -46,10 +46,6 @@
   },
   "overrides": [
     {
-      "files": ["src/components/ui/input-group.tsx"],
-      "rules": { "jsx-a11y/no-noninteractive-element-interactions": "warn" }
-    },
-    {
       "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {
         "constructor-super": "off",

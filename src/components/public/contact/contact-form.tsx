@@ -95,8 +95,30 @@ function formatUsdBudget(amount: string) {
   return `USD ${Number(amount).toLocaleString('en-US')}`;
 }
 
+// Each tab shares one form state. Empty strings represent unanswered optional fields.
+const contactFields = z.object({
+  adults: z.number(),
+  bookingReference: z.string(),
+  budget: z.string(),
+  budgetTier: z.string(),
+  children: z.number(),
+  country: z.string(),
+  destinations: z.string(),
+  email: z.string(),
+  infants: z.number(),
+  message: z.string(),
+  name: z.string(),
+  phone: z.string(),
+  referralSource: z.string(),
+  topic: z.string(),
+  travelEndDate: z.string(),
+  travelPlanningStage: z.string(),
+  travelStartDate: z.string(),
+  tripType: z.string()
+});
+
 const safariQuoteSchema = (locale: string) =>
-  z.object({
+  contactFields.extend({
     adults: z
       .number({ message: publicLabel(locale, 'Number of adults is required') })
       .int()
@@ -113,10 +135,7 @@ const safariQuoteSchema = (locale: string) =>
       .min(2, publicLabel(locale, 'Select Kenya')),
     email: z.email(publicLabel(locale, 'Enter a valid email')),
     infants: z.number().int().min(0),
-    message: z.string().optional(),
     name: z.string().min(2, publicLabel(locale, 'Name is required')),
-    phone: z.string().optional(),
-    referralSource: z.string().optional(),
     travelEndDate: z.string().min(1, publicLabel(locale, 'Select an end date')),
     travelPlanningStage: z
       .string()
@@ -126,21 +145,18 @@ const safariQuoteSchema = (locale: string) =>
   });
 
 const generalSchema = (locale: string) =>
-  z.object({
+  contactFields.extend({
     email: z.email(publicLabel(locale, 'Enter a valid email')),
     message: z.string().min(10, publicLabel(locale, 'Message must be at least 10 characters')),
     name: z.string().min(2, publicLabel(locale, 'Name is required')),
-    phone: z.string().optional(),
     topic: z.string().min(1, publicLabel(locale, 'Select a topic'))
   });
 
 const otherSchema = (locale: string) =>
-  z.object({
-    bookingReference: z.string().optional(),
+  contactFields.extend({
     email: z.email(publicLabel(locale, 'Enter a valid email')),
     message: z.string().min(10, publicLabel(locale, 'Message must be at least 10 characters')),
-    name: z.string().min(2, publicLabel(locale, 'Name is required')),
-    phone: z.string().optional()
+    name: z.string().min(2, publicLabel(locale, 'Name is required'))
   });
 
 /** Phone is optional; a value that is only the auto-filled dial code counts as empty. */
@@ -409,11 +425,12 @@ function ContactFormBody({
       tripType: ''
     },
     validators: {
-      onSubmit: (activeType === 'safari-quote'
-        ? safariQuoteSchema(locale)
-        : activeType === 'general'
-          ? generalSchema(locale)
-          : otherSchema(locale)) as any
+      onSubmit:
+        activeType === 'safari-quote'
+          ? safariQuoteSchema(locale)
+          : activeType === 'general'
+            ? generalSchema(locale)
+            : otherSchema(locale)
     },
     onSubmit: ({ value }) => {
       onSubmitStatusChange('idle');

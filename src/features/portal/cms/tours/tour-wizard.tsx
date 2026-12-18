@@ -11,7 +11,6 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { Icons } from '@/components/icons';
 import { useAppForm } from '@/components/ui/tanstack-form';
 import { useFormStepper } from '@/hooks/use-stepper';
@@ -63,6 +62,17 @@ interface TourWizardProps {
   };
 }
 
+function emptyDay(dayNumber: number): ItineraryDay {
+  return {
+    day: dayNumber,
+    title: '',
+    description: '',
+    imageId: '',
+    accommodationOptions: [],
+    mealPlan: ''
+  };
+}
+
 function ItineraryInput({
   value,
   onChange
@@ -70,17 +80,6 @@ function ItineraryInput({
   value: ItineraryDay[];
   onChange: (next: ItineraryDay[]) => void;
 }) {
-  function emptyDay(dayNumber: number): ItineraryDay {
-    return {
-      day: dayNumber,
-      title: '',
-      description: '',
-      imageId: '',
-      accommodationOptions: [],
-      mealPlan: ''
-    };
-  }
-
   function addDay() {
     onChange([...value, emptyDay(value.length + 1)]);
   }
