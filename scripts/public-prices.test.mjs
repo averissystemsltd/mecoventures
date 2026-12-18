@@ -11,7 +11,9 @@ test('optional costs in tour prose follow the switch without changing durations'
 let setting;
 const reads = [];
 mock.module('next/cache', () => ({ unstable_cache: (fn) => fn }));
+const { catalogueFetch } = await import('../src/lib/supabase/catalog');
 mock.module('@/lib/supabase/catalog', () => ({
+  catalogueFetch,
   createCatalogClient: () => ({
     from(table) {
       reads.push(table);
