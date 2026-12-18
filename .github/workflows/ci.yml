@@ -1,4 +1,4 @@
-name: Mariners CI and production
+name: Mariners CI
 
 on:
   push:
@@ -50,27 +50,3 @@ jobs:
           trap 'kill "$fixture" "$server" || true' EXIT
           curl --retry 12 --retry-connrefused --retry-delay 1 -fsS -o /dev/null http://127.0.0.1:3186/robots.txt
           node scripts/check-routes.mjs
-
-  production:
-    needs: checks
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.VERCEL_DEPLOY_ENABLED == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    environment: production
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-      - name: Install pinned Vercel CLI
-        run: npm install --global vercel@69.5.0
-      - name: Deploy checked revision with Vercel production settings
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: |
-          : "${VERCEL_TOKEN:?Missing VERCEL_TOKEN}" "${VERCEL_ORG_ID:?Missing VERCEL_ORG_ID}" "${VERCEL_PROJECT_ID:?Missing VERCEL_PROJECT_ID}"
-          vercel deploy --prod --yes --token "$VERCEL_TOKEN"

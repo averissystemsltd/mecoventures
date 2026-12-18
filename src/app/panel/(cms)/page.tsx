@@ -18,7 +18,7 @@ async function PortalDashboardContent() {
   const [session, stats] = await Promise.all([requirePortalSession(), getPortalOverviewStats()]);
 
   return (
-    <PageContainer pageDescription='Catalogue, enquiries, and shortcuts.' pageTitle='Overview'>
+    <PageContainer className='bg-[#f5f8fa] pb-8' pageTitle='Overview'>
       <PortalOverview
         role={session.role}
         stats={stats}

@@ -53,13 +53,6 @@ export const portalNavGroups: NavGroup[] = [
         items: []
       },
       {
-        title: 'Our Fleet',
-        url: '/panel/fleet',
-        icon: 'fleet',
-        access: { minRole: 'viewer' },
-        items: []
-      },
-      {
         title: 'Team Members',
         url: '/panel/team-members',
         icon: 'profile',

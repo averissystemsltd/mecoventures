@@ -45,8 +45,6 @@ export async function getPortalOverviewStats(): Promise<PortalOverviewStats> {
     experiencesPublished,
     accommodationsTotal,
     accommodationsPublished,
-    fleetTotal,
-    fleetPublished,
     blogTotal,
     blogPublished,
     newEnquiries,
@@ -60,8 +58,6 @@ export async function getPortalOverviewStats(): Promise<PortalOverviewStats> {
     countByStatus('experiences', 'published'),
     countTable('accommodations'),
     countByStatus('accommodations', 'published'),
-    countTable('fleet_vehicles'),
-    countByStatus('fleet_vehicles', 'published'),
     countTable('blog_posts'),
     countByStatus('blog_posts', 'published'),
     supabase
@@ -110,14 +106,6 @@ export async function getPortalOverviewStats(): Promise<PortalOverviewStats> {
         published: accommodationsPublished,
         draft: accommodationsTotal - accommodationsPublished,
         href: '/panel/accommodations'
-      },
-      {
-        key: 'fleet',
-        label: 'Our Fleet',
-        total: fleetTotal,
-        published: fleetPublished,
-        draft: fleetTotal - fleetPublished,
-        href: '/panel/fleet'
       },
       {
         key: 'blog',

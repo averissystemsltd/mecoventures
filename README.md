@@ -12,13 +12,13 @@ Run **bun run lint:strict**, **bun test --isolate scripts**, **bun run next type
 
 GitHub Actions runs checks for pull requests to main and pushes to main. It uses an isolated, empty catalogue on the runner. This tests routing and build behavior without access to customer data. Verify real content and signed-in workflows separately.
 
-## Enable production when ready
+## Automatic production releases
 
-1. Create a dedicated Mariners project on Vercel. Use the root directory and Node 22. Configure the production variables from **env.example.txt**. Keep the Supabase secret key server-side. Configure the apex domain and Supabase Auth callback URLs. Confirm the right project before enabling delivery.
-2. In GitHub Settings → Secrets and variables → Actions, set **VERCEL_TOKEN**, **VERCEL_ORG_ID** and **VERCEL_PROJECT_ID** as secrets. Limit the token to the appropriate team. Restrict the production environment to main.
-3. Set the repository Actions variable **VERCEL_DEPLOY_ENABLED** to **true**. Run the workflow manually on main or push a change. Until this variable is enabled the deployment job is skipped.
-4. After the checks pass, the production job sends the same revision to Vercel for a fresh build with its production environment. Keep Git deployment disabled in **vercel.json** to avoid a parallel deployment bypassing checks. The workflow never runs database migrations or updates hosted Auth templates.
-5. Check /robots.txt, /sitemap.xml, /panel/login, a tour, the quote flow and media responses on the deployed domain. To pause delivery set the variable to **false**. For rollback use the previous verified Vercel deployment.
+Connect the existing Mariners Vercel project to averissystemsltd/mecoventures, set main as its production branch, and expose Vercel system environment variables. Configure production settings including PORTAL_SIGNUP_ALLOWED_DOMAINS. Keep credentials out of Git. No Vercel token is required in GitHub Actions.
+
+Vercel builds Git pushes in parallel with GitHub Actions. Before a production build can finish, scripts/verify-production-ci.mjs requires a successful ci.yml push run for the same main commit. Preview builds skip this production check. The lookup uses GitHub's public API and requires a public repository. Failed checks, missing Git metadata or a prolonged API outage block release. After fixing transient errors, rerun the original push checks and redeploy that revision. Keep the Vercel build command in vercel.json in place.
+
+Check /robots.txt, /sitemap.xml, /panel/login and a tour on the production domains. Neither build applies migrations or modifies hosted Auth templates.
 
 ## Before launch
 

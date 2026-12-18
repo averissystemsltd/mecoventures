@@ -1,11 +1,9 @@
-import { publicPageUrl } from '@/lib/panel-url';
 import Link from 'next/link';
 
 import { Icons } from '@/components/icons';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { PortalOverviewStats } from '@/features/portal/api/types';
 import { hasMinimumRole, isSuperAdmin, type PortalRole } from '@/lib/auth/roles';
+import { publicPageUrl } from '@/lib/panel-url';
 import { cn } from '@/lib/utils';
 
 interface PortalOverviewProps {
@@ -14,20 +12,25 @@ interface PortalOverviewProps {
   role: PortalRole;
 }
 
+const catalogue: Record<string, { icon: typeof Icons.post; action: string }> = {
+  destinations: { icon: Icons.mapPin, action: 'Add destination' },
+  tours: { icon: Icons.compass, action: 'Create safari tour' },
+  experiences: { icon: Icons.sparkles, action: 'Add experience' },
+  accommodations: { icon: Icons.lodging, action: 'Add accommodation' },
+  blog: { icon: Icons.post, action: 'Write blog post' }
+};
+
+const surface =
+  'rounded-2xl border border-[#dae5ec] bg-white shadow-[0_4px_14px_-6px_#082f4920,0_1px_2px_#082f4908]';
+const interactive =
+  'transition-colors hover:bg-[#f2f8fa] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#007859]';
+
 export function PortalOverview({ stats, userName, role }: PortalOverviewProps) {
+  const canEdit = hasMinimumRole(role, 'editor');
+  const canReadEnquiries = hasMinimumRole(role, 'sales');
   const quickLinks = [
-    {
-      label: 'Subscribers',
-      href: '/panel/subscribers',
-      icon: Icons.send,
-      show: hasMinimumRole(role, 'editor')
-    },
-    {
-      label: 'Media Library',
-      href: '/panel/media',
-      icon: Icons.media,
-      show: hasMinimumRole(role, 'editor')
-    },
+    { label: 'Subscribers', href: '/panel/subscribers', icon: Icons.send, show: canEdit },
+    { label: 'Media Library', href: '/panel/media', icon: Icons.media, show: canEdit },
     {
       label: 'Site Settings',
       href: '/panel/settings',
@@ -35,142 +38,239 @@ export function PortalOverview({ stats, userName, role }: PortalOverviewProps) {
       show: isSuperAdmin(role)
     },
     { label: 'Team & Roles', href: '/panel/team', icon: Icons.teams, show: isSuperAdmin(role) },
-    {
-      label: 'Redirects',
-      href: '/panel/redirects',
-      icon: Icons.externalLink,
-      show: hasMinimumRole(role, 'editor')
-    }
+    { label: 'Redirects', href: '/panel/redirects', icon: Icons.externalLink, show: canEdit }
   ].filter((item) => item.show);
-  const launchSteps = [
-    {
-      done: (stats.modules.find((module) => module.key === 'destinations')?.total ?? 0) > 0,
-      href: '/panel/destinations/new',
-      label: 'Add a destination'
-    },
-    {
-      done: (stats.modules.find((module) => module.key === 'tours')?.total ?? 0) > 0,
-      href: '/panel/tours/new',
-      label: 'Create a safari tour'
-    },
-    {
-      done: (stats.modules.find((module) => module.key === 'experiences')?.total ?? 0) > 0,
-      href: '/panel/experiences/new',
-      label: 'Add an experience'
-    },
-    {
-      done: (stats.modules.find((module) => module.key === 'blog')?.published ?? 0) > 0,
-      href: '/panel/blog/new',
-      label: 'Publish a featured article'
-    }
-  ];
-  const showGettingStarted = launchSteps.some((step) => !step.done);
+  const total = stats.modules.reduce((sum, item) => sum + item.total, 0);
+  const published = stats.modules.reduce((sum, item) => sum + item.published, 0);
+  const unpublished = total - published;
+  const percent = total ? Math.round((100 * published) / total) : 0;
+  const pending = stats.newEnquiries;
+  const inbox = pending ? '/panel/enquiries?status=pending' : '/panel/enquiries';
+  const date = new Intl.DateTimeFormat('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Africa/Nairobi'
+  }).format(new Date());
 
   return (
-    <div className='space-y-6'>
-      <div className='flex flex-col gap-4 rounded-lg border border-[#E5E7EB] bg-white p-6 md:flex-row md:items-center md:justify-between'>
-        <div className='border-[#004372] pl-4 md:border-l-4'>
-          <p className='text-[#004372] text-xs font-semibold uppercase tracking-[0.14em]'>
-            Mariners Ecoventures
-          </p>
-          <p className='mt-1 text-2xl font-semibold text-[#111827]'>Welcome back, {userName}</p>
-        </div>
-        <div className='flex flex-wrap gap-3'>
-          <Link
-            className='inline-flex items-center gap-2 rounded-md bg-[#004372] px-4 py-2 text-sm font-medium text-white'
-            href='/panel/enquiries'
-            prefetch
-          >
-            <Icons.mail className='size-4' />
-            {stats.newEnquiries} pending enquiries
-          </Link>
+    <div className='@container space-y-5 text-[#0a314a]'>
+      <section className='relative isolate overflow-hidden rounded-2xl bg-[#072e48] px-6 py-7 text-white shadow-md @2xl:px-8 @2xl:py-8'>
+        <div
+          aria-hidden
+          className="absolute inset-y-0 right-0 -z-20 w-full bg-[url('/assets/journeys/dusk.webp')] bg-cover bg-[center_67%] @2xl:w-[68%]"
+        />
+        <div
+          aria-hidden
+          className='absolute inset-0 -z-10 bg-linear-to-r from-[#072e48] via-[#072e48]/85 to-black/30 @2xl:from-32% @2xl:via-[#072e48]/55 @2xl:via-55% @2xl:to-transparent'
+        />
+        <p className='flex items-center gap-2 text-sm font-medium text-[#e2f3fa]'>
+          <Icons.calendar aria-hidden className='size-4 text-[#ffbf5c]' />
+          {date}
+        </p>
+        <h2 className='mt-2 max-w-xl text-2xl font-semibold tracking-tight wrap-anywhere @2xl:text-3xl'>
+          Welcome back, {userName}
+        </h2>
+        <div className='mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold'>
+          {canReadEnquiries && (
+            <Link
+              href={inbox}
+              className='group inline-flex items-center gap-3 rounded-lg bg-[#ffbc56] px-4 py-2.5 text-[#082f49] transition-colors hover:bg-[#ffd08a]'
+            >
+              {pending ? 'Review pending enquiries' : 'View enquiries'}{' '}
+              <Icons.arrowRight
+                aria-hidden
+                className='size-4 motion-safe:transition-transform group-hover:translate-x-0.5'
+              />
+            </Link>
+          )}
           <a
-            className='inline-flex items-center gap-2 rounded-md border border-[#E5E7EB] px-4 py-2 text-sm font-medium text-[#111827] hover:bg-[#F9FAFB]'
+            className='inline-flex items-center gap-2 py-2 hover:underline'
             href={publicPageUrl()}
             rel='noopener noreferrer'
             target='_blank'
           >
-            <Icons.world className='size-4' />
-            View website
+            View website <Icons.externalLink aria-hidden className='size-4' />
           </a>
         </div>
-      </div>
+      </section>
 
-      {showGettingStarted ? (
-        <Card className='border-[#E5E7EB] bg-white'>
-          <CardHeader>
-            <CardTitle className='text-base text-[#111827]'>Getting started</CardTitle>
-          </CardHeader>
-          <CardContent className='grid gap-2 sm:grid-cols-2'>
-            {launchSteps.map((step) => (
-              <Link
-                className={cn(
-                  'flex items-center justify-between rounded-md border border-[#E5E7EB] px-4 py-3 text-sm font-medium transition-colors hover:bg-[#F9FAFB]',
-                  step.done ? 'text-[#6B7280]' : 'text-[#111827]'
-                )}
-                href={step.href}
-                key={step.href}
-                prefetch
-              >
-                <span>{step.label}</span>
-                {step.done ? (
-                  <Icons.check className='text-[#004372] size-4' />
-                ) : (
-                  <Icons.arrowRight className='text-[#9CA3AF] size-4' />
-                )}
-              </Link>
-            ))}
-          </CardContent>
-        </Card>
-      ) : null}
-
-      <div className='grid gap-4 md:grid-cols-2 xl:grid-cols-3'>
-        {stats.modules.map((module) => (
-          <Link aria-label={module.label} href={module.href} key={module.key} prefetch>
-            <Card className='h-full border-[#E5E7EB] bg-white transition-colors hover:border-[#004372]/40'>
-              <CardHeader className='pb-2'>
-                <CardTitle className='text-base text-[#111827]'>{module.label}</CardTitle>
-              </CardHeader>
-              <CardContent className='space-y-3'>
-                <div className='flex items-end justify-between'>
-                  <div>
-                    <p className='text-3xl font-semibold text-[#111827]'>{module.total}</p>
-                    <p className='text-[#6B7280] text-xs uppercase tracking-wide'>Total</p>
-                  </div>
-                  <Icons.arrowRight className='text-[#9CA3AF] size-4' />
-                </div>
-                <div className='flex gap-2'>
-                  <Badge variant='secondary'>{module.published} published</Badge>
-                  <Badge variant='outline'>{module.draft} draft</Badge>
-                </div>
-              </CardContent>
-            </Card>
+      <div
+        className={cn('grid grid-cols-2 gap-3 @2xl:gap-5', canReadEnquiries && '@3xl:grid-cols-3')}
+      >
+        {canReadEnquiries && (
+          <Link
+            href={inbox}
+            className={cn(
+              surface,
+              interactive,
+              'group col-span-2 flex items-center justify-between gap-2 p-5 @3xl:col-span-1'
+            )}
+          >
+            <div>
+              <p className='text-sm font-semibold'>Pending enquiries</p>
+              <p className='mt-2 text-4xl font-bold tracking-tight tabular-nums'>{pending}</p>
+              <p className='mt-2 text-xs text-slate-600'>
+                {stats.totalEnquiries} {stats.totalEnquiries === 1 ? 'enquiry' : 'enquiries'} in
+                total
+              </p>
+            </div>
+            <span className='grid size-14 shrink-0 place-items-center rounded-2xl bg-[#e6f2fb] text-[#004372] motion-safe:transition-transform group-hover:-translate-y-1'>
+              <Icons.mail aria-hidden className='size-7' />
+            </span>
           </Link>
-        ))}
+        )}
+        <div
+          className={cn(
+            surface,
+            'relative flex flex-wrap items-center justify-between gap-3 p-4 @2xl:p-5'
+          )}
+        >
+          <div>
+            <p className='text-sm font-semibold'>Published</p>
+            <p className='mt-2 text-4xl font-bold tracking-tight text-[#006747] tabular-nums'>
+              {published}
+            </p>
+            <p className='mt-2 text-xs text-slate-600'>Live on the website</p>
+          </div>
+          <div
+            className='grid size-16 place-items-center rounded-full text-sm font-semibold text-[#006747]'
+            style={{ background: `conic-gradient(#008462 ${percent}%, #e4f1eb 0)` }}
+          >
+            <span className='grid size-[52px] place-items-center rounded-full bg-white'>
+              {percent}%
+            </span>
+          </div>
+        </div>
+        <a
+          href='#catalogue'
+          className={cn(
+            surface,
+            interactive,
+            'group flex flex-wrap items-center justify-between gap-3 p-4 @2xl:p-5'
+          )}
+        >
+          <div>
+            <p className='text-sm font-semibold'>Unpublished</p>
+            <p className='mt-2 text-4xl font-bold tracking-tight text-[#a35408] tabular-nums'>
+              {unpublished}
+            </p>
+            <p className='mt-2 text-xs text-slate-600'>
+              {unpublished ? 'Review by section' : 'All up to date'}
+            </p>
+          </div>
+          <span className='grid size-14 place-items-center rounded-2xl bg-[#fff2db] text-[#a35408] motion-safe:transition-transform group-hover:-translate-y-1'>
+            <Icons.edit aria-hidden className='size-7' />
+          </span>
+        </a>
       </div>
 
-      {quickLinks.length > 0 ? (
-        <Card className='border-[#E5E7EB] bg-white'>
-          <CardHeader>
-            <CardTitle className='text-base text-[#111827]'>Quick links</CardTitle>
-          </CardHeader>
-          <CardContent className='grid gap-3 sm:grid-cols-2 lg:grid-cols-4'>
-            {quickLinks.map((item) => (
-              <Link
-                className={cn(
-                  'flex items-center gap-3 rounded-md border border-[#E5E7EB] px-4 py-3 text-sm font-medium text-[#111827] transition-colors hover:bg-[#F9FAFB]'
-                )}
-                href={item.href}
-                key={item.href}
-                prefetch
-              >
-                <item.icon className='text-[#004372] size-4' />
-                {item.label}
-              </Link>
-            ))}
-          </CardContent>
-        </Card>
-      ) : null}
+      <div
+        className={cn(
+          'grid items-start gap-5',
+          quickLinks.length > 0 && '@4xl:grid-cols-[minmax(0,2fr)_minmax(14rem,1fr)]'
+        )}
+      >
+        <section id='catalogue' className={cn(surface, 'scroll-mt-20 overflow-hidden')}>
+          <div className='flex flex-wrap items-center justify-between gap-2 px-5 py-4'>
+            <h2 className='text-lg font-semibold tracking-tight'>Content catalogue</h2>
+            <span className='text-sm text-slate-600'>
+              {total} {total === 1 ? 'item' : 'items'}
+            </span>
+          </div>
+          <div className='divide-y divide-slate-100 border-t border-slate-100'>
+            {stats.modules.map((item) => {
+              const { icon: Icon, action } = catalogue[item.key] ?? {
+                icon: Icons.page,
+                action: 'Add item'
+              };
+              return (
+                <div key={item.key} className='flex items-center'>
+                  <Link
+                    href={item.href}
+                    prefetch={false}
+                    className={cn(
+                      interactive,
+                      'group grid min-w-0 flex-1 grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 px-4 py-3 @xl:grid-cols-[auto_minmax(9rem,1fr)_1fr] @xl:px-5'
+                    )}
+                  >
+                    <span className='grid size-9 place-items-center rounded-xl bg-[#edf5f9] text-[#075477]'>
+                      <Icon aria-hidden className='size-5' />
+                    </span>
+                    <span className='text-sm font-semibold group-hover:text-[#006747]'>
+                      {item.label}
+                    </span>
+                    <div className='col-span-2 space-y-2 @xl:col-span-1'>
+                      <div className='flex justify-between gap-2 text-xs tabular-nums text-slate-600'>
+                        <span>{item.published} live</span>
+                        <span className={cn(item.draft > 0 && 'font-medium text-[#914b00]')}>
+                          {item.draft} unpublished
+                        </span>
+                      </div>
+                      <div
+                        className={cn(
+                          'h-1.5 overflow-hidden rounded-full',
+                          item.total ? 'bg-[#ffbf60]' : 'bg-slate-100'
+                        )}
+                        aria-hidden
+                      >
+                        <div
+                          className='h-full rounded-full bg-[#008462]'
+                          style={{
+                            width: `${item.total ? (100 * item.published) / item.total : 0}%`
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </Link>
+                  {canEdit && (
+                    <Link
+                      aria-label={action}
+                      title={action}
+                      prefetch={false}
+                      href={item.href + '/new'}
+                      className={cn(
+                        interactive,
+                        'mr-3 grid size-9 place-items-center rounded-lg border border-slate-200 text-[#004372] hover:border-[#004372]'
+                      )}
+                    >
+                      <Icons.add aria-hidden className='size-4' />
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+        {quickLinks.length > 0 && (
+          <section className={cn(surface, 'overflow-hidden')}>
+            <h2 className='px-5 py-4 text-lg font-semibold tracking-tight'>Quick links</h2>
+            <div className='divide-y divide-slate-100 border-t border-slate-100'>
+              {quickLinks.map(({ label, href, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  prefetch={false}
+                  className={cn(
+                    interactive,
+                    'group flex items-center gap-3 px-5 py-3 text-sm font-medium'
+                  )}
+                >
+                  <span className='grid size-9 place-items-center rounded-xl bg-[#e8f5ef] text-[#006747]'>
+                    <Icon aria-hidden className='size-4.5' />
+                  </span>
+                  {label}
+                  <Icons.arrowRight
+                    aria-hidden
+                    className='ml-auto size-4 text-slate-500 motion-safe:transition-transform group-hover:translate-x-1'
+                  />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }
