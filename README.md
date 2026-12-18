@@ -8,7 +8,7 @@ Use Node 22 and Bun 1.3.14. Run **bun install --frozen-lockfile**, copy **env.ex
 
 ## Checks
 
-Run **bun run lint**, **bun test --isolate scripts**, **bun run tsc --noEmit** and **bun run build**. To verify a local production build, run **bun run start -H 127.0.0.1 -p 3186** and then **node scripts/check-routes.mjs**.
+Run **bun run lint**, **bun test --isolate scripts**, **bun run next typegen**, **bun run tsc --noEmit** and **bun run build**. To verify a local production build, run **bun run start -H 127.0.0.1 -p 3186** and then **node scripts/check-routes.mjs**.
 
 GitHub Actions runs checks for pull requests to main and pushes to main. It uses an isolated, empty catalogue on the runner. This tests routing and build behavior without access to customer data. Verify real content and signed-in workflows separately.
 
