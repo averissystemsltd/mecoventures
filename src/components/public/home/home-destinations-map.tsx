@@ -1,0 +1,122 @@
+'use client';
+
+import { publicLabel } from '@/lib/i18n/public-label';
+import Image from 'next/image';
+import Link from 'next/link';
+
+import type { BrandCountryId } from '@/features/experiences/public/country-map-copy';
+import { ExperienceAfricaMap } from '@/components/public/experiences/experience-africa-map';
+import { Icons } from '@/components/icons';
+import { SectionHeader } from '@/components/public/ui/section-header';
+import { useSitePhotos } from '@/components/public/site-photos-provider';
+import { localePath } from '@/lib/public/locale-path';
+import { cn } from '@/lib/utils';
+
+const HOME_COUNTRY_TILES = [
+  {
+    href: '/safaris/kenya',
+    imageAlt: 'Maasai Mara plains on a Kenya safari with Mariners Ecoventures',
+    imageSlot: 'home-dest-kenya' as const,
+    label: 'Kenya safaris',
+    body: 'Maasai Mara big cats, Amboseli elephants under Kilimanjaro, Tsavo, and the migration on the Kenyan side of the river.'
+  },
+  {
+    href: '/tours?collection=kenya-mountain-climbing',
+    imageAlt: 'Explore the highlands of Kenya',
+    imageSlot: 'home-dest-mountain' as const,
+    label: 'Mountain climbing',
+    body: 'Compare trekking routes on Mount Kenya and day hikes from Nairobi.'
+  },
+  {
+    href: '/tours?collection=day-trips',
+    imageAlt: 'Wildlife on a day trip in Kenya',
+    imageSlot: 'home-dest-day-trips' as const,
+    label: 'Day trips',
+    body: 'Discover the Rift Valley lakes and nearby wildlife reserves in a day.'
+  }
+] as const;
+
+type HomeDestinationsMapProps = {
+  description?: string;
+  excludedCountryIds?: readonly BrandCountryId[];
+  eyebrow?: string;
+  fitWestBufferIsos?: readonly string[];
+  locale: string;
+  showCountryTiles?: boolean;
+  title?: string;
+};
+
+export function HomeDestinationsMap({
+  description = 'Choose a longer safari, a mountain trek or a day trip from Nairobi.',
+  excludedCountryIds,
+  eyebrow = 'Where we take you',
+  fitWestBufferIsos,
+  locale,
+  showCountryTiles = false,
+  title = 'Explore Kenya at your own pace'
+}: HomeDestinationsMapProps) {
+  const photos = useSitePhotos();
+
+  return (
+    <section className='bg-[var(--brand-warm-gray)]'>
+      <div
+        className={cn(
+          'brand-container pt-[clamp(4.25rem,7.5vw,6.75rem)]',
+          showCountryTiles && 'pb-[clamp(4.25rem,7.5vw,6.75rem)]'
+        )}
+      >
+        <SectionHeader
+          description={publicLabel(locale, description)}
+          eyebrow={eyebrow ? publicLabel(locale, eyebrow) : undefined}
+          title={publicLabel(locale, title)}
+        />
+
+        {showCountryTiles ? (
+          <div className='mt-12 grid gap-6 md:grid-cols-3'>
+            {HOME_COUNTRY_TILES.map((tile) => (
+              <Link prefetch={false}
+                className='group relative block overflow-hidden rounded-[var(--brand-radius)] bg-[var(--brand-primary)]'
+                href={localePath(locale, tile.href)}
+                key={tile.href}
+              >
+                <span className='relative block aspect-[4/3] min-h-[17.5rem]'>
+                  <Image
+                    alt={tile.imageAlt}
+                    className='object-cover transition-transform duration-500 group-hover:scale-105'
+                    fill
+                    sizes='(max-width:768px) 100vw, 33vw'
+                    src={photos[tile.imageSlot]}
+                  />
+                  <span
+                    aria-hidden
+                    className='absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/5'
+                  />
+                  <span className='absolute inset-x-0 bottom-0 p-5 lg:p-6'>
+                    <span className='block font-display text-[1.35rem] leading-tight text-white lg:text-[1.5rem]'>
+                      {publicLabel(locale, tile.label)}
+                    </span>
+                    <span className='mt-2 block text-sm leading-6 text-white/88'>
+                      {publicLabel(locale, tile.body)}
+                    </span>
+                    <span className='mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[var(--brand-gold)]'>
+                      {publicLabel(locale, 'View safaris')}
+                      <Icons.arrowRight className='h-3 w-3 transition-transform group-hover:translate-x-1' />
+                    </span>
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        ) : null}
+
+      </div>
+
+      {!showCountryTiles && (
+        <ExperienceAfricaMap
+          excludedCountryIds={excludedCountryIds}
+          fitWestBufferIsos={fitWestBufferIsos}
+        />
+      )}
+    </section>
+  );
+}

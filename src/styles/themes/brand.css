@@ -1,0 +1,68 @@
+[data-theme='brand'] {
+  --background: #f6fafb;
+  --foreground: #132e40;
+  --card: #ffffff;
+  --card-foreground: #132e40;
+  --popover: #ffffff;
+  --popover-foreground: #132e40;
+  --primary: #004372;
+  --primary-foreground: #ffffff;
+  --secondary: #e6f2f6;
+  --secondary-foreground: #062e49;
+  --muted: #edf4f6;
+  --muted-foreground: #496473;
+  --accent: #dcf2ea;
+  --accent-foreground: #00593c;
+  --destructive: #cb3535;
+  --destructive-foreground: #ffffff;
+  --border: #d7e6ea;
+  --input: #c7dbe3;
+  --ring: #007458;
+  --chart-1: #004372;
+  --chart-2: #007458;
+  --chart-3: #ffaf47;
+  --chart-4: #267f9e;
+  --chart-5: #e87539;
+  --sidebar: #062e49;
+  --sidebar-foreground: #f0fbff;
+  --sidebar-primary: #ffba55;
+  --sidebar-primary-foreground: #062e49;
+  --sidebar-accent: #105479;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #20526c;
+  --sidebar-ring: #ffba55;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-serif: var(--font-playfair, 'Playfair Display', Georgia, serif);
+  --font-mono: ui-monospace, monospace;
+  --radius: 0.75rem;
+}
+
+[data-theme='brand'].dark {
+  --background: #071f30;
+  --foreground: #ebf8fa;
+  --card: #0c2b40;
+  --card-foreground: #ebf8fa;
+  --popover: #0c2b40;
+  --popover-foreground: #ebf8fa;
+  --primary: #78cfef;
+  --primary-foreground: #062e49;
+  --secondary: #153c52;
+  --secondary-foreground: #ebf8fa;
+  --muted: #153c52;
+  --muted-foreground: #a6c2ce;
+  --accent: #10554a;
+  --accent-foreground: #e5fff6;
+  --destructive: #e65555;
+  --destructive-foreground: #ffffff;
+  --border: #26485a;
+  --input: #31586e;
+  --ring: #78cfef;
+  --sidebar: #051b2b;
+  --sidebar-foreground: #ebf8fa;
+  --sidebar-primary: #ffba55;
+  --sidebar-primary-foreground: #062e49;
+  --sidebar-accent: #105479;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #20526c;
+  --sidebar-ring: #ffba55;
+}

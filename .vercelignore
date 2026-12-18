@@ -1,0 +1,13 @@
+.env*
+.git
+.github
+.agents
+.claude
+.cursor
+.vscode
+supabase/.temp
+docs
+scripts/ci-catalogue.mjs
+scripts/check-routes.mjs
+*.log
+*.tsbuildinfo

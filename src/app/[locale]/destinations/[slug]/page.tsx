@@ -1,0 +1,215 @@
+import { pageTitle } from '@/lib/seo/metadata';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+
+import { DestinationDetailShell } from '@/components/public/destinations/destination-detail-shell';
+import { DestinationParksSection } from '@/components/public/destinations/destination-parks-section';
+import { DestinationTripsSection } from '@/components/public/destinations/destination-trips-section';
+import { ParkScrollTabs, type ParkTab } from '@/components/public/national-parks/park-scroll-tabs';
+import { RouteAccommodationsSection } from '@/components/public/tours/route-accommodations-section';
+import { getDestinationParks } from '@/lib/public/national-parks';
+import {
+  getDestinationAccommodations,
+  getDestinationTours,
+  getPublicDestinationDetail
+} from '@/lib/public/site-data';
+import { formatTourPrice } from '@/lib/public/tour-format';
+import { createCatalogClient } from '@/lib/supabase/catalog';
+import { absoluteUrl, buildAlternates, buildDestinationJsonLd, buildFaqJsonLd } from '@/lib/seo';
+
+type DestinationPageProps = {
+  params: Promise<{
+    locale: string;
+    slug: string;
+  }>;
+};
+
+type DestinationTranslation = {
+  destination: { id: string; country: string | null; status: string };
+  faqs: unknown;
+  locale: string;
+  name: string;
+  og_image?: { alt: string | null; url: string | null } | null;
+  seo_description: string | null;
+  seo_title: string | null;
+  slug: string;
+  summary: string | null;
+};
+
+export async function generateMetadata(props: DestinationPageProps): Promise<Metadata> {
+  const { locale, slug } = await props.params;
+  const supabase = createCatalogClient();
+
+  const { data: destination } = await supabase
+    .from('destination_translations')
+    .select(
+      `
+      slug,
+      locale,
+      name,
+      summary,
+      seo_title,
+      seo_description,
+      og_image:media_assets!destination_translations_og_image_id_fkey(url, alt),
+      destination:destinations!inner(id, status, country)
+    `
+    )
+    .eq('locale', locale)
+    .eq('slug', slug)
+    .eq('destination.status', 'published')
+    .single<DestinationTranslation>();
+
+  if (!destination) notFound();
+
+  const canonical = absoluteUrl(`/destinations/${destination.slug}`);
+  const title = destination.seo_title || `${destination.name} Safari Guide | Mariners Ecoventures`;
+  const description = destination.seo_description || destination.summary || '';
+
+  return {
+    title: pageTitle(title),
+    description,
+    alternates: {
+      canonical,
+      languages: await buildAlternates({
+        table: 'destination_translations',
+        parentId: destination.destination.id,
+        parentKey: 'destination_id',
+        pathBuilder: (item) => `/destinations/${item.slug}`
+      })
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: 'website',
+      images: destination.og_image?.url
+        ? [{ url: destination.og_image.url, alt: destination.og_image.alt || title }]
+        : []
+    }
+  };
+}
+
+export default async function DestinationDetailPage(props: DestinationPageProps) {
+  const { locale, slug } = await props.params;
+  const destination = await getPublicDestinationDetail(locale, slug);
+
+  if (!destination) notFound();
+
+  const [tours, accommodations, destinationParks] = await Promise.all([
+    getDestinationTours(locale, destination.id),
+    getDestinationAccommodations(locale, destination.id),
+    getDestinationParks(locale, destination.id)
+  ]);
+
+  const jsonLd = buildDestinationJsonLd(
+    {
+      country: destination.country,
+      description: destination.descriptionHtml ?? undefined,
+      faqs: destination.faqs,
+      locale,
+      name: destination.name,
+      region: destination.region,
+      slug: destination.slug,
+      summary: destination.summary,
+      title: destination.name
+    },
+    `/destinations/${destination.slug}`
+  );
+  const faqJsonLd = buildFaqJsonLd(destination.faqs);
+  const tabs: ParkTab[] = [
+    destination.descriptionHtml ? { id: 'why-go', label: 'Why Go' } : null,
+    destination.wildlife.length ? { id: 'where-to-go', label: 'Where To Go' } : null,
+    destinationParks.length ? { id: 'parks', label: 'Parks' } : null,
+    destination.bestTime ? { id: 'when-to-go', label: 'When To Go' } : null,
+    destination.faqs.length ? { id: 'destination-faqs', label: 'FAQs' } : null,
+    accommodations.length ? { id: 'accommodation', label: 'Accommodation' } : null,
+    tours.length ? { id: 'costs', label: 'Costs' } : null,
+    { id: 'tours-safaris', label: 'Tours & Safaris' }
+  ].filter((tab): tab is ParkTab => tab !== null);
+
+  return (
+    <>
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {faqJsonLd ? (
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
+      <ParkScrollTabs tabs={tabs} />
+      <DestinationDetailShell destination={destination} locale={locale} />
+      <DestinationParksSection
+        destinationName={destination.name}
+        locale={locale}
+        parks={destinationParks}
+      />
+      {accommodations.length ? (
+        <section className='brand-section scroll-mt-36 bg-white' id='accommodation'>
+          <div className='brand-container'>
+            <RouteAccommodationsSection
+              accommodations={accommodations}
+              description={`These properties are linked through safari routes that include ${destination.name}, keeping accommodation recommendations relevant to the destination.`}
+              id='destination-accommodation-list'
+              title={`Places to Stay Around ${destination.name}`}
+            />
+          </div>
+        </section>
+      ) : null}
+      {tours.length ? (
+        <DestinationCostsSection destinationName={destination.name} tours={tours} />
+      ) : null}
+      <DestinationTripsSection destinationName={destination.name} locale={locale} tours={tours} />
+    </>
+  );
+}
+
+function DestinationCostsSection({
+  destinationName,
+  tours
+}: {
+  destinationName: string;
+  tours: Awaited<ReturnType<typeof getDestinationTours>>;
+}) {
+  const prices = tours.flatMap((tour) => {
+    const values = [tour.minPrice, tour.maxPrice, tour.priceFrom].filter(
+      (price): price is number => typeof price === 'number' && Number.isFinite(price)
+    );
+    return values;
+  });
+  const min = prices.length ? Math.min(...prices) : null;
+  const max = prices.length ? Math.max(...prices) : null;
+
+  return (
+    <section className='brand-section scroll-mt-36 bg-[var(--brand-ivory)]' id='costs'>
+      <div className='brand-container'>
+        <div className='brand-contact-credentials-box grid gap-8 !p-6 md:grid-cols-[1fr_280px] md:!p-8'>
+          <div>
+            <p className='brand-eyebrow'>Costs</p>
+            <h2 className='brand-heading mt-3 font-display text-2xl'>
+              {destinationName} Safari Cost Guide
+            </h2>
+            <p className='brand-body mt-3 text-base leading-7'>
+              Costs are based on published tours linked to this destination. Final quotes depend on
+              travel dates, group size, lodge tier, and route adjustments.
+            </p>
+          </div>
+          <div className='rounded-[var(--brand-radius)] bg-[var(--brand-primary)] p-5 text-white'>
+            <span className='block text-xs font-bold uppercase tracking-[0.14em] text-white/70'>
+              Published Range
+            </span>
+            <strong className='font-price mt-2 block text-3xl'>
+              {min ? formatTourPrice(min) : 'On request'}
+            </strong>
+            {max && max !== min ? (
+              <span className='mt-1 block text-sm text-white/75'>to {formatTourPrice(max)}</span>
+            ) : null}
+            <span className='mt-3 block text-xs text-white/65'>per person guidance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

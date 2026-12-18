@@ -1,0 +1,259 @@
+import { pageTitle } from '@/lib/seo/metadata';
+import { publicLabel } from '@/lib/i18n/public-label';
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+
+import { Icons } from '@/components/icons';
+import { FaqSection } from '@/components/public/faq-section';
+import { BrandButton } from '@/components/public/ui/brand-button';
+import { BrandButtonGroup } from '@/components/public/ui/brand-button-group';
+import { BRAND_PUBLIC_HERO_IMAGES } from '@/config/brand';
+import { getFleetVehicleBySlug } from '@/lib/public/fleet';
+import { localePath } from '@/lib/public/locale-path';
+import { absoluteUrl, buildAlternates, buildFaqJsonLd } from '@/lib/seo';
+
+type FleetVehiclePageProps = {
+  params: Promise<{ locale: string; slug: string }>;
+};
+
+export async function generateMetadata({ params }: FleetVehiclePageProps): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const vehicle = await getFleetVehicleBySlug(locale, slug);
+  if (!vehicle) notFound();
+
+  const canonical = absoluteUrl(`/our-fleet/${vehicle.slug}`);
+  const title = vehicle.seoTitle || `${vehicle.title} | Safari Fleet | Mariners Ecoventures`;
+  const description =
+    vehicle.seoDescription ||
+    vehicle.summary ||
+    'Explore Mariners Ecoventures vehicle details, comfort features, and private safari support.';
+
+  return {
+    title: pageTitle(title),
+    description,
+    alternates: {
+      canonical,
+      languages: await buildAlternates({
+        table: 'fleet_vehicle_translations',
+        parentId: vehicle.id,
+        parentKey: 'vehicle_id',
+        pathBuilder: (item) => `/our-fleet/${item.slug}`
+      })
+    },
+    openGraph: {
+      title,
+      description,
+      images: vehicle.imageUrl ? [{ url: vehicle.imageUrl, alt: vehicle.imageAlt || title }] : [],
+      type: 'website',
+      url: canonical
+    }
+  };
+}
+
+export default async function FleetVehicleDetailPage({ params }: FleetVehiclePageProps) {
+  const { locale, slug } = await params;
+  const vehicle = await getFleetVehicleBySlug(locale, slug);
+  if (!vehicle) notFound();
+
+  const heroFallback = BRAND_PUBLIC_HERO_IMAGES.fleet;
+  const heroImage = vehicle.imageUrl ?? heroFallback.imageUrl;
+  const heroAlt = vehicle.imageAlt ?? heroFallback.imageAlt;
+  const faqJsonLd = buildFaqJsonLd(vehicle.faqs);
+  const highlights = [
+    vehicle.vehicleType ? { label: 'Vehicle type', value: vehicle.vehicleType } : null,
+    vehicle.capacity ? { label: 'Capacity', value: `${vehicle.capacity} guests` } : null,
+    vehicle.features.length
+      ? { label: 'Features', value: `${vehicle.features.length} listed` }
+      : null
+  ].filter((item): item is { label: string; value: string } => Boolean(item));
+
+  return (
+    <main className='bg-white'>
+      {faqJsonLd ? (
+        <script
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          type='application/ld+json'
+        />
+      ) : null}
+
+      <section className='relative isolate flex min-h-[clamp(380px,54vh,580px)] items-center overflow-hidden bg-[var(--brand-primary-dark)] text-white'>
+        <Image alt={heroAlt} className='object-cover' fill priority sizes='100vw' src={heroImage} />
+        <div aria-hidden className='absolute inset-0 bg-black/55' />
+        <div
+          aria-hidden
+          className='absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent'
+        />
+        <div className='brand-container relative z-10 py-12'>
+          <nav
+            aria-label={publicLabel(locale, 'Breadcrumb')}
+            className='mb-8 flex flex-wrap items-center justify-center gap-x-3 text-sm font-semibold uppercase tracking-[0.14em] text-white/75'
+          >
+            <a className='transition-colors hover:text-white' href={localePath(locale)}>
+              {publicLabel(locale, 'Home')}
+            </a>
+            <span aria-hidden className='text-white/50'>
+              |
+            </span>
+            <a
+              className='transition-colors hover:text-white'
+              href={localePath(locale, '/our-fleet')}
+            >
+              {publicLabel(locale, 'Our Fleet')}
+            </a>
+          </nav>
+          <div className='mx-auto max-w-3xl text-center'>
+            <p className='text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-lime)]'>
+              {vehicle.vehicleType || 'Safari Vehicle'}
+            </p>
+            <h1 className='mt-4 font-display text-[clamp(2.35rem,5vw,4rem)] leading-[1.08] text-white'>
+              {vehicle.title}
+            </h1>
+            <span aria-hidden className='brand-gold-line mt-5' />
+            {vehicle.summary ? (
+              <p className='mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/88'>
+                {vehicle.summary}
+              </p>
+            ) : null}
+          </div>
+        </div>
+      </section>
+
+      <section className='border-b border-[var(--brand-line)] bg-white'>
+        <div className='brand-container py-8'>
+          <div className='grid gap-4 md:grid-cols-3'>
+            {highlights.length ? (
+              highlights.map((item) => (
+                <div
+                  className='rounded-[var(--brand-radius)] border border-[var(--brand-line)] bg-[var(--brand-ivory)] p-5'
+                  key={item.label}
+                >
+                  <p className='text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-muted)]'>
+                    {item.label}
+                  </p>
+                  <p className='brand-heading mt-2 font-display text-2xl'>{item.value}</p>
+                </div>
+              ))
+            ) : (
+              <div className='rounded-[var(--brand-radius)] border border-[var(--brand-line)] bg-[var(--brand-ivory)] p-5 md:col-span-3'>
+                <p className='brand-body text-[var(--brand-muted)]'>
+                  {publicLabel(
+                    locale,
+                    'Vehicle facts will appear here once capacity and feature details are added in the portal.'
+                  )}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className='brand-section bg-white'>
+        <div className='brand-container grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start'>
+          <article className='min-w-0'>
+            <p className='brand-eyebrow'>{publicLabel(locale, 'Fleet Detail')}</p>
+            <h2 className='brand-heading mt-3 font-display text-[clamp(1.9rem,3.5vw,2.75rem)] leading-tight'>
+              {publicLabel(locale, 'Built for comfortable safari days')}
+            </h2>
+
+            {vehicle.descriptionHtml ? (
+              <div
+                className='brand-legal-prose mt-7 max-w-3xl'
+                dangerouslySetInnerHTML={{ __html: vehicle.descriptionHtml }}
+              />
+            ) : vehicle.summary ? (
+              <p className='brand-body mt-7 max-w-3xl text-base leading-8'>{vehicle.summary}</p>
+            ) : (
+              <p className='brand-body mt-7 max-w-3xl text-base leading-8 text-[var(--brand-muted)]'>
+                {publicLabel(
+                  locale,
+                  "Add a public description in the portal to describe this vehicle's comfort, photography setup, luggage space, and route suitability."
+                )}
+              </p>
+            )}
+
+            {vehicle.features.length ? (
+              <div className='mt-10'>
+                <h3 className='brand-heading font-display text-2xl'>
+                  {publicLabel(locale, 'Vehicle Features')}
+                </h3>
+                <ul className='mt-5 grid gap-3 sm:grid-cols-2'>
+                  {vehicle.features.map((feature) => (
+                    <li
+                      className='flex items-start gap-3 rounded-[var(--brand-radius)] border border-[var(--brand-line)] bg-[var(--brand-ivory)] p-4 text-sm leading-6 text-[var(--brand-ink)]'
+                      key={feature}
+                    >
+                      <Icons.check className='mt-0.5 size-4 shrink-0 text-[var(--brand-primary)]' />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {vehicle.gallery.length > 1 ? (
+              <div className='mt-12'>
+                <h3 className='brand-heading font-display text-2xl'>
+                  {publicLabel(locale, 'Gallery')}
+                </h3>
+                <div className='mt-5 grid gap-4 sm:grid-cols-2'>
+                  {vehicle.gallery.map((image) => (
+                    <div
+                      className='relative aspect-[4/3] overflow-hidden rounded-[var(--brand-radius)] bg-[var(--brand-primary)]'
+                      key={image.id}
+                    >
+                      {image.url ? (
+                        <Image
+                          alt={image.alt || vehicle.title}
+                          className='object-cover'
+                          fill
+                          sizes='(max-width: 768px) 100vw, 50vw'
+                          src={image.url}
+                        />
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </article>
+
+          <aside className='sticky top-[calc(var(--brand-topbar-h)+var(--brand-header-h)+1rem)] rounded-[var(--brand-radius)] border border-[var(--brand-line)] bg-[var(--brand-primary-dark)] p-6 text-white'>
+            <p className='text-xs font-bold uppercase tracking-[0.16em] text-white/60'>
+              {publicLabel(locale, 'Plan With This Vehicle')}
+            </p>
+            <h2 className='mt-3 font-display text-3xl leading-tight'>
+              {publicLabel(locale, 'Ask for availability')}
+            </h2>
+            <p className='mt-4 text-sm leading-7 text-white/75'>
+              {publicLabel(
+                locale,
+                'Share your route, dates, group size, and comfort expectations. Our team will confirm the best vehicle match for the safari.'
+              )}
+            </p>
+            <BrandButtonGroup className='mt-6'>
+              <BrandButton href={localePath(locale, '/contact')} variant='gold'>
+                {publicLabel(locale, 'Enquire Now')}
+              </BrandButton>
+              <BrandButton
+                className='border-white/35'
+                href={localePath(locale, '/tours')}
+                variant='gold-outline'
+              >
+                {publicLabel(locale, 'View Safari Tours')}
+              </BrandButton>
+            </BrandButtonGroup>
+          </aside>
+        </div>
+      </section>
+
+      {vehicle.faqs.length ? (
+        <FaqSection
+          faqs={vehicle.faqs}
+          headingId='fleet-faq-heading'
+          title={publicLabel(locale, 'Fleet questions')}
+        />
+      ) : null}
+    </main>
+  );
+}
