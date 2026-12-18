@@ -3645,39 +3645,20 @@ body:has(.team-member-dialog[data-state='open']) [data-slot='dialog-overlay'] {
 }
 
 .public-site .nr-footer {
-  background: #004372;
+  background: linear-gradient(120deg, var(--brand-primary), var(--brand-primary-dark));
   color: #fff;
   overflow: hidden;
   position: relative;
 }
 
-.public-site .nr-footer::before {
-  background-image: url('/assets/footer/wildebeest-amboseli.png');
-  background-position: right bottom;
-  background-repeat: no-repeat;
-  background-size: cover;
+/* The homepage already shows this scene in the CTA immediately above the footer. */
+.public-site main:not(:has(.me-outro)) + .nr-footer::before {
+  background: url('/assets/journeys/amboseli.webp') center bottom / cover no-repeat;
   content: '';
   inset: 0;
+  opacity: 0.24;
   pointer-events: none;
   position: absolute;
-  z-index: 0;
-}
-
-.public-site .nr-footer::after {
-  background: linear-gradient(
-    100deg,
-    rgba(0, 67, 114, 0.96) 0%,
-    rgba(0, 67, 114, 0.9) 32%,
-    rgba(0, 67, 114, 0.62) 55%,
-    rgba(0, 67, 114, 0.28) 72%,
-    rgba(0, 67, 114, 0.08) 88%,
-    transparent 100%
-  );
-  content: '';
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-  z-index: 0;
 }
 
 .public-site .nr-footer > * {
@@ -3859,7 +3840,7 @@ body:has(.team-member-dialog[data-state='open']) [data-slot='dialog-overlay'] {
 }
 
 .public-site .nr-footer a.nr-footer__action--whatsapp {
-  color: #ffba55;
+  color: var(--brand-lime);
 }
 
 .public-site .nr-footer a.nr-footer__action--email {
@@ -4375,26 +4356,6 @@ body:has(.team-member-dialog[data-state='open']) [data-slot='dialog-overlay'] {
     width: calc(100% - 32px);
   }
 
-  .public-site .nr-footer {
-    overflow: hidden;
-  }
-
-  .public-site .nr-footer::before {
-    background-position: 78% 82%;
-    background-size: cover;
-  }
-
-  .public-site .nr-footer::after {
-    background: linear-gradient(
-      180deg,
-      rgba(0, 67, 114, 0.9) 0%,
-      rgba(0, 67, 114, 0.68) 28%,
-      rgba(0, 67, 114, 0.4) 52%,
-      rgba(0, 67, 114, 0.18) 76%,
-      rgba(0, 67, 114, 0.1) 100%
-    );
-  }
-
   .public-site .nr-footer__grid {
     gap: 28px 32px;
     grid-template-columns: 1fr 1fr;
@@ -4441,11 +4402,6 @@ body:has(.team-member-dialog[data-state='open']) [data-slot='dialog-overlay'] {
 
   .public-site .nr-footer__brand {
     grid-column: auto;
-  }
-
-  .public-site .nr-footer::before {
-    background-position: 80% 78%;
-    background-size: cover;
   }
 
   .public-site .nr-footer__newsletter-row {
@@ -4522,9 +4478,6 @@ body:has(.team-member-dialog[data-state='open']) [data-slot='dialog-overlay'] {
 }
 .public-site .brand-fill-hover:hover {
   color: white;
-}
-.public-site .nr-footer {
-  background-color: var(--brand-primary-dark);
 }
 
 @media (max-width: 900px) {

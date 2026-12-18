@@ -698,15 +698,6 @@
     transform: none !important;
   }
 }
-.public-site:has(.me-hero) .nr-footer::before {
-  background-image: none;
-}
-.public-site:has(.me-hero) .nr-footer::after {
-  background: linear-gradient(120deg, var(--brand-primary), var(--brand-primary-dark));
-}
-.public-site:has(.me-hero) .nr-footer__action--whatsapp {
-  color: var(--brand-lime);
-}
 @media (max-width: 800px) {
   .me-hero .me-frame img:not([src*='dusk']) {
     object-position: center;

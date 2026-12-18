@@ -10,7 +10,7 @@ function envText(key: string, fallback: string): string {
 export const BRAND_SITE_NAME = 'Mariners Ecoventures';
 
 export const BRAND_FOOTER_DESCRIPTION =
-  'Mariners Ecoventures crafts bespoke adventures across Kenya around you, your story, your pace, and your budget.';
+  'From early game drives in Tsavo to nights under canvas on Robinson Island, our team plans private safaris and coastal camping trips across Kenya.';
 
 /** Homepage hero + meta copy. The supporting line is the page description. */
 export const HOME_PAGE_COPY = {

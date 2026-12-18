@@ -15,7 +15,7 @@ export const ABOUT_STORY = {
     'Mariners Ecoventures is a Kenya safari operator planning wildlife experiences, wildlife holidays, beach extensions, mountain climbing trips and private safari itineraries.',
     'Our team focuses on clear communication, reliable transport, local expertise and smooth travel planning across Kenya.',
     'You send dates, who is travelling, and how you like to travel. We send a private itinerary with the price and what is included, usually within 24 hours. On the road, the same driver-guide stays with you.',
-    'Mariners Ecoventures crafts bespoke adventures across Kenya around you, your story, your pace, and your budget.'
+    'If you want to end your safari by the sea, join us for a few nights of camping on Robinson Island near Malindi.'
   ],
   imageUrl: '/assets/Elephant-in-Amboseli-National-Park-2.jpeg',
   imageAlt: 'Elephants crossing Amboseli with Mount Kilimanjaro behind, on a Mariners Ecoventures safari',
