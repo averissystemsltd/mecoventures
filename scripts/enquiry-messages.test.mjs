@@ -26,7 +26,7 @@ test('staff and guest emails share the saved reference across year boundaries', 
   const previous = { ...process.env };
   Object.assign(process.env, settings);
   try {
-    for (const referenceCode of ['ME-2026-00123', 'ME-2027-00001']) {
+    for (const referenceCode of ['ME-2026-001', 'ME-2026-1000', 'ME-2027-001']) {
       const enquiry = {
         name: 'Test Guest',
         email: 'guest@example.invalid',

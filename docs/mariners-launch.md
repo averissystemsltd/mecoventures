@@ -32,7 +32,7 @@ Verify mecoventures.com in Resend and confirm that info@mecoventures.com has a w
 - In Supabase Auth configure custom SMTP with smtp.resend.com, port 587, username resend and the Auth sending key as password. Use Mariners Ecoventures as the sender name with no-reply@mecoventures.com. Apply the subjects from supabase/config.toml and corresponding HTML from supabase/templates in the hosted dashboard. Match the panel’s eight-digit OTP length and the template’s 60-minute expiry. Test verification and password recovery with a staff account.
 - Enable ENABLE_ENQUIRY_NOTIFICATIONS for a controlled enquiry test. Check the staff inbox and panel for the same reference. Enable ENABLE_GUEST_ENQUIRY_CONFIRMATION to test guest receipts. Changes in Vercel require a new deployment through the checked workflow.
 
-Keep SUPABASE_SECRET_KEY configured server-side. The direct insert returns the generated reference for both emails. The anonymous fallback returns only the row ID. The database assigns ME-YYYY-NNNNN and starts a new sequence each January in UTC. Verification codes remain Supabase-generated.
+Keep SUPABASE_SECRET_KEY configured server-side. The direct insert returns the generated reference for both emails. The anonymous fallback returns only the row ID. The database assigns ME-YYYY-001 and starts a new sequence each January in Nairobi time. Numbers grow to four digits after 999. Verification codes remain Supabase-generated.
 
 ## Launch checklist
 
