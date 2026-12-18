@@ -1,79 +1,82 @@
 'use client';
 
-import { publicLabel } from '@/lib/i18n/public-label';
 import Image from 'next/image';
-
+import Link from 'next/link';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Icons } from '@/components/icons';
-import { BrandButton } from '@/components/public/ui/brand-button';
-import { ScrollReveal } from '@/components/public/ui/scroll-reveal';
-import { useSitePhoto } from '@/components/public/site-photos-provider';
+import { BRAND_WHATSAPP } from '@/config/brand';
 import { localePath } from '@/lib/public/locale-path';
-
-const FIELD_IMAGE_ALT = 'Wildlife and open plains on a Mariners Ecoventures safari';
-const TEAM_IMAGE_ALT = 'Guests on a guided nature walk in Kenya';
+import { whatsAppHref } from '@/lib/public/whatsapp';
 
 export function HomeWhyChooseUs({ locale }: { locale: string }) {
-  const fieldImageUrl = useSitePhoto('home-who-field');
-  const teamImageUrl = useSitePhoto('home-who-inset');
+  const region = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: region, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], [38, -38]);
+  const message =
+    'Hello Mariners Ecoventures! I’d like to camp on Robinson Island near Malindi. Could you share available dates, what to bring and prices?';
   return (
-    <section
-      className='border-b border-[var(--brand-line)] bg-[var(--brand-warm-gray)]'
-      id='who-we-are'
-    >
-      <div className='brand-container brand-section'>
-        <div className='grid items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-x-16 lg:gap-y-0'>
-          <ScrollReveal className='lg:pt-2' from='left'>
-            <h2 className='brand-heading font-display text-[clamp(2rem,4vw,3rem)] leading-[1.08]'>
-              {publicLabel(locale, 'Who We Are')}
-            </h2>
-            <span className='brand-gold-line brand-gold-line--left' />
-            <div className='mt-7 max-w-xl space-y-5'>
-              <p className='brand-body text-base leading-8 md:text-[1.05rem]'>
-                {publicLabel(
-                  locale,
-                  'Mariners Ecoventures is a Kenyan travel company planning private safaris, beach holidays and mountain treks.'
-                )}
-              </p>
-              <p className='brand-body text-base leading-8 md:text-[1.05rem]'>
-                Our team focuses on clear communication, reliable transport, local expertise and
-                smooth travel planning from Nairobi to the region&apos;s most iconic parks.
-              </p>
-            </div>
-            <div className='mt-8'>
-              <BrandButton href={`${localePath(locale, '/about')}#who-we-are`} variant='primary'>
-                {publicLabel(locale, 'Learn more')}
-                <Icons.arrowRight className='h-4 w-4' />
-              </BrandButton>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal className='relative' from='right'>
-            <div className='relative'>
-              <div className='relative aspect-[5/4] overflow-hidden bg-[var(--brand-primary)] sm:aspect-[4/3] lg:aspect-[5/4]'>
-                <Image
-                  alt={FIELD_IMAGE_ALT}
-                  className='object-cover object-[center_35%]'
-                  fill
-                  loading='lazy'
-                  sizes='(max-width:1024px) 100vw, 55vw'
-                  src={fieldImageUrl}
-                />
-              </div>
-              <div className='absolute -bottom-5 right-4 w-[58%] overflow-hidden border-[6px] border-white bg-white shadow-[0_20px_44px_rgba(16,22,16,0.18)] sm:right-6 sm:w-[48%] lg:-bottom-8 lg:-left-10 lg:right-auto lg:w-[46%]'>
-                <div className='relative aspect-[16/11]'>
-                  <Image
-                    alt={TEAM_IMAGE_ALT}
-                    className='object-cover object-center'
-                    fill
-                    loading='lazy'
-                    sizes='(max-width:1024px) 55vw, 28vw'
-                    src={teamImageUrl}
-                  />
-                </div>
-              </div>
-            </div>
-            <div className='h-5 lg:h-8' />
-          </ScrollReveal>
+    <section id='robinson-island' className='me-coast' ref={region}>
+      <div className='brand-container me-coast-grid'>
+        <div className='me-postcards'>
+          <Image
+            src='/assets/journeys/canvas-camp.webp'
+            alt='Large white canvas bell tent with its entrance open under leafy trees'
+            width={970}
+            height={970}
+            sizes='(max-width:760px) 70vw, 36vw'
+          />
+          <motion.figure style={{ y }}>
+            <Image
+              src='/assets/journeys/fire.webp'
+              alt='A campfire at dusk'
+              width={300}
+              height={300}
+            />
+            <figcaption>After sunset</figcaption>
+          </motion.figure>
+          <svg className='me-stamp' viewBox='0 0 120 120' aria-hidden='true'>
+            <defs>
+              <path id='me-seal' d='M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0' />
+            </defs>
+            <circle cx='60' cy='60' r='58' fill='var(--brand-lime)' />
+            <circle cx='60' cy='60' r='39' fill='none' stroke='currentColor' />
+            <text>
+              <textPath href='#me-seal' textLength='281'>
+                MARINERS ECOVENTURES • KENYA COAST •{' '}
+              </textPath>
+            </text>
+            <g fill='none' stroke='currentColor' strokeWidth='2.4' strokeLinecap='round'>
+              <path d='M35 67h50L57 38m6 0L35 67m25-20 8 20H52zM39 75q7-4 14 0t14 0t14 0' />
+            </g>
+          </svg>
+        </div>
+        <div className='me-coast-story'>
+          <div className='me-kicker'>
+            <Icons.mapPin />
+            Malindi · Kenya coast
+          </div>
+          <h2>Camp on Robinson Island</h2>
+          <p>
+            Trade the sound of a safari engine for the crackle of a campfire. Pitch your tent in the
+            shade, walk the sand at low tide and wake up to the Indian Ocean.
+          </p>
+          <p>
+            Tell our local team how many people are coming and when. We’ll help you plan the
+            crossing, camping gear and meals.
+          </p>
+          <a
+            className='me-action'
+            href={whatsAppHref(BRAND_WHATSAPP.phone, message)}
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            <Icons.whatsapp />
+            Ask about camping
+          </a>
+          <Link prefetch={false} className='me-text-link' href={localePath(locale, '/about')}>
+            Meet Mariners <Icons.arrowRight />
+          </Link>
         </div>
       </div>
     </section>

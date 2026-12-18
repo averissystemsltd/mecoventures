@@ -1,4 +1,4 @@
-import { BRAND_COLORS, BRAND_CONTACT_DEFAULTS } from '@/config/brand';
+import { BRAND_COLORS, BRAND_CONTACT_DEFAULTS, BRAND_WHATSAPP } from '@/config/brand';
 import { sendMail } from '@/lib/email/mailer';
 import { enquiryReplyToEmail, isSmtpConfigured, smtpFromAddress } from '@/lib/email/smtp-config';
 import { getGuestFirstName } from '@/lib/enquiries/enquiry-comms';
@@ -44,7 +44,7 @@ function buildPlainTextBody(payload: GuestEnquiryConfirmationPayload) {
     'Warm regards,',
     'The Mariners Ecoventures Team',
     BRAND_CONTACT_DEFAULTS.email,
-    BRAND_CONTACT_DEFAULTS.phonePrimary
+    'WhatsApp: ' + BRAND_WHATSAPP.phone
   );
 
   return lines.join('\n');
@@ -75,7 +75,7 @@ function buildHtmlBody(payload: GuestEnquiryConfirmationPayload) {
         Warm regards,<br />
         The Mariners Ecoventures Team<br />
         <a href="mailto:${BRAND_CONTACT_DEFAULTS.email}" style="color:${BRAND_COLORS.primary};">${BRAND_CONTACT_DEFAULTS.email}</a><br />
-        ${BRAND_CONTACT_DEFAULTS.phonePrimary}
+        WhatsApp: ${BRAND_WHATSAPP.phone}
       </p>
     </div>
   `;

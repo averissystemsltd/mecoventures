@@ -45,7 +45,7 @@ async function persist(patch: SiteSettingsUpdate): Promise<void> {
   revalidateTag('public-catalogue', {expire: 0});
   revalidateTag('site-settings', { expire: 0 });
   revalidatePath('/', 'layout');
-  revalidatePath('/portal/settings');
+  revalidatePath('/panel/settings');
 }
 
 export async function saveGeneralBranding(input: GeneralBrandingValues): Promise<{ ok: true }> {

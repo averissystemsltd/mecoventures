@@ -211,7 +211,7 @@ export function ArticleEditor({
         articleIdRef.current = result.id;
         clearLocalDraft(undefined);
         writeLocalDraft(result.id, current);
-        window.history.replaceState(null, '', `/portal/blog/${result.id}`);
+        window.history.replaceState(null, '', `/panel/blog/${result.id}`);
       }
 
       lastSavedSnapshotRef.current = JSON.stringify(current);
@@ -345,7 +345,7 @@ export function ArticleEditor({
       clearLocalDraft(result.id);
       clearLocalDraft(undefined);
       toast.success(nextStatus === 'published' ? 'Article published.' : 'Draft saved.');
-      router.push('/portal/blog');
+      router.push('/panel/blog');
       router.refresh();
     } catch (error) {
       toast.error(

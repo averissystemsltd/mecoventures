@@ -3,16 +3,30 @@
 import { publicLabel } from '@/lib/i18n/public-label';
 import Image from 'next/image';
 import { getHomeHeroImage } from '@/lib/public/home-hero-images';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import Link from 'next/link';
+import { JourneyFrames } from './journey-frames';
 
 import { Icons } from '@/components/icons';
-import { BrandButton } from '@/components/public/ui/brand-button';
-import { BrandButtonGroup } from '@/components/public/ui/brand-button-group';
 import { HOME_PAGE_COPY } from '@/config/brand';
 import { localePath } from '@/lib/public/locale-path';
 import { useSitePhotos } from '@/components/public/site-photos-provider';
+import {
+  activeHeroSlides,
+  initialHomeSlides,
+  HOME_COVER,
+  slideSeconds
+} from '@/lib/public/hero-slides';
 import { youtubeVideoId } from '@/lib/public/page-heroes';
 import type { HeroSlide, PageHero } from '@/lib/public/types';
+
+const motionQuery = '(prefers-reduced-motion: reduce)';
+
+function watchMotionPreference(refresh: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener('change', refresh);
+  return () => media.removeEventListener('change', refresh);
+}
 
 const HERO_FALLBACK_ALTS = [
   'Kenya safari plains on a Mariners Ecoventures game drive',
@@ -21,9 +35,8 @@ const HERO_FALLBACK_ALTS = [
   'Mariners Ecoventures 4x4 fleet ready for a game drive'
 ] as const;
 
-const HERO_SLIDE_INTERVAL = 6500;
-
 const STALE_HOME_HEADINGS = new Set([
+  'Kenya safaris designed around your budget, style and dates',
   'Welcome to Mariners Ecoventures',
   'Unforgettable Kenyan Safaris, Crafted Around You',
   'Private Mariners Ecoventures',
@@ -44,6 +57,7 @@ function resolveHomeSubheading(hero?: PageHero | null): string {
     return HOME_PAGE_COPY.description;
   }
   if (
+    subheading.startsWith('Request a free quote from Mariners Ecoventures.') ||
     subheading ===
       'Nairobi planners, private 4x4s, and itineraries built around your dates in Kenya.' ||
     subheading ===
@@ -55,6 +69,14 @@ function resolveHomeSubheading(hero?: PageHero | null): string {
 }
 
 function SlidePhoto({ alt, first, url }: { alt: string; first: boolean; url: string }) {
+  if (url === HOME_COVER) {
+    return (
+      <picture>
+        <source media='(max-width: 640px)' srcSet='/assets/journeys/dusk-small.webp' />
+        <Image fill unoptimized fetchPriority='high' src={url} alt={alt} />
+      </picture>
+    );
+  }
   const variants = getHomeHeroImage(url);
   if (!variants) {
     return (
@@ -96,7 +118,11 @@ export function HomeHero({
   slides?: HeroSlide[];
 }) {
   const contactHref = localePath(locale, '/contact');
-  const toursHref = localePath(locale, '/tours');
+  const reduced = useSyncExternalStore(
+    watchMotionPreference,
+    () => window.matchMedia(motionQuery).matches,
+    () => true
+  );
 
   const photos = useSitePhotos();
   const fallbackSlides: HeroSlide[] = [
@@ -114,9 +140,11 @@ export function HomeHero({
     isActive: true,
     sortOrder: index
   }));
-  const configuredSlides = hero?.slides ?? slides;
-  const heroSlides =
-    configuredSlides && configuredSlides.length > 0 ? configuredSlides : fallbackSlides;
+  const configured = hero?.slides.length
+    ? hero.slides
+    : initialHomeSlides(slides?.length ? slides : fallbackSlides);
+  const gallery = hero?.type === 'image' ? configured.slice(0, 1) : activeHeroSlides(configured);
+  const heroSlides = gallery.length ? gallery : fallbackSlides.slice(0, 1);
   const videoId = hero?.type === 'youtube' ? youtubeVideoId(hero.youtubeUrl) : null;
 
   const heading = publicLabel(locale, resolveHomeHeading(hero));
@@ -124,39 +152,33 @@ export function HomeHero({
   const primaryCtaLabel = hero?.ctaLabel ?? 'Plan My Safari';
   const primaryCtaHref = hero?.ctaHref ? localePath(locale, hero.ctaHref) : contactHref;
 
-  const [slideStep, setSlideStep] = useState(0);
-  const [preloadNext, setPreloadNext] = useState(false);
-  const activeSlide = slideStep % Math.max(heroSlides.length, 1);
-
+  const [position, setPosition] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const count = heroSlides.length;
+  const index = position % count;
+  const delay = slideSeconds(hero?.intervalSeconds);
+  const automatic = count > 1 && !videoId && !reduced && hero?.autoplay !== false;
   useEffect(() => {
-    if (videoId) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || heroSlides.length <= 1) return;
-
-    const preloadTimer = window.setTimeout(() => setPreloadNext(true), HERO_SLIDE_INTERVAL / 2);
-    const interval = window.setInterval(() => {
-      setSlideStep((step) => step + 1);
-    }, HERO_SLIDE_INTERVAL);
-
-    return () => {
-      window.clearTimeout(preloadTimer);
-      window.clearInterval(interval);
-    };
-  }, [heroSlides.length, videoId]);
+    if (!automatic || paused) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setPosition((current) => (current + 1) % count);
+    }, delay * 1000);
+    return () => window.clearInterval(timer);
+  }, [automatic, paused, count, delay]);
 
   return (
-    <section className='relative min-h-[min(82svh,880px)] overflow-hidden bg-[var(--brand-primary-dark)] text-white'>
+    <section className='me-hero' aria-label='Kenya safari gallery'>
       {videoId ? (
         <>
-          {heroSlides[0]?.mediaUrl ? (
+          {gallery[0]?.mediaUrl ? (
             <Image
-              alt={heroSlides[0].alt ?? 'Mariners Ecoventures'}
+              alt={gallery[0].alt ?? 'Mariners Ecoventures'}
               className='object-cover'
               fill
               fetchPriority='high'
               priority
               sizes='100vw'
-              src={heroSlides[0].mediaUrl}
+              src={gallery[0].mediaUrl}
             />
           ) : null}
           <iframe
@@ -170,17 +192,13 @@ export function HomeHero({
           />
         </>
       ) : (
-        heroSlides.slice(0, slideStep + (preloadNext ? 2 : 1)).map((slide, index) => (
-          <div
-            aria-hidden={index !== activeSlide}
-            className='absolute inset-0 transition-opacity duration-1000'
-            key={`${slide.mediaUrl}-${index}`}
-            style={{ opacity: index === activeSlide ? 1 : 0 }}
-          >
-            {slide.mediaType === 'video' ? (
-              <video aria-label='Kenya safari highlights'
-                autoPlay
-                className='h-full w-full object-cover'
+        <JourneyFrames selected={index}>
+          {(frame) => {
+            const slide = heroSlides[frame] ?? heroSlides[0];
+            return slide.mediaType === 'video' ? (
+              <video
+                aria-label='Kenya safari highlights'
+                autoPlay={!reduced}
                 loop
                 muted
                 playsInline
@@ -190,47 +208,67 @@ export function HomeHero({
               </video>
             ) : (
               <SlidePhoto
-                alt={publicLabel(locale, slide.alt ?? 'Mariners Ecoventures')}
-                first={index === 0}
+                alt={slide.alt ?? 'Kenya safari'}
+                first={frame === 0}
                 url={slide.mediaUrl}
               />
-            )}
-          </div>
-        ))
+            );
+          }}
+        </JourneyFrames>
       )}
-      <div
-        aria-hidden
-        className='absolute inset-0 bg-gradient-to-t from-[#041e33]/75 via-[#041e33]/15 to-transparent'
-      />
-      <div
-        aria-hidden
-        className='absolute inset-0 bg-gradient-to-r from-[#031f36]/85 via-[#062e49]/45 to-transparent'
-      />
-
-      <div className='relative z-10 flex min-h-[min(82svh,880px)] flex-col justify-between'>
-        <div className='flex flex-1 items-center'>
-          <div className='brand-container py-20'>
-            <h1 className='max-w-[19ch] text-balance text-[clamp(2.5rem,5.3vw,4.6rem)] leading-[1.05] tracking-[-0.03em] text-white'>
-              {heading}
-            </h1>
-            <p className='mt-6 max-w-2xl text-lg leading-8 text-white/90'>{subheading}</p>
-            <BrandButtonGroup className='mt-8'>
-              <BrandButton
-                className='border-[var(--brand-lime)] bg-[var(--brand-lime)] text-[#062e49] hover:text-white [--brand-fill:var(--brand-primary)]'
-                href={primaryCtaHref}
-                variant='accent'
-              >
-                <Icons.compass className='h-4 w-4 shrink-0' />
-                {publicLabel(locale, primaryCtaLabel)}
-              </BrandButton>
-              <BrandButton href={toursHref} variant='gold-outline'>
-                {publicLabel(locale, 'View Safari Tours')}
-                <Icons.arrowRight className='h-4 w-4 shrink-0' />
-              </BrandButton>
-            </BrandButtonGroup>
-          </div>
-        </div>
+      <div className='me-sky'>
+        <h1>
+          {heading === HOME_PAGE_COPY.title ? (
+            <>
+              From savannah to{' '}
+              <span>
+                sea.
+                <svg viewBox='0 0 180 21' fill='none' aria-hidden='true'>
+                  <path d='M2 15 Q37 2 85 9 T178 4 Q147 24 82 15 T2 18Z' fill='currentColor' />
+                </svg>
+              </span>
+            </>
+          ) : (
+            heading
+          )}
+        </h1>
+        <p>{subheading}</p>
       </div>
+      <div className='me-hero-actions'>
+        <Link prefetch={false} href={primaryCtaHref} className='me-action'>
+          <Icons.calendar aria-hidden />
+          {primaryCtaLabel}
+        </Link>
+        <Link prefetch={false} href={localePath(locale, '/tours')} className='me-text-link'>
+          Explore Safaris
+          <Icons.compass aria-hidden />
+        </Link>
+      </div>
+      {!videoId && count > 1 && (
+        <div className='me-dots' role='group' aria-label='Choose a homepage photograph'>
+          {heroSlides.map((slide, i) => (
+            <button
+              key={i}
+              type='button'
+              aria-current={index === i ? 'true' : undefined}
+              aria-label={
+                index === i && automatic
+                  ? paused
+                    ? 'Resume slideshow'
+                    : 'Pause slideshow'
+                  : 'Show slide ' + (i + 1) + (slide.alt ? ': ' + slide.alt : '')
+              }
+              onClick={() => {
+                setPaused(index === i ? !paused : true);
+                setPosition(i);
+              }}
+            />
+          ))}
+        </div>
+      )}
+      <svg aria-hidden='true' className='me-wave' viewBox='0 0 1440 58' preserveAspectRatio='none'>
+        <path d='M0 17 Q260 73 688 29 T1440 30 V60 H0Z' fill='currentColor' />
+      </svg>
     </section>
   );
 }

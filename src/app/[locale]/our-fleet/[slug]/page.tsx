@@ -139,7 +139,7 @@ export default async function FleetVehicleDetailPage({ params }: FleetVehiclePag
                 <p className='brand-body text-[var(--brand-muted)]'>
                   {publicLabel(
                     locale,
-                    'Vehicle facts will appear here once capacity and feature details are added in the portal.'
+                    'Vehicle facts will appear here once capacity and feature details are added in the panel.'
                   )}
                 </p>
               </div>
@@ -167,7 +167,7 @@ export default async function FleetVehicleDetailPage({ params }: FleetVehiclePag
               <p className='brand-body mt-7 max-w-3xl text-base leading-8 text-[var(--brand-muted)]'>
                 {publicLabel(
                   locale,
-                  "Add a public description in the portal to describe this vehicle's comfort, photography setup, luggage space, and route suitability."
+                  "Add a public description in the panel to describe this vehicle's comfort, photography setup, luggage space, and route suitability."
                 )}
               </p>
             )}

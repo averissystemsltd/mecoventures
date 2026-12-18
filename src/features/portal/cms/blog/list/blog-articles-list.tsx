@@ -92,7 +92,7 @@ export function BlogArticlesList() {
   const isTrashView = status === 'trash';
   const hasFilters = Boolean(search || category || month);
   const emptyCopy = cmsListEmptyCopy({
-    createHref: '/portal/blog/new',
+    createHref: '/panel/blog/new',
     createLabel: 'Add article',
     entityPlural: 'articles',
     hasFilters,
@@ -513,7 +513,7 @@ function ArticleRow({
           {isTrashView ? (
             <span>{item.title}</span>
           ) : (
-            <Link href={`/portal/blog/${item.id}`} className='text-[#004372] hover:underline'>
+            <Link href={`/panel/blog/${item.id}`} className='text-[#004372] hover:underline'>
               {item.title}
             </Link>
           )}
@@ -529,7 +529,7 @@ function ArticleRow({
             </>
           ) : (
             <>
-              <Link href={`/portal/blog/${item.id}`} className='hover:text-[#004372]'>
+              <Link href={`/panel/blog/${item.id}`} className='hover:text-[#004372]'>
                 Edit
               </Link>
               <span aria-hidden>|</span>

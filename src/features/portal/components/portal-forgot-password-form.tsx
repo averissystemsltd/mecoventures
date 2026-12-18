@@ -10,7 +10,7 @@ import { PortalAuthButton } from '@/features/portal/components/portal-auth-butto
 import { PortalAuthLogo } from '@/features/portal/components/portal-auth-logo';
 import { PortalAuthShell } from '@/features/portal/components/portal-auth-shell';
 import { toPublicAuthError } from '@/lib/auth/public-auth-error';
-import { portalAbsoluteUrl } from '@/lib/portal-url';
+import { panelAbsoluteUrl } from '@/lib/panel-url';
 import { createClient } from '@/lib/supabase/browser';
 
 const fieldClassName =
@@ -38,7 +38,7 @@ export function PortalForgotPasswordForm() {
     setIsLoading(true);
 
     const supabase = createClient();
-    const redirectTo = portalAbsoluteUrl('/auth/confirm?next=/portal/login/reset-password');
+    const redirectTo = panelAbsoluteUrl('/auth/confirm?next=/panel/login/reset-password');
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
       captchaToken: turnstile.token ?? undefined,
       redirectTo
@@ -65,7 +65,7 @@ export function PortalForgotPasswordForm() {
             Forgot password?
           </h1>
           <p className='mt-2 text-[15px] leading-relaxed text-[#6B7280]'>
-            Enter the email linked to your portal account and we&apos;ll send a reset link.
+            Enter the email linked to your panel account and we&apos;ll send a reset link.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export function PortalForgotPasswordForm() {
 
         <p className='mt-8 text-center text-[15px] text-[#6B7280]'>
           Remember your password?{' '}
-          <Link className='font-medium text-[#004372] hover:underline' href='/portal/login'>
+          <Link className='font-medium text-[#004372] hover:underline' href='/panel/login'>
             Back to login
           </Link>
         </p>

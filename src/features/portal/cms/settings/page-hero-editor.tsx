@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { DEFAULT_HERO_OVERLAY, youtubeVideoId } from '@/lib/public/page-heroes';
 import type { HeroSlide, PageHero, PageHeroType } from '@/lib/public/types';
+import { slideSeconds } from '@/lib/public/hero-slides';
 import { MediaUrlField } from './media-url-field';
 import { savePageHero } from './hero-actions';
 
@@ -86,6 +87,14 @@ export function PageHeroEditor({
       toast.error('Every image needs a media URL.');
       return;
     }
+    if (
+      pageKey === 'home' &&
+      hero.type === 'slider' &&
+      !hero.slides.some((slide) => slide.isActive)
+    ) {
+      toast.error('Keep at least one homepage slide visible.');
+      return;
+    }
     startTransition(async () => {
       try {
         await savePageHero(pageKey, hero);
@@ -101,6 +110,31 @@ export function PageHeroEditor({
 
   return (
     <div className='space-y-5'>
+      {pageKey === 'home' && hero.type === 'slider' && (
+        <div className='flex flex-wrap items-center gap-4 rounded-md border p-4'>
+          <Switch
+            id='home-autoplay'
+            checked={hero.autoplay !== false}
+            onCheckedChange={(autoplay) => set({ autoplay })}
+          />
+          <Label htmlFor='home-autoplay'>Play slides automatically</Label>
+          <Label htmlFor='slide-seconds'>Seconds per slide (3–30)</Label>
+          <Input
+            id='slide-seconds'
+            type='number'
+            min={3}
+            max={30}
+            step={1}
+            className='w-24'
+            disabled={hero.autoplay === false}
+            defaultValue={hero.intervalSeconds ?? 7}
+            onChange={(event) => set({ intervalSeconds: event.target.valueAsNumber })}
+            onBlur={(event) => {
+              event.target.value = String(slideSeconds(hero.intervalSeconds));
+            }}
+          />
+        </div>
+      )}
       {/* Type selector */}
       <div className='space-y-1.5'>
         <Label>Hero type</Label>
@@ -246,11 +280,13 @@ export function PageHeroEditor({
       <div className='space-y-3 rounded-md border p-4'>
         <p className='text-sm font-medium'>Overlay content</p>
         <div className='grid gap-3 sm:grid-cols-2'>
-          <Input
-            onChange={(e) => set({ eyebrow: e.target.value || null })}
-            placeholder='Eyebrow (small label)'
-            value={hero.eyebrow ?? ''}
-          />
+          {pageKey !== 'home' && (
+            <Input
+              onChange={(e) => set({ eyebrow: e.target.value || null })}
+              placeholder='Eyebrow (small label)'
+              value={hero.eyebrow ?? ''}
+            />
+          )}
           <Input
             onChange={(e) => set({ heading: e.target.value || null })}
             placeholder='Heading'
@@ -278,7 +314,8 @@ export function PageHeroEditor({
           <Label htmlFor={`overlay-${pageKey}`}>
             Overlay darkness: {Math.round((hero.overlayOpacity ?? DEFAULT_HERO_OVERLAY) * 100)}%
           </Label>
-          <input aria-label='Overlay opacity'
+          <input
+            aria-label='Overlay opacity'
             className='w-full'
             id={`overlay-${pageKey}`}
             max={1}

@@ -137,7 +137,7 @@ export function NationalParkWizard({
     try {
       await saveNationalPark({ id, values, status });
       toast.success(status === 'published' ? 'National park published.' : 'Draft saved.');
-      router.push('/portal/national-parks');
+      router.push('/panel/national-parks');
       router.refresh();
     } catch (error) {
       toast.error(

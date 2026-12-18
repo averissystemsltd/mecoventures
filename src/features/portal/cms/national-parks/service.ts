@@ -130,7 +130,7 @@ export async function saveNationalPark(input: {
   }
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/national-parks');
+  revalidatePath('/panel/national-parks');
   if (input.status === 'published') {
     notifyPublishedContent({ pathPrefix: 'national-parks', slug: values.slug });
     scheduleAutoTranslate(() => autoTranslateNationalParkById(parkId));
@@ -255,5 +255,5 @@ export async function deleteNationalPark(id: string): Promise<void> {
   if (error) throw new Error(error.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/national-parks');
+  revalidatePath('/panel/national-parks');
 }

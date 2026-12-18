@@ -157,7 +157,7 @@ export function AccommodationWizard({
     try {
       await saveAccommodation({ id, values, status });
       toast.success(status === 'published' ? 'Accommodation published.' : 'Draft saved.');
-      router.push('/portal/accommodations');
+      router.push('/panel/accommodations');
       router.refresh();
     } catch (error) {
       toast.error(

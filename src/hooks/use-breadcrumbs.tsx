@@ -9,7 +9,7 @@ type BreadcrumbItem = {
 };
 
 const SEGMENT_LABELS: Record<string, string> = {
-  portal: 'Dashboard',
+  panel: 'Dashboard',
   account: 'My Account',
   accommodations: 'Accommodations',
   blog: 'Blog',
@@ -49,7 +49,7 @@ export function useBreadcrumbs() {
 
     segments.forEach((segment, index) => {
       const path = `/${segments.slice(0, index + 1).join('/')}`;
-      if (segment === 'portal' && segments.length > 1) return;
+      if (segment === 'panel' && segments.length > 1) return;
       items.push({
         title: titleFromSegment(segment),
         link: path

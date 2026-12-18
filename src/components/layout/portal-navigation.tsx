@@ -25,7 +25,7 @@ export function usePortalNavigation(): PortalNavigationContextValue {
 }
 
 /**
- * Centralises portal navigation so every click gives immediate feedback.
+ * Centralises panel navigation so every click gives immediate feedback.
  *
  * App Router keeps the previous page mounted during a `startTransition`
  * navigation (and, in dev, routes are not prefetched), so `loading.tsx` often

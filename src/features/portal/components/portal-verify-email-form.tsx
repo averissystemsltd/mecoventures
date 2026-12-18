@@ -18,7 +18,7 @@ import { PortalAuthLogo } from '@/features/portal/components/portal-auth-logo';
 import { PortalAuthShell } from '@/features/portal/components/portal-auth-shell';
 import { bootstrapPortalProfile } from '@/features/portal/api/bootstrap-profile';
 import { toPublicAuthError } from '@/lib/auth/public-auth-error';
-import { portalAbsoluteUrl } from '@/lib/portal-url';
+import { panelAbsoluteUrl } from '@/lib/panel-url';
 import { createClient } from '@/lib/supabase/browser';
 
 const fieldClassName =
@@ -91,7 +91,7 @@ export function PortalVerifyEmailForm() {
     }
 
     setIsLoading(false);
-    router.push('/portal');
+    router.push('/panel');
     router.refresh();
   }
 
@@ -122,7 +122,7 @@ export function PortalVerifyEmailForm() {
       email: normalizedEmail,
       options: {
         captchaToken: turnstile.token ?? undefined,
-        emailRedirectTo: portalAbsoluteUrl('/auth/confirm?next=/portal')
+        emailRedirectTo: panelAbsoluteUrl('/auth/confirm?next=/panel')
       }
     });
 
@@ -224,7 +224,7 @@ export function PortalVerifyEmailForm() {
         </p>
 
         <p className='mt-4 text-center text-[15px] text-[#6B7280]'>
-          <Link className='font-medium text-[#004372] hover:underline' href='/portal/login'>
+          <Link className='font-medium text-[#004372] hover:underline' href='/panel/login'>
             Back to login
           </Link>
         </p>

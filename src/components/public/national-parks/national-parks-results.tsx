@@ -56,7 +56,7 @@ export function NationalParksResults({
           message={
             hasFilters
               ? 'No parks match these filters. Clear them to see every published guide.'
-              : 'No published national park guides yet. Add and publish parks in the portal under National Parks, or ask our team which reserves fit your dates and wildlife interests.'
+              : 'No published national park guides yet. Add and publish parks in the panel under National Parks, or ask our team which reserves fit your dates and wildlife interests.'
           }
           title={hasFilters ? 'No parks match these filters' : 'No parks published yet'}
         />

@@ -140,8 +140,8 @@ export async function updateEnquiryStatus(input: UpdateEnquiryStatusInput): Prom
     throw new Error(error?.message ?? 'Unable to update enquiry.');
   }
 
-  revalidatePath('/portal/enquiries');
-  revalidatePath('/portal/enquiries/trash');
+  revalidatePath('/panel/enquiries');
+  revalidatePath('/panel/enquiries/trash');
   return mapRow(data as Record<string, unknown>);
 }
 
@@ -203,8 +203,8 @@ export async function restoreEnquiry(id: string): Promise<void> {
     throw new Error(error.message);
   }
 
-  revalidatePath('/portal/enquiries');
-  revalidatePath('/portal/enquiries/trash');
+  revalidatePath('/panel/enquiries');
+  revalidatePath('/panel/enquiries/trash');
 }
 
 export async function trashEnquiry(id: string): Promise<void> {
@@ -222,6 +222,6 @@ export async function trashEnquiry(id: string): Promise<void> {
     throw new Error(error.message);
   }
 
-  revalidatePath('/portal/enquiries');
-  revalidatePath('/portal/enquiries/trash');
+  revalidatePath('/panel/enquiries');
+  revalidatePath('/panel/enquiries/trash');
 }

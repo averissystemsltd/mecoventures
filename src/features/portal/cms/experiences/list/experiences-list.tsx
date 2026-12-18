@@ -87,7 +87,7 @@ export function ExperiencesList() {
   const isTrashView = status === 'trash';
   const hasFilters = Boolean(search || category || month);
   const emptyCopy = cmsListEmptyCopy({
-    createHref: '/portal/experiences/new',
+    createHref: '/panel/experiences/new',
     createLabel: 'Add experience',
     entityPlural: 'experiences',
     hasFilters,
@@ -489,7 +489,7 @@ function ExperienceRow({
             <span>{item.title}</span>
           ) : (
             <Link
-              href={`/portal/experiences/${item.id}`}
+              href={`/panel/experiences/${item.id}`}
               className='text-[#004372] hover:underline'
             >
               {item.title}
@@ -507,7 +507,7 @@ function ExperienceRow({
             </>
           ) : (
             <>
-              <Link href={`/portal/experiences/${item.id}`} className='hover:text-[#004372]'>
+              <Link href={`/panel/experiences/${item.id}`} className='hover:text-[#004372]'>
                 Edit
               </Link>
               <span aria-hidden>|</span>

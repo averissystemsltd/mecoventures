@@ -280,7 +280,7 @@ export async function trashTours(ids: string[]): Promise<void> {
     .in('id', ids);
   if (error) throw new Error(error.message);
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/tours');
+  revalidatePath('/panel/tours');
   revalidateTourPublicPaths();
 }
 
@@ -319,7 +319,7 @@ export async function restoreTours(ids: string[]): Promise<void> {
   }
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/tours');
+  revalidatePath('/panel/tours');
   revalidateTourPublicPaths();
 }
 
@@ -334,7 +334,7 @@ export async function deleteToursPermanently(ids: string[]): Promise<void> {
   if (error) throw new Error(error.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/tours');
+  revalidatePath('/panel/tours');
   revalidateTourPublicPaths();
 }
 
@@ -380,6 +380,6 @@ export async function quickEditTour(input: TourQuickEditInput): Promise<void> {
   if (translationError) throw new Error(translationError.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/tours');
+  revalidatePath('/panel/tours');
   revalidateTourPublicPaths();
 }

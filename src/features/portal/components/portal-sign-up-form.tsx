@@ -15,7 +15,7 @@ import { bootstrapPortalProfile } from '@/features/portal/api/bootstrap-profile'
 import { portalSignUpSchema } from '@/features/portal/schemas/sign-up';
 import { toPublicAuthError } from '@/lib/auth/public-auth-error';
 import { isAllowedPortalSignupEmail, portalSignupDeniedMessage } from '@/lib/auth/signup-allowlist';
-import { portalAbsoluteUrl } from '@/lib/portal-url';
+import { panelAbsoluteUrl } from '@/lib/panel-url';
 import { createClient } from '@/lib/supabase/browser';
 import { cn } from '@/lib/utils';
 
@@ -92,7 +92,7 @@ export function PortalSignUpForm() {
       options: {
         captchaToken: turnstile.token ?? undefined,
         data: { full_name: parsed.data.fullName },
-        emailRedirectTo: portalAbsoluteUrl('/auth/confirm?next=/portal')
+        emailRedirectTo: panelAbsoluteUrl('/auth/confirm?next=/panel')
       }
     });
 
@@ -114,13 +114,13 @@ export function PortalSignUpForm() {
       }
 
       setIsLoading(false);
-      router.push('/portal');
+      router.push('/panel');
       router.refresh();
       return;
     }
 
     setIsLoading(false);
-    router.push(`/portal/login/verify?email=${encodeURIComponent(parsed.data.email)}`);
+    router.push(`/panel/login/verify?email=${encodeURIComponent(parsed.data.email)}`);
   }
 
   return (
@@ -134,7 +134,7 @@ export function PortalSignUpForm() {
           </h1>
           <p className='mt-2 text-[15px] text-[#6B7280]'>
             Already have an account?{' '}
-            <Link className='font-medium text-[#004372] hover:underline' href='/portal/login'>
+            <Link className='font-medium text-[#004372] hover:underline' href='/panel/login'>
               Sign in
             </Link>
           </p>

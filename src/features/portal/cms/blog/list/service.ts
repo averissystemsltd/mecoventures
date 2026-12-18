@@ -257,7 +257,7 @@ export async function trashArticles(ids: string[]): Promise<void> {
     .in('id', ids);
   if (error) throw new Error(error.message);
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/blog');
+  revalidatePath('/panel/blog');
   revalidateTag('blog-posts', 'max');
 }
 
@@ -296,7 +296,7 @@ export async function restoreArticles(ids: string[]): Promise<void> {
   }
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/blog');
+  revalidatePath('/panel/blog');
   revalidateTag('blog-posts', 'max');
 }
 
@@ -313,7 +313,7 @@ export async function deleteArticlesPermanently(ids: string[]): Promise<void> {
   if (error) throw new Error(error.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/blog');
+  revalidatePath('/panel/blog');
   revalidateTag('blog-posts', 'max');
 }
 
@@ -367,6 +367,6 @@ export async function quickEditArticle(input: ArticleQuickEditInput): Promise<vo
   if (translationError) throw new Error(translationError.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/blog');
+  revalidatePath('/panel/blog');
   revalidateTag('blog-posts', 'max');
 }

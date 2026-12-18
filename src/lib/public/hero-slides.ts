@@ -36,3 +36,31 @@ export function normalizeHeroSlides(value: unknown): HeroSlide[] {
 export function activeHeroSlides(slides: HeroSlide[]): HeroSlide[] {
   return slides.filter((slide) => slide.isActive);
 }
+
+export const HOME_COVER = '/assets/journeys/dusk.webp';
+
+export function slideSeconds(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.max(3, Math.min(30, Math.round(value)))
+    : 7;
+}
+
+// The two original cover photos were outside the saved slider. Include them
+// until the first panel save, then respect the editor's exact selection.
+export function initialHomeSlides(slides: HeroSlide[]): HeroSlide[] {
+  const covers = normalizeHeroSlides([
+    { mediaUrl: HOME_COVER, alt: 'Elephants silhouetted against a setting sun' },
+    {
+      mediaUrl: '/assets/journeys/boat.webp',
+      alt: 'A boat trip along the mangroves on the Kenya coast'
+    }
+  ]);
+  return [
+    ...covers.filter((cover) => !slides.some((slide) => slide.mediaUrl === cover.mediaUrl)),
+    ...slides
+  ].map((slide, sortOrder) => ({ ...slide, sortOrder }));
+}
+
+export function orderedSlides(slides: HeroSlide[]): HeroSlide[] {
+  return normalizeHeroSlides(slides.map((slide, sortOrder) => ({ ...slide, sortOrder })));
+}

@@ -49,8 +49,6 @@ next-env.d.ts
 .mcp.json
 /memory-bank
 
-# Sentry Config File
-.env.sentry-build-plugin
 *.log
 dev-server.log
 
@@ -66,6 +64,7 @@ dev-server.log
 /skills-lock.json
 /CURSOR_IMPLEMENTATION_HANDOFF.md
 /docs/*
+!/docs/homepage-photography.md
 !/docs/mariners-launch.md
 /scripts/*benroso*
 /public/assets/brand-logo.jpg

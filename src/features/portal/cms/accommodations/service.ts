@@ -126,7 +126,7 @@ export async function saveAccommodation(input: {
   revalidateTag('public-catalogue', {expire: 0});
   revalidateTag('accommodations', 'max');
   revalidateTag('sitemap-accommodations', 'max');
-  revalidatePath('/portal/accommodations');
+  revalidatePath('/panel/accommodations');
   revalidatePath('/accommodations');
   if (input.status === 'published') {
     notifyPublishedContent({ pathPrefix: 'accommodations', slug: values.slug });

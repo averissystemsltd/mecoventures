@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPageUrl } from '@/lib/panel-url';
 import {
   Accordion,
   AccordionContent,
@@ -54,7 +55,7 @@ export function PageHeroList({ items }: { items: PageHeroListItem[] }) {
           <AccordionContent className='space-y-4'>
             <a
               className='text-primary inline-flex items-center gap-1 text-xs hover:underline'
-              href={`${item.path}`}
+              href={publicPageUrl(item.path)}
               rel='noopener noreferrer'
               target='_blank'
             >

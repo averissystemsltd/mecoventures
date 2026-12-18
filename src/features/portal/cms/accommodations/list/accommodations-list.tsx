@@ -120,7 +120,7 @@ export function AccommodationsList() {
   const isTrashView = status === 'trash';
   const hasActiveFilters = Boolean(search || country || propertyType || availability);
   const emptyCopy = cmsListEmptyCopy({
-    createHref: '/portal/accommodations/new',
+    createHref: '/panel/accommodations/new',
     createLabel: 'Add accommodation',
     entityPlural: 'accommodations',
     hasFilters: hasActiveFilters,
@@ -724,7 +724,7 @@ function AccommodationGridCard({
             ) : (
               <Link
                 className='text-[#004372] hover:underline'
-                href={`/portal/accommodations/${item.id}`}
+                href={`/panel/accommodations/${item.id}`}
               >
                 {item.name}
               </Link>
@@ -768,7 +768,7 @@ function AccommodationGridCard({
               <>
                 <Link
                   className='text-[#004372] hover:underline'
-                  href={`/portal/accommodations/${item.id}`}
+                  href={`/panel/accommodations/${item.id}`}
                 >
                   Edit
                 </Link>
@@ -828,7 +828,7 @@ function AccommodationTableRow({
                 <span>{item.name}</span>
               ) : (
                 <Link
-                  href={`/portal/accommodations/${item.id}`}
+                  href={`/panel/accommodations/${item.id}`}
                   className='text-[#004372] hover:underline'
                 >
                   {item.name}
@@ -846,7 +846,7 @@ function AccommodationTableRow({
                 </>
               ) : (
                 <>
-                  <Link href={`/portal/accommodations/${item.id}`} className='hover:text-[#004372]'>
+                  <Link href={`/panel/accommodations/${item.id}`} className='hover:text-[#004372]'>
                     Edit
                   </Link>
                   <span aria-hidden>|</span>

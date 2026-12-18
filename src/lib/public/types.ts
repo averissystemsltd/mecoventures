@@ -56,8 +56,10 @@ export type HeroSlide = {
 /** How a page hero renders its background. */
 export type PageHeroType = 'slider' | 'youtube' | 'image';
 
-/** Per-page hero configuration managed in Portal > Settings > Hero Sections. */
+/** Per-page hero configuration managed in Panel > Settings > Hero Sections. */
 export type PageHero = {
+  autoplay?: boolean;
+  intervalSeconds?: number;
   type: PageHeroType;
   /** Background slides — slider rotates them; image/youtube use the first as poster/fallback. */
   slides: HeroSlide[];

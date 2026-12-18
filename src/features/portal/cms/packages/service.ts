@@ -118,7 +118,7 @@ export async function savePackage(input: {
   }
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/packages');
+  revalidatePath('/panel/packages');
   revalidatePath('/safari-packages');
   if (input.status === 'published') {
     notifyPublishedContent({ pathPrefix: 'safari-packages', slug: values.slug });
@@ -167,5 +167,5 @@ export async function deletePackage(id: string): Promise<void> {
   const { error } = await supabase.from('packages').delete().eq('id', id);
   if (error) throw new Error(error.message);
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/packages');
+  revalidatePath('/panel/packages');
 }

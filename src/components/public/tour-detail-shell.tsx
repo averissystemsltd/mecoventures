@@ -530,7 +530,7 @@ function RouteMapPanel({
           <Icons.mapPin className='mx-auto h-8 w-8 text-[var(--brand-primary)]' />
           <h3 className='brand-heading mt-3 font-display text-xl'>Route Preview Pending</h3>
           <p className='brand-body mt-2 text-sm leading-6'>
-            Add start, destination, itinerary, and end details in the portal to generate this map.
+            Add start, destination, itinerary, and end details in the panel to generate this map.
           </p>
         </div>
       </div>

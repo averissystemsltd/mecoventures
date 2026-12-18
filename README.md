@@ -1,10 +1,10 @@
 # Mariners Ecoventures
 
-Kenya safari catalogue and staff portal for [mecoventures.com](https://mecoventures.com). Built with Next.js, TypeScript, Bun and Supabase. The wordmark is supplied by Mariners. Outfit and DM Sans are served locally through Fontsource.
+Kenya safari catalogue and staff panel for [mecoventures.com](https://mecoventures.com). Built with Next.js, TypeScript, Bun and Supabase. The wordmark is supplied by Mariners. Outfit and DM Sans are served locally through Fontsource.
 
 ## Local development
 
-Use Node 22 and Bun 1.3.14. Run **bun install --frozen-lockfile**, copy **env.example.txt** to **.env.local**, and supply the project URL, publishable key and server-only secret key. Keep all credentials outside version control. Run **bun run dev**. Visit / for the public site and /portal/login for staff access.
+Use Node 22 and Bun 1.3.14. Run **bun install --frozen-lockfile**, copy **env.example.txt** to **.env.local**, and supply the project URL, publishable key and server-only secret key. Keep all credentials outside version control. Run **bun run dev**. Visit / for the public site and /panel/login for staff access.
 
 ## Checks
 
@@ -18,7 +18,7 @@ GitHub Actions runs checks for pull requests to main and pushes to main. It uses
 2. In GitHub Settings → Secrets and variables → Actions, set **VERCEL_TOKEN**, **VERCEL_ORG_ID** and **VERCEL_PROJECT_ID** as secrets. Limit the token to the appropriate team. Restrict the production environment to main.
 3. Set the repository Actions variable **VERCEL_DEPLOY_ENABLED** to **true**. Run the workflow manually on main or push a change. Until this variable is enabled the deployment job is skipped.
 4. After the checks pass, the production job sends the same revision to Vercel for a fresh build with its production environment. Keep Git deployment disabled in **vercel.json** to avoid a parallel deployment bypassing checks. The workflow never runs database migrations or updates hosted Auth templates.
-5. Check /robots.txt, /sitemap.xml, /portal/login, a tour, the quote flow and media responses on the deployed domain. To pause delivery set the variable to **false**. For rollback use the previous verified Vercel deployment.
+5. Check /robots.txt, /sitemap.xml, /panel/login, a tour, the quote flow and media responses on the deployed domain. To pause delivery set the variable to **false**. For rollback use the previous verified Vercel deployment.
 
 ## Before launch
 

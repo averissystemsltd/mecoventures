@@ -118,7 +118,7 @@ export async function saveDestination(input: {
   }
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/destinations');
+  revalidatePath('/panel/destinations');
   if (input.status === 'published') {
     notifyPublishedContent({ pathPrefix: 'destinations', slug: values.slug });
     scheduleAutoTranslate(() => autoTranslateDestinationById(destinationId));
@@ -203,5 +203,5 @@ export async function deleteDestination(id: string): Promise<void> {
   if (error) throw new Error(error.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/destinations');
+  revalidatePath('/panel/destinations');
 }

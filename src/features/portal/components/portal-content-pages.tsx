@@ -16,32 +16,32 @@ const MODULES: Record<ModuleKey, ModuleConfig> = {
   destinations: {
     title: 'Destinations',
     publicPath: '/destinations',
-    newHref: '/portal/destinations/new',
-    editBasePath: '/portal/destinations'
+    newHref: '/panel/destinations/new',
+    editBasePath: '/panel/destinations'
   },
   tours: {
     title: 'Safari Tours',
     publicPath: '/tours',
-    newHref: '/portal/tours/new',
-    editBasePath: '/portal/tours'
+    newHref: '/panel/tours/new',
+    editBasePath: '/panel/tours'
   },
   packages: {
     title: 'Safari Packages',
     publicPath: '/safari-packages',
-    newHref: '/portal/packages/new',
-    editBasePath: '/portal/packages'
+    newHref: '/panel/packages/new',
+    editBasePath: '/panel/packages'
   },
   experiences: {
     title: 'Experiences',
     publicPath: '/experiences',
-    newHref: '/portal/experiences/new',
-    editBasePath: '/portal/experiences'
+    newHref: '/panel/experiences/new',
+    editBasePath: '/panel/experiences'
   },
   accommodations: {
     title: 'Accommodations',
     publicPath: '/accommodations',
-    newHref: '/portal/accommodations/new',
-    editBasePath: '/portal/accommodations'
+    newHref: '/panel/accommodations/new',
+    editBasePath: '/panel/accommodations'
   },
   fleet: {
     title: 'Our Fleet',

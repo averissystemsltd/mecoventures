@@ -4,16 +4,10 @@ import type { EmailOtpType } from '@supabase/supabase-js';
 
 import { createClient } from '@/lib/supabase/server';
 
-function safeNextPath(value: string | null, fallback: string): string {
-  if (!value || !value.startsWith('/') || value.startsWith('//')) {
-    return fallback;
-  }
-
-  return value;
-}
+import { panelReturnPath } from '@/lib/panel-url';
 
 function defaultNextPath(type: string | null): string {
-  return type === 'recovery' ? '/portal/login/reset-password' : '/portal';
+  return type === 'recovery' ? '/panel/login/reset-password' : '/panel';
 }
 
 export async function GET(request: NextRequest) {
@@ -21,7 +15,7 @@ export async function GET(request: NextRequest) {
   const tokenHash = searchParams.get('token_hash');
   const type = searchParams.get('type') as EmailOtpType | null;
   const code = searchParams.get('code');
-  const next = safeNextPath(searchParams.get('next'), defaultNextPath(type));
+  const next = panelReturnPath(searchParams.get('next'), defaultNextPath(type));
 
   const supabase = await createClient();
 
@@ -31,7 +25,7 @@ export async function GET(request: NextRequest) {
       redirect(next);
     }
 
-    redirect('/portal/login?error=auth');
+    redirect('/panel/login?error=auth');
   }
 
   if (tokenHash && type) {
@@ -45,5 +39,5 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  redirect('/portal/login?error=auth');
+  redirect('/panel/login?error=auth');
 }

@@ -6,30 +6,7 @@ import {
   smtpFromAddress
 } from '@/lib/email/smtp-config';
 import { sendMail } from '@/lib/email/mailer';
-
-type EnquiryRecord = {
-  adults?: number | null;
-  bookingReference?: string | null;
-  budget?: string | null;
-  budgetTier?: string | null;
-  children?: number | null;
-  country?: string | null;
-  destinations?: string | null;
-  email: string;
-  enquiryType: 'safari-quote' | 'general' | 'other';
-  infants?: number | null;
-  locale: string;
-  message: string;
-  name: string;
-  phone?: string | null;
-  preferredDates?: string | null;
-  referralSource?: string | null;
-  sourcePath?: string | null;
-  topic?: string | null;
-  travelPlanningStage?: string | null;
-  travelers?: number | null;
-  tripType?: string | null;
-};
+import type { EnquiryNotificationPayload as EnquiryRecord } from '@/lib/enquiries/dispatch-enquiry-notifications';
 
 const BUDGET_TIER_LABELS: Record<string, string> = {
   budget: 'Budget',
@@ -51,7 +28,8 @@ function enquiryTypeLabel(type: EnquiryRecord['enquiryType']) {
 
 function buildPlainTextBody(enquiry: EnquiryRecord) {
   const lines = [
-    `New ${enquiryTypeLabel(enquiry.enquiryType)} enquiry from mecoventures.com`,
+    `Mariners Ecoventures — ${enquiryTypeLabel(enquiry.enquiryType)}`,
+    ...(enquiry.referenceCode ? ['Reference: ' + enquiry.referenceCode] : []),
     '',
     `Name: ${enquiry.name}`,
     `Email: ${enquiry.email}`,
@@ -92,6 +70,7 @@ function buildPlainTextBody(enquiry: EnquiryRecord) {
 
 function buildHtmlBody(enquiry: EnquiryRecord) {
   const rows = [
+    ...(enquiry.referenceCode ? [['Reference', enquiry.referenceCode]] : []),
     ['Type', enquiryTypeLabel(enquiry.enquiryType)],
     ['Name', enquiry.name],
     ['Email', enquiry.email],
@@ -137,7 +116,7 @@ function buildHtmlBody(enquiry: EnquiryRecord) {
 
   return `
     <div style="font-family:Arial,sans-serif;color:#1f2937;line-height:1.6;">
-      <h2 style="margin:0 0 16px;">New website enquiry</h2>
+      <h2 style="margin:0 0 16px;">Mariners Ecoventures — New website enquiry</h2>
       <table style="border-collapse:collapse;width:100%;max-width:640px;">${tableRows}</table>
       <h3 style="margin:24px 0 8px;">Message</h3>
       <p style="white-space:pre-wrap;margin:0;">${enquiry.message.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
@@ -155,7 +134,8 @@ export async function sendEnquiryNotificationEmail(enquiry: EnquiryRecord) {
     return { ok: false, skipped: true as const };
   }
 
-  const subject = `[Mariners Ecoventures] ${enquiryTypeLabel(enquiry.enquiryType)} — ${enquiry.name}`;
+  const reference = enquiry.referenceCode ? ' ' + enquiry.referenceCode : '';
+  const subject = `[Mariners Ecoventures]${reference} ${enquiryTypeLabel(enquiry.enquiryType)} — ${enquiry.name}`;
   const cc = enquiryCcEmails();
   const result = await sendMail({
     authMailbox: 'enquiry',

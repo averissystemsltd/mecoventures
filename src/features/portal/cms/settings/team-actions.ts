@@ -26,7 +26,7 @@ export async function changeUserRole(input: {
 
   if (error) throw new Error(error.message);
 
-  revalidatePath('/portal/team');
+  revalidatePath('/panel/team');
   return { ok: true };
 }
 
@@ -50,6 +50,6 @@ export async function setUserStatus(input: {
 
   if (error) throw new Error(error.message);
 
-  revalidatePath('/portal/team');
+  revalidatePath('/panel/team');
   return { ok: true };
 }

@@ -450,7 +450,7 @@ export function TourWizard({ id, initialValues, options }: TourWizardProps) {
         return;
       }
       toast.success(status === 'published' ? 'Tour published.' : 'Draft saved.');
-      router.push('/portal/tours');
+      router.push('/panel/tours');
       router.refresh();
     } catch {
       toast.error('Something went wrong. Please try again.');

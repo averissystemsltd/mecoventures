@@ -28,19 +28,19 @@ export function resolveFaviconMimeType(url: string): string {
 /**
  * Metadata icons must point at the CMS/settings favicon URL directly.
  * Do not emit Next file-convention `/favicon.ico?…` links — those can win in
- * browsers and show a stale/default icon instead of the portal branding asset.
+ * browsers and show a stale/default icon instead of the panel branding asset.
  */
 export function buildFaviconMetadataIcons(
   faviconUrl: string | null | undefined,
   options?: { cacheKey?: string | null }
 ) {
-  const absolute = resolveAbsoluteSiteFaviconUrl(faviconUrl);
-  const type = resolveFaviconMimeType(absolute);
+  const source = resolveSiteFaviconUrl(faviconUrl);
+  const type = resolveFaviconMimeType(source);
   const cacheKey = options?.cacheKey?.trim();
   const href =
     cacheKey && cacheKey.length > 0
-      ? `${absolute}${absolute.includes('?') ? '&' : '?'}v=${encodeURIComponent(cacheKey)}`
-      : absolute;
+      ? `${source}${source.includes('?') ? '&' : '?'}v=${encodeURIComponent(cacheKey)}`
+      : source;
 
   return {
     icon: [

@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { Icons } from '@/components/icons';
 import { PublicSocialLinks } from '@/components/public/public-social-links';
-import { BRAND_LOGO_PATH, BRAND_PHONE, BRAND_WHATSAPP } from '@/config/brand';
+import { BRAND_LOGO_PATH, BRAND_WHATSAPP } from '@/config/brand';
 import { whatsAppHref } from '@/lib/public/whatsapp';
 import { localePath, stripLocalePrefix } from '@/lib/public/locale-path';
 import { phoneHref, publicCallPhones } from '@/lib/public/phones';
@@ -105,10 +105,9 @@ export function SiteHeader({ locale, navItems, siteSettings }: SiteHeaderProps) 
 
   const homeHref = localePath(locale);
   const logoSrc = siteSettings.logoUrl || BRAND_LOGO_PATH;
-  const contactPhone = siteSettings.phonePrimary || BRAND_PHONE;
   const phones = publicCallPhones(siteSettings);
   const whatsappHref = whatsAppHref(
-    BRAND_WHATSAPP.phone || contactPhone,
+    BRAND_WHATSAPP.phone,
     siteSettings.whatsappMessage || BRAND_WHATSAPP.message
   );
 
@@ -125,8 +124,8 @@ export function SiteHeader({ locale, navItems, siteSettings }: SiteHeaderProps) 
       rel='noopener noreferrer'
       target='_blank'
     >
-      <span className='nr-header-cta__label'>{publicLabel(locale, contactPhone ? HEADER_CTA_LABEL : 'Request a quote')}</span>
-      {contactPhone ? <Icons.whatsapp aria-hidden className='nr-header-cta__icon' /> : <Icons.arrowRight aria-hidden className='nr-header-cta__icon' />}
+      <span className='nr-header-cta__label'>{publicLabel(locale, HEADER_CTA_LABEL)}</span>
+      <Icons.whatsapp aria-hidden className='nr-header-cta__icon' />
     </a>
   );
 
@@ -180,7 +179,8 @@ export function SiteHeader({ locale, navItems, siteSettings }: SiteHeaderProps) 
 
       <div className='nr-navwrap'>
         <div className='nr-nav'>
-          <Link prefetch={false}
+          <Link
+            prefetch={false}
             aria-label={`${siteSettings.companyName} home`}
             className='nr-logo'
             href={homeHref}
@@ -246,7 +246,8 @@ export function SiteHeader({ locale, navItems, siteSettings }: SiteHeaderProps) 
                   onMouseLeave={compactNav ? undefined : () => setOpenGroup(null)}
                 >
                   <div className='nr-navgroup__row'>
-                    <Link prefetch={false}
+                    <Link
+                      prefetch={false}
                       href={item.href}
                       onClick={(event) => {
                         if (compactNav) {
@@ -363,7 +364,11 @@ export function SiteHeader({ locale, navItems, siteSettings }: SiteHeaderProps) 
                               <Link prefetch={false} href={item.href} onClick={closeNav}>
                                 {publicLabel(locale, viewAllLabel(item.label))}
                               </Link>
-                              <Link prefetch={false} href={localePath(locale, '/contact')} onClick={closeNav}>
+                              <Link
+                                prefetch={false}
+                                href={localePath(locale, '/contact')}
+                                onClick={closeNav}
+                              >
                                 {publicLabel(locale, 'Plan my safari')}
                               </Link>
                             </div>
@@ -416,7 +421,8 @@ export function SiteHeader({ locale, navItems, siteSettings }: SiteHeaderProps) 
                             <span>{publicLabel(locale, viewAllLabel(item.label))}</span>
                           </Link>
                           {tabs.map((child) => (
-                            <Link prefetch={false}
+                            <Link
+                              prefetch={false}
                               href={child.href}
                               key={`${item.label}-${child.href}`}
                               onClick={closeNav}
@@ -486,7 +492,8 @@ function LanguageSelector({
         <ul>
           {PUBLIC_LOCALES.map((code) => (
             <li key={code}>
-              <Link prefetch={false}
+              <Link
+                prefetch={false}
                 className={cn(code === locale && 'is-active')}
                 href={localePath(code, basePath)}
               >
@@ -508,7 +515,11 @@ function LanguageSelector({
       <ul>
         {PUBLIC_LOCALES.map((code) => (
           <li key={code}>
-            <Link prefetch={false} className={cn(code === locale && 'is-active')} href={localePath(code, basePath)}>
+            <Link
+              prefetch={false}
+              className={cn(code === locale && 'is-active')}
+              href={localePath(code, basePath)}
+            >
               {code}
             </Link>
           </li>

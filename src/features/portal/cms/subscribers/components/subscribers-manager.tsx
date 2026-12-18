@@ -104,7 +104,7 @@ function toCsv(rows: SubscriberRow[]): string {
       row.source === 'footer'
         ? 'Website footer'
         : row.source === 'manual'
-          ? 'Added in portal'
+          ? 'Added in panel'
           : (row.source ?? ''),
       new Date(row.subscribedAt).toISOString()
     ]

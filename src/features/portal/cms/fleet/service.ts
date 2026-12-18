@@ -48,7 +48,7 @@ export async function saveFleetGalleryMediaIds(mediaIds: string[]): Promise<{ ok
   }
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/fleet');
+  revalidatePath('/panel/fleet');
   revalidatePath('/our-fleet');
   revalidatePath('/our-fleet');
 

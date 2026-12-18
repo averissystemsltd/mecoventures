@@ -16,7 +16,7 @@ function addHost(hosts: Set<string>, raw?: string | null): void {
   }
 }
 
-/** Public site hosts (apex + www). Portal subdomain is intentionally excluded. */
+/** Public site hosts (apex + www). Panel subdomain is intentionally excluded. */
 export function siteHosts(): Set<string> {
   const hosts = new Set<string>();
   addHost(hosts, process.env.NEXT_PUBLIC_SITE_URL);

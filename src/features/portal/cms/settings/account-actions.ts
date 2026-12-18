@@ -30,8 +30,8 @@ export async function updateAccountProfile(input: {
     throw new Error(error.message);
   }
 
-  revalidatePath('/portal/account');
-  revalidatePath('/portal', 'layout');
+  revalidatePath('/panel/account');
+  revalidatePath('/panel', 'layout');
   return { ok: true };
 }
 

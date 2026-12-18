@@ -91,7 +91,7 @@ export function DestinationsList() {
   const isTrashView = status === 'trash';
   const hasFilters = Boolean(search || country || month);
   const emptyCopy = cmsListEmptyCopy({
-    createHref: '/portal/destinations/new',
+    createHref: '/panel/destinations/new',
     createLabel: 'Add destination',
     entityPlural: 'destinations',
     hasFilters,
@@ -494,7 +494,7 @@ function DestinationRow({
             <span>{item.name}</span>
           ) : (
             <Link
-              href={`/portal/destinations/${item.id}`}
+              href={`/panel/destinations/${item.id}`}
               className='text-[#004372] hover:underline'
             >
               {item.name}
@@ -512,7 +512,7 @@ function DestinationRow({
             </>
           ) : (
             <>
-              <Link href={`/portal/destinations/${item.id}`} className='hover:text-[#004372]'>
+              <Link href={`/panel/destinations/${item.id}`} className='hover:text-[#004372]'>
                 Edit
               </Link>
               <span aria-hidden>|</span>

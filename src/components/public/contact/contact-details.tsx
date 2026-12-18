@@ -6,7 +6,7 @@ import { ContactAdvantagesList } from '@/components/public/contact/contact-advan
 import { ContactScrollReveal } from '@/components/public/contact/contact-scroll-reveal';
 import { ContactSidebarMap } from '@/components/public/contact/contact-sidebar-map';
 import { Icons } from '@/components/icons';
-import { BRAND_CONTACT_DEFAULTS, BRAND_PHONE, BRAND_WHATSAPP } from '@/config/brand';
+import { BRAND_CONTACT_DEFAULTS, BRAND_WHATSAPP } from '@/config/brand';
 import type { PublicSiteSettings } from '@/lib/public/types';
 import { phoneHref, publicCallPhones } from '@/lib/public/phones';
 import { whatsAppHref } from '@/lib/public/whatsapp';
@@ -17,10 +17,9 @@ type ContactDetailsProps = {
 
 export function ContactDetails({ siteSettings }: ContactDetailsProps) {
   const locale = usePublicLocale();
-  const contactPhone = siteSettings.phonePrimary || BRAND_PHONE;
   const phones = publicCallPhones(siteSettings);
   const whatsappLink = whatsAppHref(
-    BRAND_WHATSAPP.phone || contactPhone,
+    BRAND_WHATSAPP.phone,
     siteSettings.whatsappMessage || BRAND_WHATSAPP.message
   );
 
@@ -34,9 +33,9 @@ export function ContactDetails({ siteSettings }: ContactDetailsProps) {
 
           <div className='brand-contact-credentials-box'>
             <dl className='brand-contact-sidebar-list'>
-{phones.length>0 && (              <div className='brand-contact-sidebar-row'>
+              <div className='brand-contact-sidebar-row'>
                 <dt className='brand-contact-sidebar-label'>
-                  {publicLabel(locale, 'Mobile & Whatsapp:')}
+                  {phones.length ? publicLabel(locale, 'Mobile & Whatsapp:') : 'WhatsApp'}
                 </dt>
                 <dd className='brand-contact-sidebar-value'>
                   <span className='brand-contact-sidebar-phones'>
@@ -57,7 +56,9 @@ export function ContactDetails({ siteSettings }: ContactDetailsProps) {
                       </span>
                     ))}
                     <span className='brand-contact-sidebar-whatsapp-pair'>
-                      <span aria-hidden className='brand-contact-sidebar-separator' />
+                      {phones.length > 0 && (
+                        <span aria-hidden className='brand-contact-sidebar-separator' />
+                      )}
                       <a
                         className='brand-contact-sidebar-link brand-contact-sidebar-link--whatsapp'
                         href={whatsappLink}
@@ -65,14 +66,15 @@ export function ContactDetails({ siteSettings }: ContactDetailsProps) {
                         target='_blank'
                       >
                         <Icons.whatsapp aria-hidden />
-                        {publicLabel(locale, 'WhatsApp chat')}
+                        {phones.length
+                          ? publicLabel(locale, 'WhatsApp chat')
+                          : BRAND_WHATSAPP.phone}
                       </a>
                     </span>
                   </span>
                 </dd>
               </div>
 
-)}
               <div className='brand-contact-sidebar-row'>
                 <dt className='brand-contact-sidebar-label'>{publicLabel(locale, 'Email:')}</dt>
                 <dd className='brand-contact-sidebar-value'>

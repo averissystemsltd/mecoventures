@@ -34,7 +34,7 @@ function formatDate(value: string): string {
 
 function sourceLabel(source: string | null): string {
   if (source === 'footer') return 'Website footer';
-  if (source === 'manual') return 'Added in portal';
+  if (source === 'manual') return 'Added in panel';
   if (source === 'import') return 'Imported';
   return source ?? '—';
 }

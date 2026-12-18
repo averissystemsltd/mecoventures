@@ -6,14 +6,14 @@ export const portalNavGroups: NavGroup[] = [
     items: [
       {
         title: 'Dashboard',
-        url: '/portal',
+        url: '/panel',
         icon: 'dashboard',
         shortcut: ['d', 'd'],
         items: []
       },
       {
         title: 'Enquiries',
-        url: '/portal/enquiries',
+        url: '/panel/enquiries',
         icon: 'mail',
         shortcut: ['e', 'q'],
         access: { minRole: 'sales' },
@@ -26,49 +26,49 @@ export const portalNavGroups: NavGroup[] = [
     items: [
       {
         title: 'Destinations',
-        url: '/portal/destinations',
+        url: '/panel/destinations',
         icon: 'mapPin',
         access: { minRole: 'viewer' },
         items: []
       },
       {
         title: 'Safari Tours',
-        url: '/portal/tours',
+        url: '/panel/tours',
         icon: 'compass',
         access: { minRole: 'viewer' },
         items: []
       },
       {
         title: 'Experiences',
-        url: '/portal/experiences',
+        url: '/panel/experiences',
         icon: 'sparkles',
         access: { minRole: 'viewer' },
         items: []
       },
       {
         title: 'Accommodations',
-        url: '/portal/accommodations',
+        url: '/panel/accommodations',
         icon: 'lodging',
         access: { minRole: 'viewer' },
         items: []
       },
       {
         title: 'Our Fleet',
-        url: '/portal/fleet',
+        url: '/panel/fleet',
         icon: 'fleet',
         access: { minRole: 'viewer' },
         items: []
       },
       {
         title: 'Team Members',
-        url: '/portal/team-members',
+        url: '/panel/team-members',
         icon: 'profile',
         access: { minRole: 'editor' },
         items: []
       },
       {
         title: 'Blog',
-        url: '/portal/blog',
+        url: '/panel/blog',
         icon: 'post',
         access: { minRole: 'viewer' },
         items: []
@@ -80,46 +80,46 @@ export const portalNavGroups: NavGroup[] = [
     items: [
       {
         title: 'Subscribers',
-        url: '/portal/subscribers',
+        url: '/panel/subscribers',
         icon: 'send',
         access: { minRole: 'editor' },
         items: []
       },
       {
         title: 'Site Settings',
-        url: '/portal/settings',
+        url: '/panel/settings',
         icon: 'settings',
         access: { superAdminOnly: true },
         items: [
           {
             title: 'General',
-            url: '/portal/settings',
+            url: '/panel/settings',
             items: []
           },
           {
             title: 'Hero Sections',
-            url: '/portal/settings/heroes',
+            url: '/panel/settings/heroes',
             items: []
           }
         ]
       },
       {
         title: 'Media Library',
-        url: '/portal/media',
+        url: '/panel/media',
         icon: 'media',
         access: { minRole: 'editor' },
         items: []
       },
       {
         title: 'Redirects',
-        url: '/portal/redirects',
+        url: '/panel/redirects',
         icon: 'externalLink',
         access: { minRole: 'editor' },
         items: []
       },
       {
         title: 'Team & Roles',
-        url: '/portal/team',
+        url: '/panel/team',
         icon: 'teams',
         access: { superAdminOnly: true },
         items: []

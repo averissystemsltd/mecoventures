@@ -108,7 +108,7 @@ export async function addSubscriber(input: { email: string; name?: string }): Pr
   );
   if (error) throw new Error(error.message);
 
-  revalidatePath('/portal/subscribers');
+  revalidatePath('/panel/subscribers');
 }
 
 export async function setSubscriberStatus(id: string, status: SubscriberStatus): Promise<void> {
@@ -124,7 +124,7 @@ export async function setSubscriberStatus(id: string, status: SubscriberStatus):
     .eq('id', id);
   if (error) throw new Error(error.message);
 
-  revalidatePath('/portal/subscribers');
+  revalidatePath('/panel/subscribers');
 }
 
 export async function deleteSubscriber(id: string): Promise<void> {
@@ -133,7 +133,7 @@ export async function deleteSubscriber(id: string): Promise<void> {
   const { error } = await supabase.from('newsletter_subscribers').delete().eq('id', id);
   if (error) throw new Error(error.message);
 
-  revalidatePath('/portal/subscribers');
+  revalidatePath('/panel/subscribers');
 }
 
 export async function listCampaigns(): Promise<CampaignRow[]> {
@@ -233,6 +233,6 @@ export async function sendCampaign(input: {
     })
     .eq('id', campaign.id);
 
-  revalidatePath('/portal/subscribers');
+  revalidatePath('/panel/subscribers');
   return result;
 }

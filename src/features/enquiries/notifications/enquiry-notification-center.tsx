@@ -39,7 +39,7 @@ export function EnquiryNotificationCenter() {
         sideOffset={8}
       >
         <div className='flex items-center justify-between px-4 py-3'>
-          <Link className='group flex items-center gap-1' href='/portal/enquiries'>
+          <Link className='group flex items-center gap-1' href='/panel/enquiries'>
             <h4 className='text-sm font-semibold group-hover:underline'>Enquiries</h4>
             <Icons.chevronRight className='text-muted-foreground size-3.5 transition-transform group-hover:translate-x-0.5' />
           </Link>
@@ -73,7 +73,7 @@ export function EnquiryNotificationCenter() {
                   key={notification.id}
                   onClick={() => {
                     markRead(notification.id);
-                    router.push(`/portal/enquiries/${notification.enquiryId}`);
+                    router.push(`/panel/enquiries/${notification.enquiryId}`);
                   }}
                   type='button'
                 >

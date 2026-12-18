@@ -411,7 +411,7 @@ export function ExperienceWizard({
     try {
       await saveExperience({ id, values, status });
       toast.success(status === 'published' ? 'Experience published.' : 'Draft saved.');
-      router.push('/portal/experiences');
+      router.push('/panel/experiences');
       router.refresh();
     } catch (error) {
       toast.error(

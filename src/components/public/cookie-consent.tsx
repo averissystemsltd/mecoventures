@@ -1,11 +1,9 @@
 'use client';
 
 import { publicLabel } from '@/lib/i18n/public-label';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-import { BRAND_FAVICON_PATH } from '@/config/brand';
 import { CONSENT_KEY } from '@/lib/public/cookie-consent';
 
 declare global {
@@ -52,44 +50,24 @@ export function CookieConsent({ locale }: CookieConsentProps) {
     <aside
       aria-label={publicLabel(locale, 'Cookie consent')}
       aria-live='polite'
-      className='fixed bottom-[clamp(16px,3vw,34px)] right-[clamp(16px,3vw,34px)] left-4 z-[120] grid w-[min(560px,calc(100vw-32px))] grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3.5 rounded-md border border-[var(--brand-primary)]/20 bg-white/95 p-4 shadow-[0_22px_58px_rgba(8,13,11,0.22)] backdrop-blur max-[720px]:left-4 max-[720px]:grid-cols-[40px_minmax(0,1fr)] max-[720px]:items-start'
+      className='fixed left-1/2 bottom-4 z-[120] flex w-max max-w-[calc(100%-28px)] -translate-x-1/2 flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl border border-[var(--brand-line)] bg-white px-5 py-3 text-sm text-[var(--brand-ink)] shadow-xl'
     >
-      <Image
-        alt=''
-        aria-hidden
-        className='size-11 rounded-full border border-[#e7efe3] object-cover max-[720px]:size-10'
-        height={44}
-        priority
-        src={BRAND_FAVICON_PATH + '?v=2'}
-        width={44}
-      />
-      <div className='grid gap-1'>
-        <strong className='font-display text-[20px] leading-tight text-[#10210f]'>
-          {publicLabel(locale, 'We use cookies')}
-        </strong>
-        <p className='m-0 text-[13px] leading-[1.45] text-[#3e483b]'>
-          {publicLabel(
-            locale,
-            'Mariners Ecoventures uses essential cookies and optional analytics to improve safari planning, enquiries, and website performance.'
-          )}
-        </p>
-      </div>
-      <div className='flex items-center gap-2.5 whitespace-nowrap max-[720px]:col-span-full max-[720px]:flex-wrap max-[720px]:justify-stretch max-[720px]:whitespace-normal'>
-        <Link prefetch={false}
-          className='inline-flex min-h-[38px] items-center justify-center rounded-[3px] text-[13px] font-extrabold text-[var(--brand-primary)] underline underline-offset-[3px] max-[720px]:w-full max-[720px]:justify-start'
-          href={`/cookie-policy`}
-        >
+      <p className='text-center'>
+        We use essential cookies and optional analytics.{' '}
+        <Link prefetch={false} className='underline underline-offset-2' href='/cookie-policy'>
           {publicLabel(locale, 'Cookie Policy')}
         </Link>
+      </p>
+      <div className='flex gap-2'>
         <button
-          className='inline-flex min-h-[38px] items-center justify-center rounded-[3px] border border-[var(--brand-primary)] bg-white px-3.5 text-[13px] font-extrabold text-[var(--brand-primary)] transition-colors hover:bg-[var(--brand-primary)]/5 max-[720px]:flex-1 max-[720px]:basis-[120px]'
+          className='inline-flex min-h-[38px] items-center justify-center rounded-full border border-[var(--brand-primary)] bg-white px-3.5 text-[13px] font-extrabold text-[var(--brand-primary)] transition-colors hover:bg-[var(--brand-primary)]/5 max-[720px]:flex-1 max-[720px]:basis-[120px]'
           onClick={() => saveConsent('declined')}
           type='button'
         >
           {publicLabel(locale, 'Decline')}
         </button>
         <button
-          className='inline-flex min-h-[38px] items-center justify-center rounded-[3px] border border-[var(--brand-primary)] bg-[var(--brand-primary)] px-3.5 text-[13px] font-extrabold text-white transition-colors hover:bg-[var(--brand-primary-dark)] max-[720px]:flex-1 max-[720px]:basis-[120px]'
+          className='inline-flex min-h-[38px] items-center justify-center rounded-full border border-[var(--brand-primary)] bg-[var(--brand-primary)] px-3.5 text-[13px] font-extrabold text-white transition-colors hover:bg-[var(--brand-primary-dark)] max-[720px]:flex-1 max-[720px]:basis-[120px]'
           onClick={() => saveConsent('accepted')}
           type='button'
         >

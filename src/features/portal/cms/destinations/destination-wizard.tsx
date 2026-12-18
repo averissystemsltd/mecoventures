@@ -144,7 +144,7 @@ export function DestinationWizard({
     try {
       await saveDestination({ id, values, status });
       toast.success(status === 'published' ? 'Destination published.' : 'Draft saved.');
-      router.push('/portal/destinations');
+      router.push('/panel/destinations');
       router.refresh();
     } catch (error) {
       toast.error(

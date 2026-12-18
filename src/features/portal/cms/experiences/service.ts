@@ -119,7 +119,7 @@ export async function saveExperience(input: {
   }
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/experiences');
+  revalidatePath('/panel/experiences');
   revalidateExperiencePublicPaths();
   if (input.status === 'published') {
     notifyPublishedContent({ pathPrefix: 'experiences', slug: values.slug });
@@ -213,6 +213,6 @@ export async function deleteExperience(id: string): Promise<void> {
   if (error) throw new Error(error.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/experiences');
+  revalidatePath('/panel/experiences');
   revalidateExperiencePublicPaths();
 }

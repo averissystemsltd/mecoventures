@@ -1,5 +1,6 @@
 'use client';
 
+import { panelReturnPath } from '@/lib/panel-url';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -94,14 +95,14 @@ export function PortalLoginForm() {
       turnstile.resetTurnstile();
       setIsLoading(false);
       if (signInError.code === 'email_not_confirmed') {
-        router.push(`/portal/login/verify?email=${encodeURIComponent(email)}`);
+        router.push(`/panel/login/verify?email=${encodeURIComponent(email)}`);
         return;
       }
       setError(toPublicAuthError(signInError, 'Email or password is incorrect.'));
       return;
     }
 
-    const next = searchParams.get('next') || '/portal';
+    const next = panelReturnPath(searchParams.get('next'));
     void bootstrapPortalProfile();
     router.push(next);
     router.refresh();
@@ -118,7 +119,7 @@ export function PortalLoginForm() {
             New here?{' '}
             <Link
               className='font-medium text-[#004372] hover:underline'
-              href='/portal/login/sign-up'
+              href='/panel/login/sign-up'
             >
               Create an account
             </Link>
@@ -184,7 +185,7 @@ export function PortalLoginForm() {
             </label>
             <Link
               className='text-[14px] font-medium text-[#004372] hover:underline'
-              href='/portal/login/forgot-password'
+              href='/panel/login/forgot-password'
             >
               Forgot password?
             </Link>
@@ -201,7 +202,7 @@ export function PortalLoginForm() {
         </form>
 
         <p className='mt-8 text-center text-[13px] leading-relaxed text-[#9CA3AF]'>
-          Mariners Ecoventures team portal. Access is limited to approved staff accounts.
+          Mariners Ecoventures team panel. Access is limited to approved staff accounts.
         </p>
       </div>
     </PortalAuthShell>

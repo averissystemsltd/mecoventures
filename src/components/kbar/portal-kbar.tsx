@@ -27,7 +27,7 @@ export function PortalKBar({ children }: { children: React.ReactNode }) {
               name: navItem.title,
               shortcut: navItem.shortcut,
               keywords: navItem.title.toLowerCase(),
-              section: 'Portal',
+              section: 'Panel',
               subtitle: `Go to ${navItem.title}`,
               perform: () => navigateTo(navItem.url)
             }

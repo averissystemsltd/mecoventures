@@ -155,7 +155,7 @@ export async function reorderTeamMembers(
 
 function revalidateTeamPaths() {
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/team-members');
+  revalidatePath('/panel/team-members');
   revalidatePath('/about');
   revalidatePath('/about');
 }

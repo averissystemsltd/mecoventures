@@ -1,5 +1,6 @@
 'use client';
 
+import { publicPageUrl } from '@/lib/panel-url';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -47,7 +48,7 @@ interface PortalSidebarProps {
 }
 
 function isItemActive(pathname: string, url: string): boolean {
-  if (url === '/portal') return pathname === '/portal';
+  if (url === '/panel') return pathname === '/panel';
   return pathname === url || pathname.startsWith(`${url}/`);
 }
 
@@ -128,7 +129,7 @@ function PortalCollapsibleNav({
               const subActive =
                 pathname === subItem.url ||
                 pendingHref === subItem.url ||
-                (subItem.url !== '/portal/settings' &&
+                (subItem.url !== '/panel/settings' &&
                   (pathname.startsWith(`${subItem.url}/`) ||
                     Boolean(pendingHref?.startsWith(`${subItem.url}/`))));
 
@@ -165,14 +166,14 @@ export function PortalSidebar({ fullName, email, role }: PortalSidebarProps) {
     clearPortalShellCookie();
     const supabase = createClient();
     await supabase.auth.signOut();
-    router.push('/portal/login');
+    router.push('/panel/login');
     router.refresh();
   }
 
   return (
     <Sidebar className='border-sidebar-border' collapsible='icon'>
       <SidebarHeader className='border-sidebar-border border-b px-3 py-4'>
-        <Link className='flex items-center gap-3 overflow-hidden' href='/portal' prefetch>
+        <Link className='flex items-center gap-3 overflow-hidden' href='/panel' prefetch>
           <Image
             alt='Mariners Ecoventures'
             className='h-auto w-[165px] rounded-md bg-white p-1.5 object-contain object-left group-data-[collapsible=icon]:max-w-8'
@@ -183,7 +184,7 @@ export function PortalSidebar({ fullName, email, role }: PortalSidebarProps) {
           />
         </Link>
         <p className='text-sidebar-foreground/70 mt-2 truncate text-xs uppercase tracking-[0.12em] group-data-[collapsible=icon]:hidden'>
-          Team Portal
+          Team Panel
         </p>
       </SidebarHeader>
       <SidebarContent className='overflow-x-hidden'>
@@ -260,15 +261,15 @@ export function PortalSidebar({ fullName, email, role }: PortalSidebarProps) {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                   <Link
-                    href='/portal/account'
-                    onClick={(event) => handleNavigate('/portal/account', event)}
+                    href='/panel/account'
+                    onClick={(event) => handleNavigate('/panel/account', event)}
                   >
                     <Icons.user className='mr-2 h-4 w-4' />
                     My Account
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <a href='/' rel='noopener noreferrer' target='_blank'>
+                  <a href={publicPageUrl()} rel='noopener noreferrer' target='_blank'>
                     <Icons.world className='mr-2 h-4 w-4' />
                     View public site
                   </a>
@@ -298,7 +299,7 @@ export function PortalBrandMark({ className }: { className?: string }) {
         src={BRAND_LOGO_PATH}
         width={BRAND_LOGO_WIDTH}
       />
-      <p className='text-muted-foreground mt-3 text-xs uppercase tracking-[0.14em]'>Team Portal</p>
+      <p className='text-muted-foreground mt-3 text-xs uppercase tracking-[0.14em]'>Team Panel</p>
     </div>
   );
 }

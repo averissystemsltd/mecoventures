@@ -153,7 +153,7 @@ export async function saveArticle(input: {
   }
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/blog');
+  revalidatePath('/panel/blog');
   revalidateTag('blog-posts', 'max');
   if (input.status === 'published') {
     notifyPublishedContent({ pathPrefix: 'blog', slug: values.slug });
@@ -282,7 +282,7 @@ export async function createBlogCategory(name: string): Promise<TaxonomyOption> 
   if (error) throw new Error(error.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/blog');
+  revalidatePath('/panel/blog');
   return { id: data.id, name: data.name, slug: data.slug, usageCount: 0 };
 }
 
@@ -303,7 +303,7 @@ export async function createBlogTag(name: string): Promise<TaxonomyOption> {
   if (error) throw new Error(error.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/blog');
+  revalidatePath('/panel/blog');
   return { id: data.id, name: data.name, slug: data.slug, usageCount: 0 };
 }
 
@@ -324,7 +324,7 @@ export async function deleteBlogCategory(id: string): Promise<void> {
   const { error } = await supabase.from('blog_categories').delete().eq('id', id);
   if (error) throw new Error(error.message);
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/blog');
+  revalidatePath('/panel/blog');
 }
 
 /** Deletes a tag only when no articles are attached. */
@@ -344,5 +344,5 @@ export async function deleteBlogTag(id: string): Promise<void> {
   const { error } = await supabase.from('blog_tags').delete().eq('id', id);
   if (error) throw new Error(error.message);
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/blog');
+  revalidatePath('/panel/blog');
 }

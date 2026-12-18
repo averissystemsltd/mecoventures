@@ -74,7 +74,7 @@ export function ParkWhenToGo({
         <Icons.calendar className='mx-auto size-8 text-[var(--brand-muted)]/50' />
         <h3 className='brand-heading mt-3 font-display text-xl'>Best time to visit coming soon</h3>
         <p className='brand-body mx-auto mt-2 max-w-xl'>
-          Seasonal travel guidance for {parkName} will appear here once it is added in the portal.
+          Seasonal travel guidance for {parkName} will appear here once it is added in the panel.
         </p>
       </div>
     );

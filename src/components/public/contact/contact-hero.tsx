@@ -19,7 +19,7 @@ type ContactHeroProps = {
   className?: string;
   description?: string;
   eyebrow?: string;
-  /** Optional per-page hero from Portal > Settings > Hero Sections. */
+  /** Optional per-page hero from Panel > Settings > Hero Sections. */
   hero?: PageHero | null;
   /** Background image when no configured hero media is present. */
   imageUrl?: string;

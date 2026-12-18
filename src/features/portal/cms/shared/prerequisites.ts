@@ -40,7 +40,7 @@ interface EntityMeta {
   label: string;
   /** Base table used for existence counts. */
   table: string;
-  /** Portal list route, used to deep-link an editor to the missing prerequisite. */
+  /** Panel list route, used to deep-link an editor to the missing prerequisite. */
   href: string;
   requires: PrerequisiteRule[];
 }
@@ -49,37 +49,37 @@ const ENTITY_META: Record<CmsEntityKey, EntityMeta> = {
   destinations: {
     label: 'Destinations',
     table: 'destinations',
-    href: '/portal/destinations',
+    href: '/panel/destinations',
     requires: []
   },
   national_parks: {
     label: 'National Parks',
     table: 'national_parks',
-    href: '/portal/national-parks',
+    href: '/panel/national-parks',
     requires: []
   },
   experiences: {
     label: 'Experiences',
     table: 'experiences',
-    href: '/portal/experiences',
+    href: '/panel/experiences',
     requires: []
   },
   accommodations: {
     label: 'Accommodations',
     table: 'accommodations',
-    href: '/portal/accommodations',
+    href: '/panel/accommodations',
     requires: []
   },
   fleet: {
     label: 'Fleet',
     table: 'fleet_vehicles',
-    href: '/portal/fleet',
+    href: '/panel/fleet',
     requires: []
   },
   tours: {
     label: 'Safari Tours',
     table: 'tours',
-    href: '/portal/tours',
+    href: '/panel/tours',
     requires: [
       {
         entity: 'destinations',
@@ -91,7 +91,7 @@ const ENTITY_META: Record<CmsEntityKey, EntityMeta> = {
   packages: {
     label: 'Safari Packages',
     table: 'packages',
-    href: '/portal/packages',
+    href: '/panel/packages',
     requires: [
       {
         entity: 'tours',

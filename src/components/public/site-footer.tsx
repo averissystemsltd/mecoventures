@@ -1,3 +1,4 @@
+import { CopyrightYear } from './copyright-year';
 import { publicLabel } from '@/lib/i18n/public-label';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -5,12 +6,7 @@ import Link from 'next/link';
 import { Icons } from '@/components/icons';
 import { FooterNewsletter } from '@/components/public/footer-newsletter';
 import { PublicSocialLinks } from '@/components/public/public-social-links';
-import {
-  BRAND_FOOTER_DESCRIPTION,
-  BRAND_LOGO_PATH,
-  BRAND_PHONE,
-  BRAND_WHATSAPP
-} from '@/config/brand';
+import { BRAND_FOOTER_DESCRIPTION, BRAND_LOGO_PATH, BRAND_WHATSAPP } from '@/config/brand';
 import { localePath } from '@/lib/public/locale-path';
 import { phoneHref, publicCallPhones } from '@/lib/public/phones';
 import type { PublicFooterColumn, PublicSiteSettings } from '@/lib/public/types';
@@ -41,10 +37,9 @@ export function SiteFooter({ footerColumns, locale, siteSettings }: SiteFooterPr
   const quickLinks = footerColumns.find((column) => column.title === 'Quick Links');
   const safariLinks = footerColumns.find((column) => column.title === 'Our Safaris');
   const policyColumn = footerColumns.find((column) => column.title === 'Help & Policies');
-  const phone = siteSettings.phonePrimary || BRAND_PHONE;
   const phones = publicCallPhones(siteSettings);
   const whatsappLink = whatsAppHref(
-    BRAND_WHATSAPP.phone || phone,
+    BRAND_WHATSAPP.phone,
     siteSettings.whatsappMessage || BRAND_WHATSAPP.message
   );
   const description = siteSettings.description || BRAND_FOOTER_DESCRIPTION;
@@ -74,8 +69,8 @@ export function SiteFooter({ footerColumns, locale, siteSettings }: SiteFooterPr
         <div className='nr-footer__contact-col'>
           <h3>{publicLabel(locale, 'Contact Us')}</h3>
           <dl className='nr-footer__details'>
-{phones.length>0 && (            <div className='nr-footer__detail'>
-              <dt>{publicLabel(locale, 'Mobile & WhatsApp:')}</dt>
+            <div className='nr-footer__detail'>
+              <dt>{phones.length ? publicLabel(locale, 'Mobile & WhatsApp:') : 'WhatsApp'}</dt>
               <dd>
                 <div className='nr-footer__actions'>
                   <span className='nr-footer__phones'>
@@ -96,7 +91,7 @@ export function SiteFooter({ footerColumns, locale, siteSettings }: SiteFooterPr
                       </span>
                     ))}
                   </span>
-                  <span aria-hidden className='nr-footer__action-sep' />
+                  {phones.length > 0 && <span aria-hidden className='nr-footer__action-sep' />}
                   <a
                     className='nr-footer__action nr-footer__action--whatsapp'
                     href={whatsappLink}
@@ -104,12 +99,11 @@ export function SiteFooter({ footerColumns, locale, siteSettings }: SiteFooterPr
                     target='_blank'
                   >
                     <Icons.whatsapp aria-hidden />
-                    {publicLabel(locale, 'WhatsApp chat')}
+                    {phones.length ? publicLabel(locale, 'WhatsApp chat') : BRAND_WHATSAPP.phone}
                   </a>
                 </div>
               </dd>
             </div>
-)}
             <div className='nr-footer__detail'>
               <dt>{publicLabel(locale, 'Email:')}</dt>
               <dd>
@@ -128,7 +122,8 @@ export function SiteFooter({ footerColumns, locale, siteSettings }: SiteFooterPr
       <div className='nr-footer__bottom'>
         <div className='nr-footer__bottom-inner'>
           <div className='nr-footer__copyright'>
-            Copyright &copy; {new Date().getFullYear()} {siteSettings.companyName}.
+            Copyright &copy; <CopyrightYear initialYear={new Date().getUTCFullYear()} />{' '}
+            {siteSettings.companyName}.
           </div>
           {policyColumn ? (
             <nav aria-label={publicLabel(locale, 'Legal policies')} className='nr-footer__legal'>

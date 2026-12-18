@@ -3,12 +3,13 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 import { pathnameHasLocale } from '@/lib/i18n';
 import {
-  getPortalHost,
-  getPortalUrl,
+  getPanelHost,
+  getPanelUrl,
   getRequestHost,
   getSiteUrl,
-  isPortalRequestHost
-} from '@/lib/portal-url';
+  isLoopbackHost,
+  isPanelRequestHost
+} from '@/lib/panel-url';
 import { isEdgeBlockedScraper } from '@/lib/seo/ai-crawler-agents';
 
 const PUBLIC_FILE = /\.(.*)$/;
@@ -25,16 +26,30 @@ export async function proxy(request: NextRequest) {
     });
   }
 
-  const { pathname } = request.nextUrl;
+  const original = request.nextUrl.pathname;
   const search = request.nextUrl.search;
   const requestHost = getRequestHost(request);
-  const onPortalHost = isPortalRequestHost(requestHost);
-  const portalHostConfigured = Boolean(getPortalHost());
+  const onPanelHost = isPanelRequestHost(requestHost);
+  const panelHostConfigured = Boolean(getPanelHost());
 
-  let response = NextResponse.next({ request });
-
-  const isPortalRoute = pathname.startsWith('/portal');
-  const isAdminRoute = pathname.startsWith('/admin');
+  const local = isLoopbackHost(requestHost);
+  const panelOrigin = local ? request.nextUrl.origin : getPanelUrl();
+  const legacy = /^\/(?:portal|admin|dashboard)(?=\/|$)/;
+  if (legacy.test(original)) {
+    const target = original.replace(legacy, '/panel');
+    return redirectTo(new URL(target + search, panelOrigin));
+  }
+  // Serve the panel dashboard and login directly at the subdomain root and /login.
+  const alias = onPanelHost && (original === '/' || /^\/login(?:\/|$)/.test(original));
+  const pathname = alias ? (original === '/' ? '/panel' : '/panel' + original) : original;
+  const isPanelRoute = pathname === '/panel' || pathname.startsWith('/panel/');
+  const forward = () => {
+    if (!alias) return NextResponse.next({ request });
+    const url = request.nextUrl.clone();
+    url.pathname = pathname;
+    return NextResponse.rewrite(url, { request: { headers: request.headers } });
+  };
+  let response = forward();
   const isMetadataAsset =
     pathname === '/icon' ||
     pathname === '/apple-icon' ||
@@ -46,53 +61,26 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith('/media/') ||
     pathname.startsWith('/api') ||
     pathname.startsWith('/auth') ||
-    isPortalRoute ||
-    isAdminRoute ||
+    isPanelRoute ||
     isMetadataAsset ||
     PUBLIC_FILE.test(pathname);
 
-  if (pathname === '/dashboard' || pathname.startsWith('/dashboard/')) {
-    return redirectTo(new URL('/portal', request.url));
+  if (!onPanelHost && !local && panelHostConfigured && isPanelRoute) {
+    const target =
+      pathname === '/panel' ? '/' : pathname.replace(/^\/panel\/login(?=\/|$)/, '/login');
+    return redirectTo(new URL(target + search, panelOrigin));
   }
 
-  if (isAdminRoute) {
-    const target = pathname.replace(/^\/admin/, '/portal') || '/portal';
-    return redirectTo(new URL(`${target}${search}`, request.url));
-  }
-
-  if (!onPortalHost && portalHostConfigured && isPortalRoute) {
-    return redirectTo(new URL(`${pathname}${search}`, getPortalUrl()));
-  }
-
-  if (onPortalHost) {
-    if (pathnameHasLocale(pathname)) {
-      return redirectTo(new URL(`${pathname}${search}`, getSiteUrl()));
-    }
-
-    if (pathname === '/') {
-      return redirectTo(new URL(`/portal${search}`, request.url));
-    }
-
-    if (pathname === '/login' || pathname.startsWith('/login/')) {
-      const target = pathname.replace(/^\/login/, '/portal/login') || '/portal/login';
-      return redirectTo(new URL(`${target}${search}`, request.url));
-    }
-
-    const isPortalHostExempt =
-      pathname.startsWith('/_next') ||
-      pathname.startsWith('/api') ||
-      pathname.startsWith('/auth') ||
-      pathname.startsWith('/portal') ||
-      pathname.startsWith('/monitoring') ||
-      isMetadataAsset ||
-      PUBLIC_FILE.test(pathname);
-
-    if (!isPortalHostExempt) {
-      return redirectTo(new URL(`${pathname}${search}`, getSiteUrl()));
+  if (onPanelHost) {
+    if (pathnameHasLocale(pathname) || !isAuthExempt) {
+      const site = new URL(getSiteUrl());
+      site.pathname = pathname;
+      site.search = search;
+      return redirectTo(site);
     }
   }
 
-  if (isPortalRoute || pathname.startsWith('/api/portal/')) {
+  if (isPanelRoute || pathname.startsWith('/api/portal/')) {
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
@@ -105,7 +93,7 @@ export async function proxy(request: NextRequest) {
             cookiesToSet.forEach(({ name, value }) => {
               request.cookies.set(name, value);
             });
-            response = NextResponse.next({ request });
+            response = forward();
             cookiesToSet.forEach(({ name, value, options }) => {
               response.cookies.set(name, value, options);
             });
@@ -114,22 +102,22 @@ export async function proxy(request: NextRequest) {
       }
     );
 
-    const isLoginRoute = pathname.startsWith('/portal/login');
+    const isLoginRoute = /^\/panel\/login(?:\/|$)/.test(pathname);
     const hasAuthCookie = request.cookies
       .getAll()
       .some((cookie) => cookie.name.includes('-auth-token'));
 
-    // Signed-in portal page navigations skip the Auth round-trip so sidebar
+    // Signed-in panel page navigations skip the Auth round-trip so sidebar
     // clicks can paint immediately. Login and cookieless requests still verify.
-    if (isPortalRoute && !isLoginRoute && hasAuthCookie) {
+    if (isPanelRoute && !isLoginRoute && hasAuthCookie) {
       return response;
     }
 
     const { data: claimsData } = await supabase.auth.getClaims();
     const signedIn = Boolean(claimsData?.claims);
 
-    if (isPortalRoute && !isLoginRoute && !signedIn) {
-      const loginUrl = new URL('/portal/login', request.url);
+    if (isPanelRoute && !isLoginRoute && !signedIn) {
+      const loginUrl = new URL(onPanelHost ? '/login' : '/panel/login', panelOrigin);
       loginUrl.searchParams.set('next', pathname);
       return redirectTo(loginUrl);
     }

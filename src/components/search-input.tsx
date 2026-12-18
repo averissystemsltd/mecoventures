@@ -17,7 +17,7 @@ export default function SearchInput() {
   return (
     <div className='flex items-center'>
       <Button
-        aria-label='Search portal'
+        aria-label='Search panel'
         className='text-muted-foreground size-8 md:hidden'
         onClick={query.toggle}
         size='icon'

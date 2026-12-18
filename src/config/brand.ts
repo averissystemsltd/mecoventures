@@ -1,6 +1,6 @@
 // Central brand configuration. These are fallbacks only — at runtime, contact
 // details, social links, logo, favicon, and theme color are read from the
-// Supabase `site_settings` table and remain editable in the portal.
+// Supabase `site_settings` table and remain editable in the panel.
 // Public phones/email prefer NEXT_PUBLIC_* env values when set.
 
 function envText(key: string, fallback: string): string {
@@ -14,9 +14,8 @@ export const BRAND_FOOTER_DESCRIPTION =
 
 /** Homepage hero + meta copy. The supporting line is the page description. */
 export const HOME_PAGE_COPY = {
-  title: 'Kenya safaris designed around your budget, style and dates',
-  description:
-    'Request a free quote from Mariners Ecoventures. We send a tailor-made itinerary with the price and what is included, usually within 24 hours.'
+  title: 'From savannah to sea.',
+  description: 'Spot lions in the Maasai Mara, trek Mount Kenya or camp on Robinson Island.'
 } as const;
 
 /** Shared contact hero + meta copy so the visible description is the page description. */
@@ -146,7 +145,7 @@ export const BRAND_KPSGA = {
 // WhatsApp business number for the public floating button, header, and contact
 // page. Overridable per-environment via NEXT_PUBLIC_WHATSAPP_NUMBER.
 export const BRAND_WHATSAPP = {
-  phone: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || BRAND_PHONE,
+  phone: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || '+254792202967',
   message:
     "Hello Mariners Ecoventures! I'd like help planning my Kenya safari. Could you guide me on destinations, travel dates, group size, and the best options for my trip?"
 } as const;

@@ -1,3 +1,4 @@
+import { publicPageUrl } from '@/lib/panel-url';
 import Link from 'next/link';
 
 import { Icons } from '@/components/icons';
@@ -17,26 +18,26 @@ export function PortalOverview({ stats, userName, role }: PortalOverviewProps) {
   const quickLinks = [
     {
       label: 'Subscribers',
-      href: '/portal/subscribers',
+      href: '/panel/subscribers',
       icon: Icons.send,
       show: hasMinimumRole(role, 'editor')
     },
     {
       label: 'Media Library',
-      href: '/portal/media',
+      href: '/panel/media',
       icon: Icons.media,
       show: hasMinimumRole(role, 'editor')
     },
     {
       label: 'Site Settings',
-      href: '/portal/settings',
+      href: '/panel/settings',
       icon: Icons.settings,
       show: isSuperAdmin(role)
     },
-    { label: 'Team & Roles', href: '/portal/team', icon: Icons.teams, show: isSuperAdmin(role) },
+    { label: 'Team & Roles', href: '/panel/team', icon: Icons.teams, show: isSuperAdmin(role) },
     {
       label: 'Redirects',
-      href: '/portal/redirects',
+      href: '/panel/redirects',
       icon: Icons.externalLink,
       show: hasMinimumRole(role, 'editor')
     }
@@ -44,22 +45,22 @@ export function PortalOverview({ stats, userName, role }: PortalOverviewProps) {
   const launchSteps = [
     {
       done: (stats.modules.find((module) => module.key === 'destinations')?.total ?? 0) > 0,
-      href: '/portal/destinations/new',
+      href: '/panel/destinations/new',
       label: 'Add a destination'
     },
     {
       done: (stats.modules.find((module) => module.key === 'tours')?.total ?? 0) > 0,
-      href: '/portal/tours/new',
+      href: '/panel/tours/new',
       label: 'Create a safari tour'
     },
     {
       done: (stats.modules.find((module) => module.key === 'experiences')?.total ?? 0) > 0,
-      href: '/portal/experiences/new',
+      href: '/panel/experiences/new',
       label: 'Add an experience'
     },
     {
       done: (stats.modules.find((module) => module.key === 'blog')?.published ?? 0) > 0,
-      href: '/portal/blog/new',
+      href: '/panel/blog/new',
       label: 'Publish a featured article'
     }
   ];
@@ -77,7 +78,7 @@ export function PortalOverview({ stats, userName, role }: PortalOverviewProps) {
         <div className='flex flex-wrap gap-3'>
           <Link
             className='inline-flex items-center gap-2 rounded-md bg-[#004372] px-4 py-2 text-sm font-medium text-white'
-            href='/portal/enquiries'
+            href='/panel/enquiries'
             prefetch
           >
             <Icons.mail className='size-4' />
@@ -85,7 +86,7 @@ export function PortalOverview({ stats, userName, role }: PortalOverviewProps) {
           </Link>
           <a
             className='inline-flex items-center gap-2 rounded-md border border-[#E5E7EB] px-4 py-2 text-sm font-medium text-[#111827] hover:bg-[#F9FAFB]'
-            href='/'
+            href={publicPageUrl()}
             rel='noopener noreferrer'
             target='_blank'
           >

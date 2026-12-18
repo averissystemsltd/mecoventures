@@ -85,7 +85,7 @@ export async function getPortalOverviewStats(): Promise<PortalOverviewStats> {
         total: destinationsTotal,
         published: destinationsPublished,
         draft: destinationsTotal - destinationsPublished,
-        href: '/portal/destinations'
+        href: '/panel/destinations'
       },
       {
         key: 'tours',
@@ -93,7 +93,7 @@ export async function getPortalOverviewStats(): Promise<PortalOverviewStats> {
         total: toursTotal,
         published: toursPublished,
         draft: toursTotal - toursPublished,
-        href: '/portal/tours'
+        href: '/panel/tours'
       },
       {
         key: 'experiences',
@@ -101,7 +101,7 @@ export async function getPortalOverviewStats(): Promise<PortalOverviewStats> {
         total: experiencesTotal,
         published: experiencesPublished,
         draft: experiencesTotal - experiencesPublished,
-        href: '/portal/experiences'
+        href: '/panel/experiences'
       },
       {
         key: 'accommodations',
@@ -109,7 +109,7 @@ export async function getPortalOverviewStats(): Promise<PortalOverviewStats> {
         total: accommodationsTotal,
         published: accommodationsPublished,
         draft: accommodationsTotal - accommodationsPublished,
-        href: '/portal/accommodations'
+        href: '/panel/accommodations'
       },
       {
         key: 'fleet',
@@ -117,7 +117,7 @@ export async function getPortalOverviewStats(): Promise<PortalOverviewStats> {
         total: fleetTotal,
         published: fleetPublished,
         draft: fleetTotal - fleetPublished,
-        href: '/portal/fleet'
+        href: '/panel/fleet'
       },
       {
         key: 'blog',
@@ -125,7 +125,7 @@ export async function getPortalOverviewStats(): Promise<PortalOverviewStats> {
         total: blogTotal,
         published: blogPublished,
         draft: blogTotal - blogPublished,
-        href: '/portal/blog'
+        href: '/panel/blog'
       }
     ],
     newEnquiries,

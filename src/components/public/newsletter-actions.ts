@@ -48,6 +48,6 @@ export async function subscribeToNewsletter(input: SubscribeInput): Promise<Subs
     };
   }
 
-  revalidatePath('/portal/subscribers');
+  revalidatePath('/panel/subscribers');
   return { ok: true };
 }

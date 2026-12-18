@@ -232,7 +232,7 @@ export async function getPublicSiteSettings(): Promise<PublicSiteSettings> {
 }
 
 /**
- * Per-page hero configuration (Portal > Settings > Hero Sections). Returns null
+ * Per-page hero configuration (Panel > Settings > Hero Sections). Returns null
  * when a page has no custom hero, so callers fall back to their default media.
  */
 export async function getPageHero(key: PageHeroKey): Promise<PageHero | null> {
@@ -252,7 +252,7 @@ async function fetchPageHero(key: PageHeroKey): Promise<PageHero | null> {
       .maybeSingle();
 
     const map = (data as { page_heroes?: Record<string, unknown> } | null)?.page_heroes ?? {};
-    return normalizePageHero(map[key]);
+    return normalizePageHero(map[key], key);
   } catch {
     return null;
   }

@@ -15,7 +15,7 @@ async function locations(path) {
     const url = new URL(value);
     assert.equal(url.origin, origin);
     assert.equal(url.href, origin + url.pathname);
-    assert.doesNotMatch(url.pathname, /^\/(en|de|sw|fr|es|it|zh|admin|portal)(\/|$)|\/\/|tanzania|uganda/i);
+    assert.doesNotMatch(url.pathname, /^\/(en|de|sw|fr|es|it|zh|admin|portal|panel)(\/|$)|\/\/|tanzania|uganda/i);
     return url.pathname;
   });
 }
@@ -23,7 +23,7 @@ const paths = [];
 for (const file of await locations('/sitemap.xml')) paths.push(...await locations(file));
 assert.equal(paths.length, new Set(paths).size);
 assert.ok(paths.includes('/') && paths.includes('/contact'));
-for (const path of ['/', '/contact', '/portal/login']) {
+for (const path of ['/', '/contact', '/panel/login']) {
   const html = await (await request(path)).text();
   assert.match(html, /Mariners Ecoventures/);
   assert.doesNotMatch(html, /href="\/en(?:\/|")|naturerompsafaris/i);

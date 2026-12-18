@@ -93,7 +93,7 @@ export function PackageWizard({ id, initialValues, tourOptions }: PackageWizardP
     try {
       await savePackage({ id, values, status });
       toast.success(status === 'published' ? 'Package published.' : 'Draft saved.');
-      router.push('/portal/packages');
+      router.push('/panel/packages');
       router.refresh();
     } catch (error) {
       toast.error(

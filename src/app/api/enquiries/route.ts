@@ -392,7 +392,7 @@ export async function POST(request: Request) {
 
   after(async () => {
     await Promise.allSettled([
-      dispatchEnquiryNotifications(notificationPayload),
+      dispatchEnquiryNotifications({ ...notificationPayload, referenceCode }),
       shouldSendGuestEnquiryConfirmation()
         ? sendGuestEnquiryConfirmationEmail({
             email: parsed.data.email,

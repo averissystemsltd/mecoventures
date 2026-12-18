@@ -70,7 +70,7 @@ async function readPortalSession(): Promise<PortalSession | null> {
 export const getPortalSession = cache(readPortalSession);
 
 export const requirePortalSession = cache(
-  async (redirectTo = '/portal/login'): Promise<PortalSession> => {
+  async (redirectTo = '/panel/login'): Promise<PortalSession> => {
     const session = await readPortalSession();
     if (session) return session;
 
@@ -89,14 +89,14 @@ export const requirePortalSession = cache(
       if (created) return created;
     }
 
-    redirect('/portal/login?setup=1');
+    redirect('/panel/login?setup=1');
   }
 );
 
 export const requireSuperAdmin = cache(async (): Promise<PortalSession> => {
   const session = await requirePortalSession();
   if (session.role !== 'admin' && session.role !== 'owner') {
-    redirect('/portal');
+    redirect('/panel');
   }
   return session;
 });

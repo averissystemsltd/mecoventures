@@ -56,7 +56,7 @@ export function AccountForm({ initial }: AccountFormProps) {
       <Card>
         <CardHeader>
           <CardTitle className='text-base'>Profile</CardTitle>
-          <CardDescription>Your personal details for the team portal.</CardDescription>
+          <CardDescription>Your personal details for the team panel.</CardDescription>
         </CardHeader>
         <CardContent className='space-y-4'>
           <div className='space-y-1.5'>

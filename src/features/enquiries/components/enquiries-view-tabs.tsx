@@ -17,7 +17,7 @@ export function EnquiriesViewTabs({ trashCount = 0, variant = 'active' }: Enquir
           'hover:text-[#004372]',
           variant === 'active' ? 'font-semibold text-[#004372]' : 'text-muted-foreground'
         )}
-        href='/portal/enquiries'
+        href='/panel/enquiries'
       >
         Active
       </Link>
@@ -27,7 +27,7 @@ export function EnquiriesViewTabs({ trashCount = 0, variant = 'active' }: Enquir
           'hover:text-[#004372]',
           variant === 'trash' ? 'font-semibold text-[#004372]' : 'text-muted-foreground'
         )}
-        href='/portal/enquiries/trash'
+        href='/panel/enquiries/trash'
       >
         Trash <span className='text-muted-foreground'>({trashCount})</span>
       </Link>

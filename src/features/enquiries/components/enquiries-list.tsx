@@ -241,7 +241,7 @@ export function EnquiriesList() {
   }
 
   function openPrint(enquiry: Enquiry) {
-    router.push(`/portal/enquiries/${enquiry.id}?print=1`);
+    router.push(`/panel/enquiries/${enquiry.id}?print=1`);
   }
 
   return (

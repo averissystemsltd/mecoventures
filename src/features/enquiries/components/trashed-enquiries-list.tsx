@@ -78,7 +78,7 @@ function TrashedEnquiryRow({ enquiry, isRestoring, onRestore }: TrashedEnquiryRo
             Restore
           </Button>
           <Button asChild size='sm' type='button' variant='ghost'>
-            <Link href={`/portal/enquiries/${enquiry.id}`}>View</Link>
+            <Link href={`/panel/enquiries/${enquiry.id}`}>View</Link>
           </Button>
         </div>
       </TableCell>

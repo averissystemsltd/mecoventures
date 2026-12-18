@@ -1,15 +1,10 @@
 'use client';
 import { catalogImageUrl } from '@/lib/public/catalog-image';
 
-import { publicLabel } from '@/lib/i18n/public-label';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { Icons } from '@/components/icons';
-import { BrandButton } from '@/components/public/ui/brand-button';
-import { BrandButtonGroup } from '@/components/public/ui/brand-button-group';
-import { ScrollReveal } from '@/components/public/ui/scroll-reveal';
-import { SectionHeader } from '@/components/public/ui/section-header';
 import type { PublicExperience } from '@/features/experiences/public/types';
 import {
   HOME_EXPERIENCE_CATEGORIES,
@@ -90,80 +85,47 @@ export function HomeExperiencesGrid({ experiences, locale }: HomeExperiencesGrid
   ).slice(0, HOME_EXPERIENCE_GRID_LIMIT);
 
   return (
-    <section className='brand-section bg-white'>
+    <section className='me-styles brand-section'>
       <div className='brand-container'>
-        <SectionHeader
-          description={publicLabel(
-            locale,
-            'Migration weeks in the Mara, Big Five game drives, a beach after the bush, Mount Kenya, family pacing, or a trip written from scratch. Mariners Ecoventures still builds each one around your dates and how you like to travel.'
-          )}
-          eyebrow={publicLabel(locale, 'Top experiences')}
-          title={publicLabel(locale, 'The safari styles guests ask us to plan')}
-        />
-
-        <ScrollReveal className='mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3' stagger>
-          {items.map((item) => (
-            <Link prefetch={false}
-              className='group relative block overflow-hidden rounded-[var(--brand-radius)] bg-[var(--brand-primary)]'
-              data-reveal-item
-              href={item.href}
-              key={item.id}
-            >
-              <span className='relative block aspect-[4/3] min-h-[16rem]'>
-                {item.imageUrl ? (
+        <header className='me-experience-heading'>
+          <h2>What draws you to Kenya?</h2>
+          <p>
+            Follow the migration, climb Mount Kenya or unwind by the Indian Ocean. Choose where your
+            trip begins.
+          </p>
+        </header>
+        <div className='me-index'>
+          {items.map((item, index) => {
+            const repeat = items
+              .slice(0, index)
+              .some((previous) => previous.imageUrl === item.imageUrl);
+            return (
+              <Link prefetch={false} href={item.href} key={item.id}>
+                <span className='me-thumb'>
                   <Image
-                    alt={item.imageAlt}
-                    className='object-cover transition-transform duration-500 group-hover:scale-105'
+                    alt=''
                     fill
-                    sizes='(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw'
-                    src={catalogImageUrl(item.imageUrl)}
+                    sizes='110px'
+                    src={
+                      !item.imageUrl || repeat
+                        ? '/assets/journeys/acacia.webp'
+                        : catalogImageUrl(item.imageUrl)
+                    }
                   />
-                ) : (
-                  <span aria-hidden className='absolute inset-0 bg-[var(--brand-primary-light)]' />
-                )}
-                <span
-                  aria-hidden
-                  className='absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/5'
-                />
-                <span className='absolute inset-x-0 bottom-0 p-5 lg:p-6'>
-                  <span className='block font-display text-[1.35rem] leading-tight text-white lg:text-[1.5rem]'>
-                    {item.title}
-                  </span>
-                  {item.blurb ? (
-                    <span className='mt-2 block text-sm leading-6 text-white/88'>{item.blurb}</span>
-                  ) : null}
-                  <span className='mt-4 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-[var(--brand-gold)]'>
-                    {publicLabel(locale, 'View details')}
-                    <Icons.arrowRight className='h-3 w-3 transition-transform group-hover:translate-x-1' />
-                  </span>
                 </span>
-              </span>
-            </Link>
-          ))}
-        </ScrollReveal>
-
-        <div className='mx-auto mt-16 max-w-2xl text-center'>
-          <p className='brand-heading font-display text-2xl leading-tight md:text-[1.75rem]'>
-            {publicLabel(
-              locale,
-              'Most Kenya safari adventures start as a conversation'
-            )}
-          </p>
-          <p className='brand-body mx-auto mt-3 max-w-xl text-base leading-7'>
-            {publicLabel(
-              locale,
-              'Tell us who is travelling, your dates and where in Kenya you’d like to go. We send a private itinerary with the price and what is included, usually within 24 hours.'
-            )}
-          </p>
-          <BrandButtonGroup align='center' className='mt-6'>
-            <BrandButton href={localePath(locale, '/contact')} variant='primary'>
-              {publicLabel(locale, 'Plan My Safari')}
-              <Icons.arrowRight className='h-4 w-4' />
-            </BrandButton>
-            <BrandButton href={localePath(locale, '/tours')} variant='accent-outline'>
-              {publicLabel(locale, 'Browse all tours')}
-            </BrandButton>
-          </BrandButtonGroup>
+                <span>
+                  <strong>{item.title}</strong>
+                  <span>{item.blurb}</span>
+                </span>
+                <Icons.arrowRight aria-hidden />
+              </Link>
+            );
+          })}
+        </div>
+        <div className='me-all-experiences'>
+          <Link prefetch={false} href={localePath(locale, '/experiences')} className='me-text-link'>
+            All experiences <Icons.arrowRight />
+          </Link>
         </div>
       </div>
     </section>

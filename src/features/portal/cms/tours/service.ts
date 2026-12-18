@@ -352,7 +352,7 @@ export async function saveTour(input: {
     }
 
     revalidateTag('public-catalogue', {expire: 0});
-    revalidatePath('/portal/tours');
+    revalidatePath('/panel/tours');
     revalidateTourPublicPaths();
     if (input.status === 'published') {
       notifyPublishedContent({ pathPrefix: 'tours', slug: values.slug });
@@ -722,6 +722,6 @@ export async function deleteTour(id: string): Promise<void> {
   if (error) throw new Error(error.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/tours');
+  revalidatePath('/panel/tours');
   revalidateTourPublicPaths();
 }

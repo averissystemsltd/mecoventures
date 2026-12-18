@@ -1,3 +1,8 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { Icons } from '@/components/icons';
+import { localePath } from '@/lib/public/locale-path';
+import '@/styles/journeys.css';
 import { publicLabel } from '@/lib/i18n/public-label';
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
@@ -25,8 +30,8 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
   const { locale } = await params;
   return buildListingPageMetadata({
     canonicalPath: '/',
-    defaultDescription: HOME_PAGE_COPY.description,
-    defaultTitle: BRAND_SITE_NAME,
+    defaultDescription: `Plan a private Kenya safari with ${BRAND_SITE_NAME}. ${HOME_PAGE_COPY.description}`,
+    defaultTitle: `Kenya Safaris & Coastal Camping | ${BRAND_SITE_NAME}`,
     heroKey: 'home',
     locale
   });
@@ -80,14 +85,6 @@ const HomeArticles = dynamic(
   { loading: () => null }
 );
 
-const BookingAdvantagesCta = dynamic(
-  () =>
-    import('@/components/public/booking-advantages-cta').then((module) => ({
-      default: module.BookingAdvantagesCta
-    })),
-  { loading: () => null }
-);
-
 export const revalidate = 300;
 
 export default async function HomePage({ params }: HomePageProps) {
@@ -105,8 +102,8 @@ export default async function HomePage({ params }: HomePageProps) {
     <>
       <HomeHero hero={homeHero} locale={locale} slides={heroSlides} />
       <Suspense fallback={null}>
-        <HomeWhyChooseUs locale={locale} />
         <HomeDestinationsMap locale={locale} showCountryTiles />
+        <HomeWhyChooseUs locale={locale} />
         <HomeExperiencesGrid experiences={experiences} locale={locale} />
         <HomeFeaturedTours locale={locale} tours={tours} />
         <HomeGoogleReviews reviews={reviews} />
@@ -115,16 +112,31 @@ export default async function HomePage({ params }: HomePageProps) {
       <FaqSection
         description={publicLabel(
           locale,
-          'Straight answers from Mariners Ecoventures before you send dates or pay a deposit. If something is missing, write to us and we reply.'
+          'Planning a first game drive or a few nights by the sea? Here’s what to know before you book.'
         )}
         eyebrow={publicLabel(locale, 'Before you book')}
         faqs={HOME_FAQS}
         headingId='home-faq-heading'
         title={publicLabel(locale, 'Safari questions, answered')}
       />
-      <Suspense fallback={null}>
-        <BookingAdvantagesCta locale={locale} />
-      </Suspense>
+      <section className='me-outro'>
+        <Image
+          src='/assets/journeys/amboseli.webp'
+          alt='Elephants walking across Amboseli beneath Kilimanjaro'
+          fill
+          sizes='100vw'
+        />
+        <div className='brand-container'>
+          <h2>Where shall we take you?</h2>
+          <p>
+            Share your dates and a little about your group. Our Kenya team will put together a
+            private itinerary and quote.
+          </p>
+          <Link className='me-action' href={localePath(locale, '/contact')} prefetch={false}>
+            Plan my trip <Icons.arrowRight />
+          </Link>
+        </div>
+      </section>
     </>
   );
 }

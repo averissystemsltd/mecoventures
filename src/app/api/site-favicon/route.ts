@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 /**
  * Canonical /favicon.ico handler (via next.config rewrite).
  * Proxies the CMS settings favicon so browsers that only request /favicon.ico
- * still get the portal branding asset — not a Next/Vercel default.
+ * still get the panel branding asset — not a Next/Vercel default.
  */
 export async function GET() {
   const settings = await getPublicSiteSettings();

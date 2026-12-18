@@ -203,7 +203,7 @@ export async function trashDestinations(ids: string[]): Promise<void> {
     .in('id', ids);
   if (error) throw new Error(error.message);
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/destinations');
+  revalidatePath('/panel/destinations');
 }
 
 /** Restores trashed destinations, re-deriving status from the publish date. */
@@ -241,7 +241,7 @@ export async function restoreDestinations(ids: string[]): Promise<void> {
   }
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/destinations');
+  revalidatePath('/panel/destinations');
 }
 
 /** Permanently deletes destinations (and their translations). */
@@ -255,7 +255,7 @@ export async function deleteDestinationsPermanently(ids: string[]): Promise<void
   if (error) throw new Error(error.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/destinations');
+  revalidatePath('/panel/destinations');
 }
 
 /** Empties the trash — permanently deletes every trashed destination. */
@@ -301,5 +301,5 @@ export async function quickEditDestination(input: DestinationQuickEditInput): Pr
   if (translationError) throw new Error(translationError.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/destinations');
+  revalidatePath('/panel/destinations');
 }

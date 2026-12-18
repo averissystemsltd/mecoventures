@@ -4,9 +4,9 @@ import { cn } from '@/lib/utils';
  * Light-theme token scope for portaled CMS surfaces.
  *
  * Radix portals (dialog / select / popover content) mount on `document.body`,
- * which sits outside the portal layout's `data-theme="brand"` wrapper, so
+ * which sits outside the panel layout's `data-theme="brand"` wrapper, so
  * they otherwise inherit the dark root theme. Applying this class re-scopes the
- * design tokens to the portal's white palette (and brand-green primary) so
+ * design tokens to the panel's white palette (and brand-green primary) so
  * dropdowns, dialogs, and comboboxes stay consistent — never the black look.
  */
 export const CMS_SURFACE = cn(

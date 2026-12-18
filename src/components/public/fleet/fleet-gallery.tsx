@@ -55,7 +55,7 @@ export function FleetGallery({ images, locale }: FleetGalleryProps) {
       <EmptyState
         actionHref={localePath(locale, '/contact')}
         actionLabel='Ask about our vehicles'
-        message='Fleet photos will appear here once they are uploaded and saved in the Mariners Ecoventures portal under Our Fleet.'
+        message='Fleet photos will appear here once they are uploaded and saved in the Mariners Ecoventures panel under Our Fleet.'
         title={publicLabel(locale, 'Fleet gallery coming soon')}
       />
     );

@@ -28,7 +28,7 @@ type PublicPageHeroProps = {
   description?: string;
   eyebrow?: string;
   eyebrowTone?: 'gold' | 'white';
-  /** Optional per-page hero from Portal > Settings > Hero Sections; overrides imageUrl/copy. */
+  /** Optional per-page hero from Panel > Settings > Hero Sections; overrides imageUrl/copy. */
   hero?: PageHero | null;
   imageAlt: string;
   imageUrl: string;

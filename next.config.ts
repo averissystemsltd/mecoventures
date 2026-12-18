@@ -1,5 +1,4 @@
 import type { NextConfig } from 'next';
-import { withSentryConfig } from '@sentry/nextjs';
 
 import { sanitizePrerenderManifest } from './src/lib/dev/sanitize-prerender-manifest';
 
@@ -25,7 +24,7 @@ const baseConfig: NextConfig = {
     },
     optimisticRouting: true,
     serverActions: {
-      allowedOrigins: ['portal.mecoventures.com', 'www.mecoventures.com', 'mecoventures.com']
+      allowedOrigins: ['panel.mecoventures.com', 'www.mecoventures.com', 'mecoventures.com']
     }
   },
   images: {
@@ -86,11 +85,6 @@ const baseConfig: NextConfig = {
     };
   },
   webpack: (config, { dev }) => {
-    // Omit tracing and its server integrations from builds with reporting disabled.
-    if (process.env.NEXT_PUBLIC_SENTRY_DISABLED === 'true') {
-      config.resolve.alias['@sentry/nextjs$'] = false;
-    }
-
     // Windows webpack persistent cache + dual compilers can concatenate
     // prerender-manifest.json, which Next then JSON.parse()s on every request.
     if (dev && process.platform === 'win32') {
@@ -108,41 +102,4 @@ const baseConfig: NextConfig = {
   }
 };
 
-let configWithPlugins = baseConfig;
-
-// Conditionally enable Sentry configuration
-if (!process.env.NEXT_PUBLIC_SENTRY_DISABLED) {
-  configWithPlugins = withSentryConfig(configWithPlugins, {
-    org: process.env.NEXT_PUBLIC_SENTRY_ORG,
-    project: process.env.NEXT_PUBLIC_SENTRY_PROJECT,
-    // Only print logs for uploading source maps in CI
-    silent: !process.env.CI,
-
-    // Upload a larger set of source maps for prettier stack traces (increases build time)
-    widenClientFileUpload: true,
-
-    // Route browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers.
-    tunnelRoute: '/monitoring',
-
-    // Disable Sentry telemetry
-    telemetry: false,
-
-    // Sentry v10: moved under webpack namespace
-    webpack: {
-      reactComponentAnnotation: {
-        enabled: true
-      },
-      treeshake: {
-        removeDebugLogging: true
-      }
-    },
-
-    // Disable source map upload when org/project are not configured
-    sourcemaps: {
-      disable: !process.env.NEXT_PUBLIC_SENTRY_ORG || !process.env.NEXT_PUBLIC_SENTRY_PROJECT
-    }
-  });
-}
-
-const nextConfig = configWithPlugins;
-export default nextConfig;
+export default baseConfig;

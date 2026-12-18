@@ -109,7 +109,7 @@ export const ABOUT_TEAM_SECTION = {
       'Leadership, operations, reservations, and guest care. The Nairobi team that coordinates every safari before your vehicle leaves the city.',
     emptyTitle: 'Team profiles coming soon',
     emptyMessage:
-      'Published staff profiles will appear here once they are added in the Mariners Ecoventures portal under Team Members.'
+      'Published staff profiles will appear here once they are added in the Mariners Ecoventures panel under Team Members.'
   },
   safari_guide: {
     eyebrow: 'Safari Guides',
@@ -117,7 +117,7 @@ export const ABOUT_TEAM_SECTION = {
     description: ABOUT_GUIDES_INTRO.description,
     emptyTitle: 'Safari guides coming soon',
     emptyMessage:
-      'Published safari guide profiles will appear here once they are added and published in the Mariners Ecoventures portal under Team Members.'
+      'Published safari guide profiles will appear here once they are added and published in the Mariners Ecoventures panel under Team Members.'
   },
   driver: {
     eyebrow: 'Driver Guides',
@@ -125,7 +125,7 @@ export const ABOUT_TEAM_SECTION = {
     description: ABOUT_DRIVERS_INTRO.description,
     emptyTitle: 'Driver guides coming soon',
     emptyMessage:
-      'Published driver-guide profiles will appear here once they are added and published in the Mariners Ecoventures portal under Team Members.'
+      'Published driver-guide profiles will appear here once they are added and published in the Mariners Ecoventures panel under Team Members.'
   }
 } as const;
 

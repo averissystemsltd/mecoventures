@@ -3,6 +3,7 @@ import { isSmtpConfigured } from '@/lib/email/smtp-config';
 import { buildWhatsAppEnquirySummary, notifyWhatsAppTeam } from '@/lib/enquiries/whatsapp-summary';
 
 export type EnquiryNotificationPayload = {
+  referenceCode?: string | null;
   adults?: number | null;
   bookingReference?: string | null;
   budget?: string | null;

@@ -1,10 +1,10 @@
 import { BRAND_ABOUT_HERO, BRAND_CONTACT_HERO, BRAND_PUBLIC_HERO_IMAGES } from '@/config/brand';
-import { normalizeHeroSlides } from './hero-slides';
+import { normalizeHeroSlides, initialHomeSlides, slideSeconds } from './hero-slides';
 import type { PageHero, PageHeroType } from './types';
 
 export const DEFAULT_HERO_OVERLAY = 0.55;
 
-/** Pages whose hero can be configured from Portal > Settings > Hero Sections. */
+/** Pages whose hero can be configured from Panel > Settings > Hero Sections. */
 export type PageHeroKey =
   | 'home'
   | 'destinations'
@@ -36,7 +36,7 @@ export const PAGE_HERO_REGISTRY: PageHeroRegistryEntry[] = [
     label: 'Homepage',
     path: '/',
     description: 'The main hero slider at the top of the homepage.',
-    defaultImageUrl: '/assets/great%20migration%20of%20wildebeasts%20in%20across%20mara%20river.jpg'
+    defaultImageUrl: '/assets/journeys/dusk.webp'
   },
   {
     key: 'destinations',
@@ -145,13 +145,18 @@ function asOverlay(value: unknown): number {
 }
 
 /** Defensively parse a stored page_heroes entry into a typed PageHero. */
-export function normalizePageHero(value: unknown): PageHero | null {
+export function normalizePageHero(value: unknown, key?: PageHeroKey): PageHero | null {
   if (!value || typeof value !== 'object') return null;
   const record = value as Record<string, unknown>;
 
+  const slides = normalizeHeroSlides(record.slides);
+  const legacyHome =
+    key === 'home' && record.type === 'slider' && typeof record.autoplay !== 'boolean';
   const hero: PageHero = {
+    autoplay: record.autoplay !== false,
+    intervalSeconds: slideSeconds(record.intervalSeconds),
     type: asType(record.type),
-    slides: normalizeHeroSlides(record.slides),
+    slides: legacyHome ? initialHomeSlides(slides) : slides,
     youtubeUrl: asString(record.youtubeUrl),
     eyebrow: asString(record.eyebrow),
     heading: asString(record.heading),

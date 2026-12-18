@@ -224,7 +224,7 @@ export async function trashExperiences(ids: string[]): Promise<void> {
     .in('id', ids);
   if (error) throw new Error(error.message);
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/experiences');
+  revalidatePath('/panel/experiences');
   revalidateExperiencePublicPaths();
 }
 
@@ -263,7 +263,7 @@ export async function restoreExperiences(ids: string[]): Promise<void> {
   }
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/experiences');
+  revalidatePath('/panel/experiences');
   revalidateExperiencePublicPaths();
 }
 
@@ -278,7 +278,7 @@ export async function deleteExperiencesPermanently(ids: string[]): Promise<void>
   if (error) throw new Error(error.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/experiences');
+  revalidatePath('/panel/experiences');
   revalidateExperiencePublicPaths();
 }
 
@@ -326,6 +326,6 @@ export async function quickEditExperience(input: ExperienceQuickEditInput): Prom
   if (translationError) throw new Error(translationError.message);
 
   revalidateTag('public-catalogue', {expire: 0});
-  revalidatePath('/portal/experiences');
+  revalidatePath('/panel/experiences');
   revalidateExperiencePublicPaths();
 }

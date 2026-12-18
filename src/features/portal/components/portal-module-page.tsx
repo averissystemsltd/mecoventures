@@ -201,7 +201,7 @@ export function PortalModulePage({
           }}
         >
           <Input
-            aria-label='Search portal records'
+            aria-label='Search panel records'
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
             placeholder='Search by title, status, or locale'

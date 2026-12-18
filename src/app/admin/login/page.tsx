@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
 
 export default function AdminLoginRedirect() {
-  redirect('/portal/login');
+  redirect('/panel/login');
 }

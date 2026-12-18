@@ -12,7 +12,7 @@ type PageHeroProps = {
   className?: string;
   description?: string;
   eyebrow?: string;
-  /** Optional per-page hero from Portal > Settings > Hero Sections. */
+  /** Optional per-page hero from Panel > Settings > Hero Sections. */
   hero?: PageHeroConfig | null;
   title: string;
 };

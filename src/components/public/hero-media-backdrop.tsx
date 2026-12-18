@@ -11,7 +11,7 @@ const HERO_SLIDE_INTERVAL = 6500;
 
 /**
  * Absolutely-positioned hero background (image slider / YouTube / single image)
- * for pages whose hero is configured in Portal > Settings > Hero Sections.
+ * for pages whose hero is configured in Panel > Settings > Hero Sections.
  * Renders nothing when the hero has no media — the host keeps its own backdrop.
  */
 export function HeroMediaBackdrop({ hero }: { hero: PageHero }) {

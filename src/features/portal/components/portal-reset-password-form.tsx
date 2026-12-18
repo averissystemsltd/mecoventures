@@ -46,7 +46,7 @@ export function PortalResetPasswordForm() {
       return;
     }
 
-    router.push('/portal/login');
+    router.push('/panel/login');
     router.refresh();
   }
 
@@ -60,7 +60,7 @@ export function PortalResetPasswordForm() {
             Set new password
           </h1>
           <p className='mt-2 text-[15px] text-[#6B7280]'>
-            Choose a strong password for your Mariners Ecoventures portal account.
+            Choose a strong password for your Mariners Ecoventures panel account.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export function PortalResetPasswordForm() {
         </form>
 
         <p className='mt-8 text-center text-[15px] text-[#6B7280]'>
-          <Link className='font-medium text-[#004372] hover:underline' href='/portal/login'>
+          <Link className='font-medium text-[#004372] hover:underline' href='/panel/login'>
             Back to login
           </Link>
         </p>

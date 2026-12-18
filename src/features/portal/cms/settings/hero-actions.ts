@@ -4,7 +4,7 @@ import { revalidatePath, revalidateTag } from 'next/cache';
 
 import { requireSuperAdmin } from '@/lib/auth/portal';
 import { createClient } from '@/lib/supabase/server';
-import { normalizeHeroSlides } from '@/lib/public/hero-slides';
+import { orderedSlides, slideSeconds } from '@/lib/public/hero-slides';
 import { DEFAULT_HERO_OVERLAY, isPageHeroKey } from '@/lib/public/page-heroes';
 import type { Json } from '@/types/database.types';
 import type { HeroSlide, PageHero } from '@/lib/public/types';
@@ -14,10 +14,7 @@ export async function saveHeroSlides(slides: HeroSlide[]): Promise<{ ok: true }>
 
   // Re-normalize on the server so we only ever persist well-formed entries,
   // re-stamping sortOrder from array position.
-  const cleaned = normalizeHeroSlides(slides).map((slide, index) => ({
-    ...slide,
-    sortOrder: index
-  }));
+  const cleaned = orderedSlides(slides);
 
   const supabase = await createClient();
   const { error } = await supabase
@@ -35,7 +32,7 @@ export async function saveHeroSlides(slides: HeroSlide[]): Promise<{ ok: true }>
   revalidateTag('page-heroes', { expire: 0 });
   revalidateTag('hero-slides', { expire: 0 });
   revalidatePath('/', 'layout');
-  revalidatePath('/portal/settings');
+  revalidatePath('/panel/settings');
 
   return { ok: true };
 }
@@ -46,13 +43,12 @@ const trimHeroText = (value: string | null) => {
 };
 
 function cleanHero(input: PageHero): PageHero {
-  const slides = normalizeHeroSlides(input.slides).map((slide, index) => ({
-    ...slide,
-    sortOrder: index
-  }));
+  const slides = orderedSlides(input.slides);
   return {
     type: input.type === 'slider' || input.type === 'youtube' ? input.type : 'image',
     slides,
+    autoplay: input.autoplay !== false,
+    intervalSeconds: slideSeconds(input.intervalSeconds),
     youtubeUrl: trimHeroText(input.youtubeUrl),
     eyebrow: trimHeroText(input.eyebrow),
     heading: trimHeroText(input.heading),
@@ -91,7 +87,15 @@ export async function savePageHero(pageKey: string, hero: PageHero): Promise<{ o
     string,
     unknown
   >;
-  const next = { ...current, [pageKey]: cleanHero(hero) } as unknown as Json;
+  const cleaned = cleanHero(hero);
+  if (
+    pageKey === 'home' &&
+    cleaned.type === 'slider' &&
+    !cleaned.slides.some((slide) => slide.isActive)
+  ) {
+    throw new Error('Keep at least one homepage slide visible.');
+  }
+  const next = { ...current, [pageKey]: cleaned } as unknown as Json;
 
   const { error } = await supabase
     .from('site_settings')
@@ -106,7 +110,7 @@ export async function savePageHero(pageKey: string, hero: PageHero): Promise<{ o
   revalidateTag('page-heroes', { expire: 0 });
   revalidateTag('hero-slides', { expire: 0 });
   revalidatePath('/', 'layout');
-  revalidatePath('/portal/settings/heroes');
+  revalidatePath('/panel/settings/heroes');
 
   return { ok: true };
 }

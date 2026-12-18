@@ -1,4 +1,5 @@
 type EnquirySummaryInput = {
+  referenceCode?: string | null;
   adults?: number | null;
   bookingReference?: string | null;
   budget?: string | null;
@@ -30,6 +31,7 @@ const BUDGET_TIER_LABELS: Record<string, string> = {
 export function buildWhatsAppEnquirySummary(enquiry: EnquirySummaryInput) {
   const lines = [
     '*New Mariners Ecoventures enquiry*',
+    ...(enquiry.referenceCode ? [`Reference: ${enquiry.referenceCode}`] : []),
     `Type: ${enquiry.enquiryType}`,
     `Name: ${enquiry.name}`,
     `Email: ${enquiry.email}`

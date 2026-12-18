@@ -82,7 +82,7 @@ export function EnquiryDetailView({ id }: EnquiryDetailViewProps) {
           </p>
           <div className='flex flex-wrap items-center gap-2'>
             <Button asChild size='sm' variant='outline'>
-              <Link href='/portal/enquiries'>
+              <Link href='/panel/enquiries'>
                 <Icons.chevronLeft className='size-4' />
                 Back to list
               </Link>

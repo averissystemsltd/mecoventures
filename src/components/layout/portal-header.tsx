@@ -1,3 +1,4 @@
+import { publicPageUrl } from '@/lib/panel-url';
 import React from 'react';
 
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -36,7 +37,7 @@ export function PortalHeader({ role }: PortalHeaderProps) {
               <a
                 aria-label='Open public site'
                 className='text-muted-foreground hover:text-foreground inline-flex size-8 items-center justify-center rounded-md'
-                href='/'
+                href={publicPageUrl()}
                 rel='noopener noreferrer'
                 target='_blank'
               >

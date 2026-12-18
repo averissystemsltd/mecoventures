@@ -120,7 +120,7 @@ export function ToursList() {
   const isTrashView = status === 'trash';
   const hasFilters = Boolean(search || month || catalog);
   const emptyCopy = cmsListEmptyCopy({
-    createHref: '/portal/tours/new',
+    createHref: '/panel/tours/new',
     createLabel: 'Add safari tour',
     entityPlural: 'safari tours',
     hasFilters,
@@ -529,7 +529,7 @@ function TourRow({
           {isTrashView ? (
             <span>{item.title}</span>
           ) : (
-            <Link href={`/portal/tours/${item.id}`} className='text-[#004372] hover:underline'>
+            <Link href={`/panel/tours/${item.id}`} className='text-[#004372] hover:underline'>
               {item.title}
             </Link>
           )}
@@ -545,7 +545,7 @@ function TourRow({
             </>
           ) : (
             <>
-              <Link href={`/portal/tours/${item.id}`} className='hover:text-[#004372]'>
+              <Link href={`/panel/tours/${item.id}`} className='hover:text-[#004372]'>
                 Edit
               </Link>
               <span aria-hidden>|</span>

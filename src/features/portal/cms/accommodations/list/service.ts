@@ -221,7 +221,7 @@ export async function trashAccommodations(ids: string[]): Promise<void> {
   revalidateTag('public-catalogue', {expire: 0});
   revalidateTag('accommodations', 'max');
   revalidateTag('sitemap-accommodations', 'max');
-  revalidatePath('/portal/accommodations');
+  revalidatePath('/panel/accommodations');
 }
 
 export async function restoreAccommodations(ids: string[]): Promise<void> {
@@ -260,7 +260,7 @@ export async function restoreAccommodations(ids: string[]): Promise<void> {
   revalidateTag('public-catalogue', {expire: 0});
   revalidateTag('accommodations', 'max');
   revalidateTag('sitemap-accommodations', 'max');
-  revalidatePath('/portal/accommodations');
+  revalidatePath('/panel/accommodations');
 }
 
 export async function deleteAccommodationsPermanently(ids: string[]): Promise<void> {
@@ -275,7 +275,7 @@ export async function deleteAccommodationsPermanently(ids: string[]): Promise<vo
   revalidateTag('public-catalogue', {expire: 0});
   revalidateTag('accommodations', 'max');
   revalidateTag('sitemap-accommodations', 'max');
-  revalidatePath('/portal/accommodations');
+  revalidatePath('/panel/accommodations');
 }
 
 export async function emptyAccommodationsTrash(): Promise<void> {

@@ -18,7 +18,7 @@ export function createListingPage({
   breadcrumbsLabel: string;
   description: string;
   eyebrow: string;
-  /** When set, the hero can be overridden from Portal > Settings > Hero Sections. */
+  /** When set, the hero can be overridden from Panel > Settings > Hero Sections. */
   heroKey?: PageHeroKey;
   title: string;
 }) {

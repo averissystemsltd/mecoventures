@@ -233,7 +233,7 @@ export default async function NationalParkDetailPage(props: ParkPageProps) {
               {publicLabel(locale, 'An overview of')} {park.name}{' '}
               {publicLabel(
                 locale,
-                '— wildlife, scenery and things to do — will appear here once it is added in the portal.'
+                '— wildlife, scenery and things to do — will appear here once it is added in the panel.'
               )}
             </p>
           ) : null}

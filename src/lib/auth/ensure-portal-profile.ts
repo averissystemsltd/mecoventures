@@ -10,7 +10,7 @@ function profilePayload(user: User) {
   const fullName =
     (typeof user.user_metadata?.full_name === 'string' && user.user_metadata.full_name) ||
     user.email?.split('@')[0] ||
-    'Portal user';
+    'Panel user';
 
   return {
     id: user.id,
@@ -53,7 +53,7 @@ export async function ensurePortalProfile(
   } catch {
     return {
       ok: false,
-      error: sessionError.message || 'Could not create your portal profile.'
+      error: sessionError.message || 'Could not create your panel profile.'
     };
   }
 }

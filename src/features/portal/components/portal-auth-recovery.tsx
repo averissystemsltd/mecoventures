@@ -42,7 +42,7 @@ export function PortalAuthRecovery({ children }: { children: React.ReactNode }) 
       }
 
       if (await readActivePortalProfile(user.id)) {
-        router.replace('/portal');
+        router.replace('/panel');
         return;
       }
 
@@ -61,14 +61,14 @@ export function PortalAuthRecovery({ children }: { children: React.ReactNode }) 
       }
 
       if (await readActivePortalProfile(user.id)) {
-        router.replace('/portal');
+        router.replace('/panel');
         router.refresh();
         return;
       }
 
       if (!cancelled) {
         setError(
-          'Your account is signed in but the portal profile is still unavailable. Try again or contact support.'
+          'Your account is signed in but the panel profile is still unavailable. Try again or contact support.'
         );
         setReady(true);
       }

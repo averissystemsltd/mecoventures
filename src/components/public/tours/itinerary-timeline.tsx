@@ -179,7 +179,7 @@ export function ItineraryTimeline({ days }: ItineraryTimelineProps) {
         <p className='brand-body mt-2 text-sm leading-6'>
           {publicLabel(
             locale,
-            'Add day-by-day routing in the portal so guests can understand how this safari unfolds.'
+            'Add day-by-day routing in the panel so guests can understand how this safari unfolds.'
           )}
         </p>
       </div>

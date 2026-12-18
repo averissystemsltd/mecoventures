@@ -70,7 +70,7 @@ export function EnquiryNotificationProvider({ children }: { children: React.Reac
             description: `${row.name} · ${typeLabel}`,
             action: {
               label: 'View',
-              onClick: () => router.push('/portal/enquiries')
+              onClick: () => router.push('/panel/enquiries')
             }
           });
         }

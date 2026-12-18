@@ -21,7 +21,7 @@ import { CMS_SURFACE } from '../../shared/surface';
 import { MediaLibrary } from './media-library';
 
 /**
- * The dialog is portaled to document.body, escaping the portal's dark theme, so
+ * The dialog is portaled to document.body, escaping the panel's dark theme, so
  * we re-scope the design tokens to the shared light CMS surface. Dialog-specific
  * sizing / radius is layered on top.
  */
