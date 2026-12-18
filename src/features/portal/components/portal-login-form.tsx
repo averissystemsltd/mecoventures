@@ -13,9 +13,7 @@ import { Label } from '@/components/ui/label';
 import { PortalAuthButton } from '@/features/portal/components/portal-auth-button';
 import { PortalAuthLogo } from '@/features/portal/components/portal-auth-logo';
 import { PortalAuthShell } from '@/features/portal/components/portal-auth-shell';
-import { bootstrapPortalProfile } from '@/features/portal/api/bootstrap-profile';
-import { toPublicAuthError } from '@/lib/auth/public-auth-error';
-import { createClient } from '@/lib/supabase/browser';
+import { signInToPanel } from '@/features/portal/api/panel-auth';
 import { cn } from '@/lib/utils';
 
 const REMEMBER_EMAIL_KEY = 'portal_remember_email';
@@ -84,26 +82,23 @@ export function PortalLoginForm() {
       // ignore
     }
 
-    const supabase = createClient();
-    const { error: signInError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-      options: { captchaToken: turnstile.token ?? undefined }
-    });
+    const result = await signInToPanel(email, password, turnstile.token ?? undefined).catch(() => ({
+      error: 'Unable to connect. Please try again.',
+      verify: false
+    }));
 
-    if (signInError) {
+    if (result.error) {
       turnstile.resetTurnstile();
       setIsLoading(false);
-      if (signInError.code === 'email_not_confirmed') {
+      if (result.verify) {
         router.push(`/panel/login/verify?email=${encodeURIComponent(email)}`);
         return;
       }
-      setError(toPublicAuthError(signInError, 'Email or password is incorrect.'));
+      setError(result.error);
       return;
     }
 
     const next = panelReturnPath(searchParams.get('next'));
-    void bootstrapPortalProfile();
     router.push(next);
     router.refresh();
   }

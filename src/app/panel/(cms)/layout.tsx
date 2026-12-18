@@ -3,7 +3,6 @@ import { cookies } from 'next/headers';
 
 import { PortalShellClient } from '@/components/layout/portal-shell-client';
 import { requirePortalSession } from '@/lib/auth/portal';
-import { PORTAL_SHELL_COOKIE, parsePortalShellCookie } from '@/lib/auth/portal-shell';
 
 export const metadata: Metadata = {
   title: {
@@ -19,9 +18,7 @@ export const metadata: Metadata = {
 
 export default async function PortalShellLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
-  const session =
-    parsePortalShellCookie(cookieStore.get(PORTAL_SHELL_COOKIE)?.value) ??
-    (await requirePortalSession());
+  const session = await requirePortalSession();
   const defaultOpen = cookieStore.get('sidebar_state')?.value !== 'false';
 
   return (
@@ -31,7 +28,6 @@ export default async function PortalShellLayout({ children }: { children: React.
         email={session.email}
         fullName={session.fullName}
         role={session.role}
-        userId={session.userId}
       >
         {children}
       </PortalShellClient>

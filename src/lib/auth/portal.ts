@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { redirect } from 'next/navigation';
 
-import { ensurePortalProfile } from '@/lib/auth/ensure-portal-profile';
+import { isAllowedPanelEmail } from '@/lib/auth/signup-allowlist';
 import { isPortalRole, type PortalRole } from '@/lib/auth/roles';
 import { createClient } from '@/lib/supabase/server';
 
@@ -34,7 +34,7 @@ function setCachedProfile(session: PortalSession): void {
 
 async function loadProfile(userId: string, email: string): Promise<PortalSession | null> {
   const cached = getCachedProfile(userId);
-  if (cached) return cached;
+  if (cached?.email === email) return cached;
 
   const supabase = await createClient();
   const { data: profile } = await supabase
@@ -64,6 +64,7 @@ async function readPortalSession(): Promise<PortalSession | null> {
   if (!userId) return null;
 
   const email = typeof claimsData?.claims?.email === 'string' ? claimsData.claims.email : '';
+  if (!isAllowedPanelEmail(email)) return null;
   return loadProfile(userId, email);
 }
 
@@ -71,25 +72,9 @@ export const getPortalSession = cache(readPortalSession);
 
 export const requirePortalSession = cache(
   async (redirectTo = '/panel/login'): Promise<PortalSession> => {
-    const session = await readPortalSession();
-    if (session) return session;
-
-    const supabase = await createClient();
-    const {
-      data: { user }
-    } = await supabase.auth.getUser();
-
-    if (!user) {
-      redirect(redirectTo);
-    }
-
-    const ensured = await ensurePortalProfile(supabase, user);
-    if (ensured.ok) {
-      const created = await loadProfile(user.id, user.email ?? '');
-      if (created) return created;
-    }
-
-    redirect('/panel/login?setup=1');
+    const session = await getPortalSession();
+    if (!session) redirect(redirectTo);
+    return session;
   }
 );
 

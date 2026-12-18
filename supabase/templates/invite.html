@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>You're invited</title>
+  <title>You're invited to the Mariners Ecoventures Panel</title>
 </head>
 <body style="margin:0;padding:0;background:#ffffff;width:100%">
-  <div style="display:none;max-height:0;overflow:hidden">You're invited to the Mariners Ecoventures team panel.</div>
+  <div style="display:none;max-height:0;overflow:hidden">You're invited to the Mariners Ecoventures Panel.</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background:#ffffff;border-collapse:collapse">
     <tr>
       <td style="background:#ffffff;padding:28px 6% 0">
-        <img src="https://mecoventures.com/assets/mariners-ecoventures.jpg" alt="Mariners Ecoventures" width="229" height="48" style="display:block;border:0;outline:none;text-decoration:none;height:48px;width:auto;max-width:80%" />
+        <img src="https://mecoventures.com/assets/mariners-ecoventures.jpg" alt="Mariners Ecoventures" width="229" height="48" style="display:block;border:0;outline:none;text-decoration:none;height:auto;width:229px;max-width:100%" />
       </td>
     </tr>
     <tr>
       <td style="background:#ffffff;padding:32px 6% 24px">
-        <h1 style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;color:#101610;font-weight:700">Hello{{ with .Data }}{{ with .full_name }}, {{ . }}{{ end }}{{ end }}.</h1>
-        <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:#414b5a">You have been invited to the Mariners Ecoventures team panel. Enter the code below to accept, or use the button. It expires in 60 minutes.</p>
-        <p style="margin:28px 0 0;font-family:Georgia,Times,serif;font-size:32px;line-height:1.2;letter-spacing:0.22em;color:#101610;font-weight:700">{{ .Token }}</p>
+        <h1 style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;color:#004372;font-weight:700">Hello{{ with .Data }}{{ with .full_name }}, {{ . }}{{ end }}{{ end }}.</h1>
+        <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:#414b5a">You’ve been invited to join the Mariners Ecoventures Panel. Use the button below to accept your invitation. Your verification code expires in 60 minutes.</p>
+        <p style="margin:28px 0 0;font-family:Georgia,Times,serif;font-size:32px;line-height:1.2;letter-spacing:0.14em;color:#004372;font-weight:700">{{ .Token }}</p>
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:28px 0 0;border-collapse:collapse">
           <tr>
-            <td style="background:#004372">
+            <td style="background:#006747">
               <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 22px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none">Accept invitation</a>
             </td>
           </tr>
@@ -33,9 +33,9 @@
           <tr><td style="border-top:1px solid #e6e8ee;font-size:0;line-height:0;height:1px">&nbsp;</td></tr>
         </table>
         <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#6b7583">Mariners Ecoventures</p>
-        <p style="margin:0 0 14px;font-family:Georgia,'Times New Roman',Times,serif;font-size:11px;letter-spacing:0.02em;line-height:1.6;color:#8a93a0">Kenya</p>
-        <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.7;color:#8a93a0">This message was sent to {{ .Email }}. If you did not request it, you can ignore this email.</p>
-        <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.7;color:#8a93a0">Please do not reply. &copy; Mariners Ecoventures · <a href="https://mecoventures.com" style="color:#8a93a0;text-decoration:none">mecoventures.com</a></p>
+        <p style="margin:0 0 14px;font-family:Georgia,'Times New Roman',Times,serif;font-size:11px;letter-spacing:0.02em;line-height:1.6;color:#566575">Kenya</p>
+        <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.7;color:#566575">We sent this message to {{ .Email }}. If you didn’t request this email, ignore it and do not share the code.</p>
+        <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.7;color:#566575">Please do not reply. &copy; Mariners Ecoventures · <a href="https://mecoventures.com" style="color:#566575;text-decoration:none">mecoventures.com</a></p>
       </td>
     </tr>
   </table>

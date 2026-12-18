@@ -1,29 +1,11 @@
 import { NextResponse } from 'next/server';
+import { getPortalSession } from '@/lib/auth/portal';
 
-import { ensurePortalProfile } from '@/lib/auth/ensure-portal-profile';
-import { isAllowedPortalSignupEmail, portalSignupDeniedMessage } from '@/lib/auth/signup-allowlist';
-import { createClient } from '@/lib/supabase/server';
-
+// Supabase provisions profiles on signup. Never change roles or reactivate a user here.
 export async function POST() {
-  const supabase = await createClient();
-  const {
-    data: { user }
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  const session = await getPortalSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Unable to access this account.' }, { status: 403 });
   }
-
-  if (!isAllowedPortalSignupEmail(user.email)) {
-    return NextResponse.json({ error: portalSignupDeniedMessage() }, { status: 403 });
-  }
-
-  const result = await ensurePortalProfile(supabase, user);
-
-  if (!result.ok) {
-    const status = result.error.includes('service role') ? 503 : 500;
-    return NextResponse.json({ error: result.error }, { status });
-  }
-
   return NextResponse.json({ success: true });
 }

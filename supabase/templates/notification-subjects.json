@@ -1,0 +1,9 @@
+{
+  "password_changed_notification": "Your Mariners Ecoventures Panel password changed",
+  "email_changed_notification": "Your Mariners Ecoventures Panel email changed",
+  "phone_changed_notification": "Your Mariners Ecoventures Panel phone number changed",
+  "mfa_factor_enrolled_notification": "Verification method added to your Mariners Ecoventures Panel account",
+  "mfa_factor_unenrolled_notification": "Verification method removed from your Mariners Ecoventures Panel account",
+  "identity_linked_notification": "New sign-in method for your Mariners Ecoventures Panel account",
+  "identity_unlinked_notification": "Sign-in method removed from your Mariners Ecoventures Panel account"
+}

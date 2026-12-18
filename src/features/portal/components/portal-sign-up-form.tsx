@@ -14,9 +14,7 @@ import { PortalAuthShell } from '@/features/portal/components/portal-auth-shell'
 import { bootstrapPortalProfile } from '@/features/portal/api/bootstrap-profile';
 import { portalSignUpSchema } from '@/features/portal/schemas/sign-up';
 import { toPublicAuthError } from '@/lib/auth/public-auth-error';
-import { isAllowedPortalSignupEmail, portalSignupDeniedMessage } from '@/lib/auth/signup-allowlist';
-import { panelAbsoluteUrl } from '@/lib/panel-url';
-import { createClient } from '@/lib/supabase/browser';
+import { registerForPanel } from '@/features/portal/api/panel-auth';
 import { cn } from '@/lib/utils';
 
 const fieldClassName =
@@ -73,11 +71,6 @@ export function PortalSignUpForm() {
       return;
     }
 
-    if (!isAllowedPortalSignupEmail(parsed.data.email)) {
-      setError(portalSignupDeniedMessage());
-      return;
-    }
-
     if (turnstile.required && !turnstile.token) {
       setError('Complete the security check before creating an account.');
       return;
@@ -85,26 +78,18 @@ export function PortalSignUpForm() {
 
     setIsLoading(true);
 
-    const supabase = createClient();
-    const { data, error: signUpError } = await supabase.auth.signUp({
-      email: parsed.data.email,
-      password: parsed.data.password,
-      options: {
-        captchaToken: turnstile.token ?? undefined,
-        data: { full_name: parsed.data.fullName },
-        emailRedirectTo: panelAbsoluteUrl('/auth/confirm?next=/panel')
-      }
-    });
-
-    if (signUpError) {
+    const result = await registerForPanel(parsed.data, turnstile.token ?? undefined).catch(() => ({
+      error: 'Unable to connect. Please try again.',
+      signedIn: false
+    }));
+    if (result.error) {
       turnstile.resetTurnstile();
       setIsLoading(false);
-      const blocked = /not allowed|42501/i.test(signUpError.message);
-      setError(blocked ? portalSignupDeniedMessage() : toPublicAuthError(signUpError));
+      setError(result.error);
       return;
     }
 
-    if (data.session) {
+    if (result.signedIn) {
       try {
         await bootstrapPortalProfile();
       } catch (bootstrapError) {
@@ -156,7 +141,10 @@ export function PortalSignUpForm() {
               onChange={(event) => {
                 setFullName(event.target.value);
                 if (fieldErrors.fullName) {
-                  setFieldErrors((current) => ({ ...current, fullName: undefined }));
+                  setFieldErrors((current) => ({
+                    ...current,
+                    fullName: undefined
+                  }));
                 }
               }}
               placeholder='Jane Safari Guide'
@@ -181,7 +169,10 @@ export function PortalSignUpForm() {
               onChange={(event) => {
                 setEmail(event.target.value);
                 if (fieldErrors.email) {
-                  setFieldErrors((current) => ({ ...current, email: undefined }));
+                  setFieldErrors((current) => ({
+                    ...current,
+                    email: undefined
+                  }));
                 }
               }}
               placeholder='user@email.com'
@@ -213,7 +204,10 @@ export function PortalSignUpForm() {
                 onChange={(event) => {
                   setPassword(event.target.value);
                   if (fieldErrors.password) {
-                    setFieldErrors((current) => ({ ...current, password: undefined }));
+                    setFieldErrors((current) => ({
+                      ...current,
+                      password: undefined
+                    }));
                   }
                 }}
                 placeholder='••••••••'

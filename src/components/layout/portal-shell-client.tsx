@@ -10,7 +10,6 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { PortalKBar } from '@/components/kbar/portal-kbar';
 import { EnquiryNotificationProvider } from '@/features/enquiries/notifications/enquiry-notification-provider';
 import { PortalRoleProvider } from '@/hooks/use-nav';
-import { writePortalShellCookie } from '@/lib/auth/portal-shell';
 import type { PortalRole } from '@/lib/auth/roles';
 
 type PortalShellClientProps = {
@@ -19,7 +18,6 @@ type PortalShellClientProps = {
   email: string;
   fullName: string | null;
   role: PortalRole;
-  userId: string;
 };
 
 export function PortalShellClient({
@@ -27,13 +25,8 @@ export function PortalShellClient({
   defaultOpen,
   email,
   fullName,
-  role,
-  userId
+  role
 }: PortalShellClientProps) {
-  React.useEffect(() => {
-    writePortalShellCookie({ email, fullName, role, userId });
-  }, [email, fullName, role, userId]);
-
   return (
     <PortalRoleProvider role={role}>
       <EnquiryNotificationProvider>

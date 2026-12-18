@@ -6,6 +6,8 @@ The public site uses https://mecoventures.com and the CMS uses /panel. Keep the 
 
 Connect panel.mecoventures.com to the same Vercel project as mecoventures.com. Use NEXT_PUBLIC_PANEL_HOST=panel.mecoventures.com and NEXT_PUBLIC_PANEL_URL=https://panel.mecoventures.com for production. Keep NEXT_PUBLIC_SITE_URL=https://mecoventures.com for public links. The staff entry point is https://panel.mecoventures.com and local development uses http://127.0.0.1:3000/panel/login.
 
+Set PORTAL_SIGNUP_ALLOWED_DOMAINS as a server-only secret in Production. Use comma-separated exact domains without @. Keep the same set in private.panel_domains (one lowercase domain per row) in Supabase. The domain migration creates an empty table on fresh installs, so provision it before signup. Missing settings block access. The signup trigger assigns admin to every new account. Keep confirmation enabled and restrict mailbox creation at each approved organization. Existing roles and account status are preserved on login.
+
 Allow these redirects in Supabase Auth before sending verification and recovery emails.
 
 - https://panel.mecoventures.com/auth/confirm

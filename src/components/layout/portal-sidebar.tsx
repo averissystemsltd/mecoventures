@@ -35,7 +35,6 @@ import { usePortalNavigation } from '@/components/layout/portal-navigation';
 import { portalNavGroups } from '@/config/portal-nav-config';
 import { BRAND_LOGO_HEIGHT, BRAND_LOGO_PATH, BRAND_LOGO_WIDTH } from '@/config/brand';
 import { useFilteredNavGroups } from '@/hooks/use-nav';
-import { clearPortalShellCookie } from '@/lib/auth/portal-shell';
 import { roleLabel, type PortalRole } from '@/lib/auth/roles';
 import { createClient } from '@/lib/supabase/browser';
 import { cn } from '@/lib/utils';
@@ -163,7 +162,6 @@ export function PortalSidebar({ fullName, email, role }: PortalSidebarProps) {
   const { pendingHref, navigate: handleNavigate, prefetch: prefetchHref } = usePortalNavigation();
 
   async function handleSignOut() {
-    clearPortalShellCookie();
     const supabase = createClient();
     await supabase.auth.signOut();
     router.push('/panel/login');

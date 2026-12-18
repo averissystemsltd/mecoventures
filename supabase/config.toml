@@ -67,23 +67,23 @@ subject = "Your Mariners Ecoventures panel verification code"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.invite]
-subject = "You're invited to the Mariners Ecoventures panel"
+subject = "You're invited to the Mariners Ecoventures Panel"
 content_path = "./supabase/templates/invite.html"
 
 [auth.email.template.magic_link]
-subject = "Your Mariners Ecoventures panel sign-in code"
+subject = "Sign in to the Mariners Ecoventures Panel"
 content_path = "./supabase/templates/magic_link.html"
 
 [auth.email.template.recovery]
-subject = "Reset your Mariners Ecoventures panel password"
+subject = "Reset your Mariners Ecoventures Panel password"
 content_path = "./supabase/templates/recovery.html"
 
 [auth.email.template.email_change]
-subject = "Confirm your new Mariners Ecoventures panel email"
+subject = "Confirm your Mariners Ecoventures Panel email change"
 content_path = "./supabase/templates/email_change.html"
 
 [auth.email.template.reauthentication]
-subject = "{{ .Token }} is your Mariners Ecoventures verification code"
+subject = "Verify your identity for the Mariners Ecoventures Panel"
 content_path = "./supabase/templates/reauthentication.html"
 
 [edge_runtime]

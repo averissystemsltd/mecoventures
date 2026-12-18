@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
+import { isAllowedPanelEmail } from '@/lib/auth/signup-allowlist';
 import { pathnameHasLocale } from '@/lib/i18n';
 import {
   getPanelHost,
@@ -103,18 +104,8 @@ export async function proxy(request: NextRequest) {
     );
 
     const isLoginRoute = /^\/panel\/login(?:\/|$)/.test(pathname);
-    const hasAuthCookie = request.cookies
-      .getAll()
-      .some((cookie) => cookie.name.includes('-auth-token'));
-
-    // Signed-in panel page navigations skip the Auth round-trip so sidebar
-    // clicks can paint immediately. Login and cookieless requests still verify.
-    if (isPanelRoute && !isLoginRoute && hasAuthCookie) {
-      return response;
-    }
-
     const { data: claimsData } = await supabase.auth.getClaims();
-    const signedIn = Boolean(claimsData?.claims);
+    const signedIn = isAllowedPanelEmail(claimsData?.claims?.email);
 
     if (isPanelRoute && !isLoginRoute && !signedIn) {
       const loginUrl = new URL(onPanelHost ? '/login' : '/panel/login', panelOrigin);
